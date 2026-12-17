@@ -24,13 +24,8 @@ body {
     color: #252943;
 }
 
-button, input, textarea {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
 
 .dashboard {
     display: flex;
@@ -74,7 +69,6 @@ button {
     color: white;
     border-radius: 12px;
     background: linear-gradient(135deg,#7777f4,#9c78ed);
-    box-shadow: 0 5px 15px #7777f444;
 }
 
 .nav-label {
@@ -99,8 +93,7 @@ button {
     transition: .2s ease;
 }
 
-.nav-item:hover,
-.nav-item.active {
+.nav-item:hover, .nav-item.active {
     color: #6263df;
     background: #e9eaff;
 }
@@ -124,8 +117,6 @@ button {
     min-width: 0;
     padding: 28px 35px 35px;
 }
-
-/* TOP BAR */
 
 .topbar {
     display: flex;
@@ -213,7 +204,7 @@ button {
     line-height: 1.7;
 }
 
-/* SECTION */
+/* TOOLS */
 
 .section-heading {
     display: flex;
@@ -233,8 +224,6 @@ button {
     font-weight: 700;
 }
 
-/* TOOL CARDS */
-
 .tools-grid {
     display: grid;
     grid-template-columns: repeat(3,minmax(0,1fr));
@@ -250,7 +239,7 @@ button {
     border-radius: 17px;
     box-shadow: 0 5px 18px rgba(70,75,130,.035);
     cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    transition: transform .2s ease, box-shadow .2s ease;
     animation: fadeUp .55s ease both;
 }
 
@@ -282,7 +271,13 @@ button {
     line-height: 1.5;
 }
 
-/* CHAT BOX */
+.tool-card:nth-child(2) { animation-delay: .06s; }
+.tool-card:nth-child(3) { animation-delay: .12s; }
+.tool-card:nth-child(4) { animation-delay: .18s; }
+.tool-card:nth-child(5) { animation-delay: .24s; }
+.tool-card:nth-child(6) { animation-delay: .30s; }
+
+/* CHAT */
 
 .chat-section {
     padding: 23px;
@@ -302,6 +297,51 @@ button {
     font-size: 12px;
 }
 
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 440px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 13px 16px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    align-self: flex-end;
+    color: white;
+    background: linear-gradient(135deg,#7777ed,#9b79e9);
+    border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+    align-self: flex-start;
+    color: #393b59;
+    background: white;
+    border: 1px solid #e9e9f6;
+    border-bottom-left-radius: 4px;
+}
+
+.message.error {
+    color: #b33a50;
+    background: #fff0f2;
+    border: 1px solid #ffd9df;
+}
+
+.message.loading {
+    color: #888aa4;
+    font-style: italic;
+}
+
 .prompt-box {
     padding: 15px;
     background: white;
@@ -312,12 +352,14 @@ button {
 .prompt-box textarea {
     width: 100%;
     min-height: 65px;
+    max-height: 180px;
     resize: vertical;
     border: none;
     outline: none;
     color: #333;
     background: transparent;
     font-size: 13px;
+    line-height: 1.6;
 }
 
 .prompt-bottom {
@@ -353,7 +395,11 @@ button {
     box-shadow: 0 6px 15px #7777ed40;
 }
 
-/* FOOTER */
+.send-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
 
 .footer {
     margin-top: 27px;
@@ -362,93 +408,34 @@ button {
     font-size: 11px;
 }
 
-/* ANIMATIONS */
-
 @keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes blink {
     50% { opacity: 0; }
 }
 
-.tool-card:nth-child(2) { animation-delay: .06s; }
-.tool-card:nth-child(3) { animation-delay: .12s; }
-.tool-card:nth-child(4) { animation-delay: .18s; }
-.tool-card:nth-child(5) { animation-delay: .24s; }
-.tool-card:nth-child(6) { animation-delay: .30s; }
-
-/* RESPONSIVE */
-
 @media(max-width:1000px) {
-    .sidebar {
-        width: 205px;
-    }
-
-    .main {
-        padding: 25px;
-    }
-
-    .tools-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
+    .sidebar { width: 205px; }
+    .main { padding: 25px; }
+    .tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 @media(max-width:650px) {
-    body {
-        padding: 0;
-    }
-
-    .dashboard {
-        min-height: 100vh;
-        border-radius: 0;
-    }
-
-    .sidebar {
-        display: none;
-    }
-
-    .main {
-        padding: 20px 16px;
-    }
-
-    .topbar {
-        margin-bottom: 35px;
-    }
-
-    .search-box {
-        width: 100%;
-    }
-
-    .tools-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .tool-card {
-        min-height: 145px;
-        padding: 14px;
-    }
-
-    .top-actions {
-        gap: 8px;
-    }
-
-    .credits {
-        padding: 9px;
-        font-size: 11px;
-    }
-
-    .welcome h1 {
-        font-size: 25px;
-    }
+    body { padding: 0; }
+    .dashboard { min-height: 100vh; border-radius: 0; }
+    .sidebar { display: none; }
+    .main { padding: 20px 16px; }
+    .topbar { margin-bottom: 35px; }
+    .search-box { width: 100%; }
+    .tools-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tool-card { min-height: 145px; padding: 14px; }
+    .top-actions { gap: 8px; }
+    .credits { padding: 9px; font-size: 11px; }
+    .welcome h1 { font-size: 25px; }
+    .message { max-width: 95%; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -465,63 +452,32 @@ button {
 
 <div class="dashboard">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
-
         <div class="logo">
             <div class="logo-icon">Q</div>
             QRVEXA
         </div>
 
         <div class="nav-label">WORKSPACE</div>
-
-        <div class="nav-item active">
-            <span class="nav-icon">⌂</span> Dashboard
-        </div>
-
-        <div class="nav-item">
-            <span class="nav-icon">✧</span> AI Chat
-        </div>
-
-        <div class="nav-item">
-            <span class="nav-icon">▦</span> Tools
-        </div>
-
-        <div class="nav-item">
-            <span class="nav-icon">◈</span> Projects
-        </div>
-
-        <div class="nav-item">
-            <span class="nav-icon">♧</span> Leaderboard
-        </div>
+        <div class="nav-item active"><span class="nav-icon">⌂</span> Dashboard</div>
+        <div class="nav-item"><span class="nav-icon">✧</span> AI Chat</div>
+        <div class="nav-item"><span class="nav-icon">▦</span> Tools</div>
+        <div class="nav-item"><span class="nav-icon">◈</span> Projects</div>
+        <div class="nav-item"><span class="nav-icon">♧</span> Leaderboard</div>
 
         <div class="nav-label">ACCOUNT</div>
-
-        <div class="nav-item">
-            <span class="nav-icon">◉</span> Profile
-        </div>
-
-        <div class="nav-item">
-            <span class="nav-icon">⚙</span> Settings
-        </div>
+        <div class="nav-item"><span class="nav-icon">◉</span> Profile</div>
+        <div class="nav-item"><span class="nav-icon">⚙</span> Settings</div>
 
         <div class="sidebar-bottom">
-            <div class="nav-item">
-                <span class="nav-icon">?</span> Help & Support
-            </div>
-            <div class="nav-item">
-                <span class="nav-icon">✉</span> Feedback
-            </div>
+            <div class="nav-item"><span class="nav-icon">?</span> Help & Support</div>
+            <div class="nav-item"><span class="nav-icon">✉</span> Feedback</div>
         </div>
-
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main">
 
-        <!-- TOP BAR -->
         <header class="topbar">
-
             <div class="search-box">
                 <span>⌕</span>
                 <input type="text" placeholder="Search anything...">
@@ -531,33 +487,25 @@ button {
                 <div class="credits">✦ 120 Credits</div>
                 <div class="avatar">Q</div>
             </div>
-
         </header>
 
-        <!-- WELCOME -->
         <section class="welcome">
-
             <h1>
                 <span id="welcomeText"></span><span class="cursor"></span>
             </h1>
-
             <p>
                 Your intelligent workspace for creativity, productivity
                 and everything in between.
             </p>
-
         </section>
 
-        <!-- TOOLS -->
         <section>
-
             <div class="section-heading">
                 <h2>Explore QRVEXA</h2>
                 <span>View all tools →</span>
             </div>
 
             <div class="tools-grid">
-
                 <div class="tool-card">
                     <div class="tool-icon">✧</div>
                     <h3>AI Chat</h3>
@@ -593,39 +541,41 @@ button {
                     <h3>Writing</h3>
                     <p>Create, rewrite and improve your content.</p>
                 </div>
-
             </div>
-
         </section>
 
-        <!-- CHAT PROMPT -->
         <section class="chat-section">
-
             <h2>What can I help you with?</h2>
+            <p>Ask anything and get a response from Gemini.</p>
 
-            <p>Start exploring with QRVEXA.</p>
+            <div
+                class="chat-messages"
+                id="chatMessages"
+                aria-live="polite"
+                aria-label="Chat messages"
+            ></div>
 
             <div class="prompt-box">
-
                 <textarea
                     id="prompt"
                     placeholder="Ask QRVEXA anything..."
+                    aria-label="Your message"
                 ></textarea>
 
                 <div class="prompt-bottom">
-
-                    <select class="model-select">
-                        <option>Default AI Model</option>
+                    <select class="model-select" disabled>
+                        <option>Gemini 2.5 Flash</option>
                     </select>
 
-                    <button class="send-btn" onclick="sendPrompt()">
+                    <button
+                        class="send-btn"
+                        id="sendButton"
+                        onclick="sendPrompt()"
+                    >
                         Send ↗
                     </button>
-
                 </div>
-
             </div>
-
         </section>
 
         <div class="footer">
@@ -633,15 +583,13 @@ button {
         </div>
 
     </main>
-
 </div>
 
 <script>
-// TYPEWRITER WELCOME ANIMATION
+// WELCOME TYPEWRITER
 
 const welcomeMessage = "Welcome to QRVEXA ✨";
 const welcomeElement = document.getElementById("welcomeText");
-
 let characterIndex = 0;
 
 function typeWelcome() {
@@ -656,19 +604,93 @@ window.addEventListener("DOMContentLoaded", () => {
     setTimeout(typeWelcome, 350);
 });
 
-// DEMO PROMPT BUTTON
-// Actual AI connection will be added later.
+// CHAT ELEMENTS
 
-function sendPrompt() {
-    const prompt = document.getElementById("prompt").value.trim();
+const promptInput = document.getElementById("prompt");
+const chatMessages = document.getElementById("chatMessages");
+const sendButton = document.getElementById("sendButton");
 
-    if (!prompt) {
-        alert("Please enter a message first.");
-        return;
-    }
+let isSending = false;
 
-    alert("QRVEXA AI is not connected yet. We will add the AI backend later!");
+// ADD MESSAGE TO CHAT
+
+function addMessage(text, type) {
+    const message = document.createElement("div");
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
 }
+
+// SEND MESSAGE TO BACKEND
+
+async function sendPrompt() {
+    const message = promptInput.value.trim();
+
+    if (!message || isSending) return;
+
+    isSending = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking...";
+
+    addMessage(message, "user");
+    promptInput.value = "";
+
+    const loadingMessage = addMessage("QRVEXA is thinking...", "ai loading");
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        loadingMessage.remove();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed.");
+        }
+
+        if (!data.reply) {
+            throw new Error("The AI returned an empty response.");
+        }
+
+        addMessage(data.reply, "ai");
+
+    } catch (error) {
+        loadingMessage.remove();
+
+        addMessage(
+            "Sorry! " + error.message +
+            "\n\nCheck that the backend is running and your Gemini API key is configured correctly.",
+            "error"
+        );
+
+        console.error("Chat error:", error);
+
+    } finally {
+        isSending = false;
+        sendButton.disabled = false;
+        sendButton.textContent = "Send ↗";
+        promptInput.focus();
+    }
+}
+
+// ENTER TO SEND, SHIFT + ENTER FOR NEW LINE
+
+promptInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendPrompt();
+    }
+});
 </script>
 
 </body>

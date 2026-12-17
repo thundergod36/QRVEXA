@@ -1,0 +1,28 @@
+{
+  "name": "novaai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thundergod36/QRVEXA.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thundergod36/QRVEXA/issues"
+  },
+  "homepage": "https://github.com/thundergod36/QRVEXA#readme",
+  "dependencies": {
+    "@google/genai": "^3.11.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
