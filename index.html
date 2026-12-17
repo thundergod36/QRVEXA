@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRVEXA — One Platform. Infinite Possibilities.</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 10% 10%, #dce5ff, transparent 40%),
+        radial-gradient(circle at 90% 90%, #e9ddff, transparent 40%),
+        #f3f5ff;
+    color: #252943;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.dashboard {
+    display: flex;
+    width: 100%;
+    max-width: 1500px;
+    min-height: calc(100vh - 50px);
+    margin: auto;
+    overflow: hidden;
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 25px;
+    box-shadow: 0 15px 55px rgba(76,83,140,.12);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    padding: 28px 18px;
+    background: rgba(246,247,255,.85);
+    border-right: 1px solid #eceeff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 42px 10px;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+    color: #5556d9;
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: white;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#7777f4,#9c78ed);
+    box-shadow: 0 5px 15px #7777f444;
+}
+
+.nav-label {
+    margin: 24px 10px 12px;
+    color: #999bb2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    margin: 5px 0;
+    border-radius: 12px;
+    color: #777991;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #6263df;
+    background: #e9eaff;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #e9eaf5;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 35px 35px;
+}
+
+/* TOP BAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 48px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 330px;
+    padding: 12px 16px;
+    background: #f7f7ff;
+    border: 1px solid #ededfa;
+    border-radius: 12px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 13px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.credits {
+    padding: 10px 15px;
+    color: #6665d9;
+    background: #eeeeff;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    color: white;
+    background: linear-gradient(135deg,#7777ed,#a17bec);
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+/* WELCOME */
+
+.welcome {
+    margin-bottom: 35px;
+    animation: fadeUp .6s ease both;
+}
+
+.welcome h1 {
+    min-height: 44px;
+    margin-bottom: 12px;
+    color: #292d50;
+    font-size: clamp(25px,3vw,34px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 29px;
+    margin-left: 4px;
+    vertical-align: middle;
+    background: #7777ed;
+    animation: blink .8s steps(2) infinite;
+}
+
+.welcome p {
+    color: #888aa4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.section-heading span {
+    color: #7777e8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* TOOL CARDS */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin-bottom: 35px;
+}
+
+.tool-card {
+    min-height: 155px;
+    padding: 20px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid #ededf8;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(70,75,130,.035);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    animation: fadeUp .55s ease both;
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    border-color: #d6d6ff;
+    box-shadow: 0 12px 25px rgba(90,90,170,.10);
+}
+
+.tool-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 17px;
+    border-radius: 13px;
+    background: #eeeeff;
+    font-size: 21px;
+}
+
+.tool-card h3 {
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+
+.tool-card p {
+    color: #9698ac;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* CHAT BOX */
+
+.chat-section {
+    padding: 23px;
+    background: #fafaff;
+    border: 1px solid #ececff;
+    border-radius: 19px;
+}
+
+.chat-section h2 {
+    margin-bottom: 7px;
+    font-size: 17px;
+}
+
+.chat-section > p {
+    margin-bottom: 17px;
+    color: #999bb0;
+    font-size: 12px;
+}
+
+.prompt-box {
+    padding: 15px;
+    background: white;
+    border: 1px solid #e7e7f5;
+    border-radius: 14px;
+}
+
+.prompt-box textarea {
+    width: 100%;
+    min-height: 65px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    color: #333;
+    background: transparent;
+    font-size: 13px;
+}
+
+.prompt-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.model-select {
+    padding: 9px 12px;
+    color: #7777d9;
+    background: #f0f0ff;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.send-btn {
+    padding: 10px 19px;
+    color: white;
+    background: linear-gradient(135deg,#7777ed,#9b79e9);
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 750;
+    transition: .2s ease;
+}
+
+.send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #7777ed40;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 27px;
+    color: #a0a1b4;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.tool-card:nth-child(2) { animation-delay: .06s; }
+.tool-card:nth-child(3) { animation-delay: .12s; }
+.tool-card:nth-child(4) { animation-delay: .18s; }
+.tool-card:nth-child(5) { animation-delay: .24s; }
+.tool-card:nth-child(6) { animation-delay: .30s; }
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    .main {
+        padding: 25px;
+    }
+
+    .tools-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:650px) {
+    body {
+        padding: 0;
+    }
+
+    .dashboard {
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 20px 16px;
+    }
+
+    .topbar {
+        margin-bottom: 35px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .tool-card {
+        min-height: 145px;
+        padding: 14px;
+    }
+
+    .top-actions {
+        gap: 8px;
+    }
+
+    .credits {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">Q</div>
+            QRVEXA
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <div class="nav-item active">
+            <span class="nav-icon">⌂</span> Dashboard
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">✧</span> AI Chat
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">▦</span> Tools
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">◈</span> Projects
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">♧</span> Leaderboard
+        </div>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <div class="nav-item">
+            <span class="nav-icon">◉</span> Profile
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">⚙</span> Settings
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="nav-item">
+                <span class="nav-icon">?</span> Help & Support
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">✉</span> Feedback
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" placeholder="Search anything...">
+            </div>
+
+            <div class="top-actions">
+                <div class="credits">✦ 120 Credits</div>
+                <div class="avatar">Q</div>
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <h1>
+                <span id="welcomeText"></span><span class="cursor"></span>
+            </h1>
+
+            <p>
+                Your intelligent workspace for creativity, productivity
+                and everything in between.
+            </p>
+
+        </section>
+
+        <!-- TOOLS -->
+        <section>
+
+            <div class="section-heading">
+                <h2>Explore QRVEXA</h2>
+                <span>View all tools →</span>
+            </div>
+
+            <div class="tools-grid">
+
+                <div class="tool-card">
+                    <div class="tool-icon">✧</div>
+                    <h3>AI Chat</h3>
+                    <p>Chat, ask questions and get intelligent answers.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">⚡</div>
+                    <h3>AI Tools</h3>
+                    <p>Discover useful tools for everyday tasks.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">🎨</div>
+                    <h3>Designer</h3>
+                    <p>Bring your creative ideas to life.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">⌘</div>
+                    <h3>Coder</h3>
+                    <p>Write, understand and improve your code.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">⌕</div>
+                    <h3>Research</h3>
+                    <p>Explore information and learn new things.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">✎</div>
+                    <h3>Writing</h3>
+                    <p>Create, rewrite and improve your content.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHAT PROMPT -->
+        <section class="chat-section">
+
+            <h2>What can I help you with?</h2>
+
+            <p>Start exploring with QRVEXA.</p>
+
+            <div class="prompt-box">
+
+                <textarea
+                    id="prompt"
+                    placeholder="Ask QRVEXA anything..."
+                ></textarea>
+
+                <div class="prompt-bottom">
+
+                    <select class="model-select">
+                        <option>Default AI Model</option>
+                    </select>
+
+                    <button class="send-btn" onclick="sendPrompt()">
+                        Send ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="footer">
+            © 2026 QRVEXA. All rights reserved.
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+// TYPEWRITER WELCOME ANIMATION
+
+const welcomeMessage = "Welcome to QRVEXA ✨";
+const welcomeElement = document.getElementById("welcomeText");
+
+let characterIndex = 0;
+
+function typeWelcome() {
+    if (characterIndex < welcomeMessage.length) {
+        welcomeElement.textContent += welcomeMessage.charAt(characterIndex);
+        characterIndex++;
+        setTimeout(typeWelcome, 65);
+    }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(typeWelcome, 350);
+});
+
+// DEMO PROMPT BUTTON
+// Actual AI connection will be added later.
+
+function sendPrompt() {
+    const prompt = document.getElementById("prompt").value.trim();
+
+    if (!prompt) {
+        alert("Please enter a message first.");
+        return;
+    }
+
+    alert("QRVEXA AI is not connected yet. We will add the AI backend later!");
+}
+</script>
+
+</body>
+</html>
