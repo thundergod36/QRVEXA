@@ -1,2 +1,9 @@
 node_modules/
 .env
+.env.*
+!.env.example
+
+# Private files and installers
+*.exe
+*.msi
+client_secret*.json

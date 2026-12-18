@@ -1,0 +1,1774 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>QRVEXA — One Platform. Infinite Possibilities.</title>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{--primary:#7775ee;--text:#303451;--muted:#8589a5;--border:#e9eaf5}
+
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;min-height:100vh;color:var(--text);background:#f4f3ff}
+
+button,input,textarea{font:inherit}
+
+button{cursor:pointer}
+
+
+
+/* LANDING PAGE */
+
+.landing{
+
+min-height:100vh;position:relative;overflow:hidden;
+
+display:flex;align-items:center;justify-content:center;
+
+padding:25px;background:#10102c;isolation:isolate;
+
+}
+
+.landing::before{
+
+content:"";position:absolute;inset:-50%;z-index:-2;
+
+background:
+
+radial-gradient(ellipse at 25% 35%,rgba(92,87,230,.30),transparent 35%),
+
+radial-gradient(ellipse at 75% 65%,rgba(130,86,220,.24),transparent 35%),
+
+radial-gradient(ellipse at 50% 50%,rgba(60,120,230,.15),transparent 50%);
+
+animation:ambient 12s ease-in-out infinite alternate;
+
+}
+
+@keyframes ambient{
+
+0%{transform:translate(-3%,-2%) scale(1)}
+
+50%{transform:translate(3%,2%) scale(1.08)}
+
+100%{transform:translate(-1%,3%) scale(1.03)}
+
+}
+
+.landing-grid{
+
+position:absolute;inset:0;z-index:-1;opacity:.17;
+
+background-image:
+
+linear-gradient(rgba(160,160,255,.13) 1px,transparent 1px),
+
+linear-gradient(90deg,rgba(160,160,255,.13) 1px,transparent 1px);
+
+background-size:48px 48px;
+
+mask-image:linear-gradient(to bottom,black,transparent 90%);
+
+pointer-events:none;
+
+}
+
+.landing-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+
+.landing-orb.one{
+
+width:380px;height:380px;top:-130px;left:-110px;
+
+background:radial-gradient(circle,rgba(105,110,255,.32),transparent 70%);
+
+animation:floatOne 9s ease-in-out infinite alternate;
+
+}
+
+.landing-orb.two{
+
+width:450px;height:450px;right:-140px;bottom:-170px;
+
+background:radial-gradient(circle,rgba(165,100,255,.27),transparent 70%);
+
+animation:floatTwo 11s ease-in-out infinite alternate;
+
+}
+
+.landing-orb.three{
+
+width:280px;height:280px;left:65%;top:10%;
+
+background:radial-gradient(circle,rgba(70,145,255,.18),transparent 70%);
+
+animation:floatOne 13s ease-in-out infinite alternate-reverse;
+
+}
+
+@keyframes floatOne{from{transform:translate(0,0)}to{transform:translate(65px,45px)}}
+
+@keyframes floatTwo{from{transform:translate(0,0)}to{transform:translate(-55px,-45px)}}
+
+.landing-content{position:relative;z-index:2;width:100%;max-width:850px;text-align:center}
+
+.landing-logo{font-size:29px;font-weight:900;letter-spacing:-1.5px;color:#fff;margin-bottom:65px}
+
+.landing-logo span{color:#8986ff}
+
+.landing-badge{
+
+display:inline-flex;align-items:center;gap:8px;padding:9px 17px;
+
+border:1px solid rgba(160,160,255,.25);background:rgba(110,110,220,.10);
+
+backdrop-filter:blur(12px);border-radius:30px;font-size:11px;
+
+font-weight:750;color:#aaa8ff;margin-bottom:27px;
+
+}
+
+.live-dot{
+
+width:7px;height:7px;border-radius:50%;background:#8d91ff;
+
+box-shadow:0 0 12px #8585ff;animation:livePulse 1.5s infinite;
+
+}
+
+@keyframes livePulse{50%{opacity:.35;transform:scale(.7)}}
+
+.hero-title{
+
+font-size:clamp(37px,7vw,72px);font-weight:900;line-height:1.15;
+
+letter-spacing:-3px;color:#fff;min-height:1.2em;margin-bottom:22px;
+
+}
+
+.hero-title span.text-gradient{
+
+background:linear-gradient(90deg,#8585ff,#c08bff,#7bbcff);
+
+-webkit-background-clip:text;background-clip:text;color:transparent;
+
+}
+
+.hero-cursor{display:inline-block;color:#9995ff;font-weight:400;animation:cursorBlink .7s infinite}
+
+@keyframes cursorBlink{50%{opacity:0}}
+
+.hero-description{max-width:570px;margin:0 auto;color:#aaaac8;font-size:15px;line-height:1.8}
+
+.landing-actions{margin-top:36px;display:flex;justify-content:center}
+
+.get-started{
+
+border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 34px;
+
+font-size:14px;font-weight:800;color:white;
+
+background:linear-gradient(110deg,#696ee0,#9875ed);
+
+box-shadow:0 12px 35px rgba(105,110,224,.3);transition:.25s;
+
+}
+
+.get-started:hover{transform:translateY(-4px);box-shadow:0 17px 40px rgba(105,110,224,.45)}
+
+.get-started span{margin-left:12px}
+
+.landing-footer{margin-top:65px;font-size:11px;color:#777796}
+
+.landing-footer span{margin:0 10px;color:#9995ff}
+
+
+
+/* AUTH */
+
+.auth-screen{
+
+min-height:100vh;display:none;align-items:center;justify-content:center;
+
+padding:20px;position:relative;overflow:hidden;background:#10102c;isolation:isolate;
+
+}
+
+.auth-screen::before{
+
+content:"";position:absolute;inset:-50%;z-index:-2;
+
+background:
+
+radial-gradient(ellipse at 20% 30%,rgba(92,87,230,.28),transparent 35%),
+
+radial-gradient(ellipse at 80% 70%,rgba(130,86,220,.22),transparent 40%);
+
+animation:ambient 12s ease-in-out infinite alternate;
+
+}
+
+.auth-card{
+
+position:relative;z-index:2;width:100%;max-width:430px;
+
+background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.7);
+
+border-radius:24px;padding:36px;box-shadow:0 20px 65px rgba(0,0,0,.25);
+
+}
+
+.auth-logo{text-align:center;font-size:30px;font-weight:900;letter-spacing:-1px;color:#555bd5;margin-bottom:12px}
+
+.auth-logo span{color:#a0a4ed}
+
+.auth-subtitle{text-align:center;color:#8589a5;font-size:13px;margin-bottom:28px}
+
+.auth-title{font-size:23px;text-align:center;margin-bottom:8px}
+
+.auth-description{text-align:center;font-size:12px;color:#9295aa;margin-bottom:24px}
+
+.auth-field{margin-bottom:15px}
+
+.auth-field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#555a78}
+
+.auth-field input{
+
+width:100%;height:45px;border:1px solid #e5e6f2;border-radius:11px;
+
+padding:0 13px;outline:none;font-size:13px;background:#fcfcff;
+
+}
+
+.auth-field input:focus{border-color:#9296ed;box-shadow:0 0 0 3px rgba(105,110,224,.08)}
+
+.password-wrap{position:relative}
+
+.password-wrap input{padding-right:65px}
+
+.show-password{
+
+position:absolute;right:10px;top:50%;transform:translateY(-50%);
+
+border:0;background:transparent;color:#777bd5;font-size:11px;font-weight:700;
+
+}
+
+.auth-options{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:3px 0 19px;color:#777b98}
+
+.auth-options label{display:flex;align-items:center;gap:6px}
+
+.auth-link{color:#656be0;font-weight:700;text-decoration:none;cursor:pointer}
+
+.auth-primary{
+
+width:100%;height:46px;border:0;border-radius:11px;
+
+background:linear-gradient(110deg,#696ee0,#8980e9);
+
+color:white;font-size:13px;font-weight:750;transition:.2s;
+
+}
+
+.auth-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+
+.auth-primary:disabled{opacity:.6;cursor:not-allowed}
+
+.auth-divider{display:flex;align-items:center;gap:12px;color:#a0a3b6;font-size:11px;margin:20px 0}
+
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e9eaf5;flex:1}
+
+
+
+/* GOOGLE LOGO UPDATED */
+
+.google-btn{
+
+height:45px;width:100%;border:1px solid #e5e6f2;background:white;
+
+border-radius:11px;font-size:12px;font-weight:650;color:#555a78;
+
+display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;
+
+}
+
+.google-btn:hover{background:#fafaff;border-color:#c9cbf5}
+
+.google-icon{width:19px;height:19px;flex-shrink:0}
+
+
+
+.auth-switch{text-align:center;font-size:12px;color:#8589a5;margin-top:22px}
+
+.auth-message{font-size:12px;line-height:1.5;margin:0 0 15px;padding:10px 12px;border-radius:9px;display:none}
+
+.auth-message.error{display:block;background:#fff0f0;color:#bd4545}
+
+.auth-message.success{display:block;background:#edfff4;color:#23834d}
+
+.auth-back{display:block;text-align:center;font-size:12px;color:#696ee0;margin-top:17px;cursor:pointer}
+
+.auth-hidden{display:none!important}
+
+.back-landing{display:block;text-align:center;margin-top:18px;color:#8589a5;font-size:11px;cursor:pointer}
+
+
+
+/* DASHBOARD */
+
+.app{display:none;min-height:100vh;padding:18px;gap:18px;background:linear-gradient(135deg,#eef0ff,#f7f3ff,#edf6ff)}
+
+.sidebar{
+
+width:235px;flex-shrink:0;background:rgba(255,255,255,.88);
+
+border:1px solid white;border-radius:22px;padding:24px 16px;
+
+display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(70,75,140,.06);
+
+}
+
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px;color:#555bd5;padding:0 10px;margin-bottom:35px}
+
+.logo span{color:#a0a4ed}
+
+.nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#a1a4b9;padding:0 12px;margin:18px 0 10px}
+
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:5px;color:#777b98;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+
+.nav-item:hover,.nav-item.active{background:#eeeeff;color:#5b60d7}
+
+.nav-icon{width:20px;text-align:center;font-size:16px}
+
+.sidebar-bottom{margin-top:auto}
+
+.support-box{background:linear-gradient(135deg,#eeeeff,#e9f4ff);border-radius:15px;padding:15px;margin-top:20px}
+
+.support-box strong{font-size:13px}
+
+.support-box p{font-size:11px;color:#8589a5;margin:7px 0 12px}
+
+.support-box button{border:none;background:#656be0;color:white;padding:8px 12px;border-radius:8px;font-size:11px}
+
+.main{flex:1;min-width:0;background:rgba(255,255,255,.84);border:1px solid white;border-radius:22px;padding:25px;box-shadow:0 8px 30px rgba(70,75,140,.06)}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:32px}
+
+.search{width:min(360px,50%);position:relative}
+
+.search input{width:100%;border:1px solid var(--border);background:#fafaff;padding:12px 15px 12px 38px;border-radius:12px;outline:none;font-size:12px}
+
+.search span{position:absolute;left:13px;top:10px;color:#999db5}
+
+.top-actions{display:flex;align-items:center;gap:12px}
+
+.credits{background:#f0efff;color:#6267d8;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:750}
+
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#777ce9,#b5a6f4);display:grid;place-items:center;color:white;font-weight:800;border:0}
+
+.user-email{font-size:11px;color:#8589a5;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.logout-btn{border:1px solid #e9eaf5;background:white;color:#777b98;padding:9px 11px;border-radius:9px;font-size:11px}
+
+.welcome{text-align:center;padding:25px 10px 28px}
+
+.welcome h1{font-size:clamp(25px,4vw,37px);letter-spacing:-1.3px;margin-bottom:10px;color:#303451}
+
+.welcome h1 span{color:#686de0}
+
+.welcome p{color:#8589a5;font-size:13px}
+
+.section-heading{font-size:16px;font-weight:750;margin:10px 0 15px}
+
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+
+.tool-card{border:1px solid #ededf7;background:#fff;border-radius:16px;padding:18px;transition:.2s;cursor:pointer}
+
+.tool-card:hover{transform:translateY(-3px);border-color:#c9cbff;box-shadow:0 8px 20px rgba(80,85,180,.07)}
+
+.tool-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#f0efff;margin-bottom:12px}
+
+.tool-card h3{font-size:13px;margin-bottom:5px}
+
+.tool-card p{font-size:11px;line-height:1.5;color:#9295aa}
+
+
+
+/* CHAT */
+
+.chat-section{margin-top:28px}
+
+.chat-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+
+.chat-heading h2{font-size:17px}
+
+.clear-btn{background:#f2f1ff;color:#6569d6;border:none;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:650}
+
+.chat-box{border:1px solid #e9eaf5;border-radius:17px;background:#fff;overflow:hidden}
+
+.chat-messages{height:360px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:17px}
+
+.empty-state{margin:auto;text-align:center;color:#a0a3b7}
+
+.empty-icon{font-size:32px;margin-bottom:10px}
+
+.empty-state h3{color:#555a78;font-size:15px;margin-bottom:6px}
+
+.empty-state p{font-size:12px}
+
+.message{max-width:85%;display:flex;flex-direction:column;gap:6px}
+
+.message.user{align-self:flex-end}
+
+.message.ai{align-self:flex-start}
+
+.message-label{font-size:10px;color:#999db2;font-weight:700}
+
+.message-content{padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:normal}
+
+.user .message-content{background:#696ee0;color:white;border-bottom-right-radius:4px}
+
+.ai .message-content{background:#f4f4ff;color:#343750;border-bottom-left-radius:4px}
+
+.message-content p{margin:0 0 9px}
+
+.message-content p:last-child{margin-bottom:0}
+
+.message-content h1,.message-content h2,.message-content h3{margin:12px 0 7px}
+
+.message-content ul,.message-content ol{padding-left:22px;margin:8px 0}
+
+.message-content pre{background:#272a3d;color:#f5f5ff;border-radius:9px;padding:13px;overflow-x:auto;margin:10px 0;font-size:12px;white-space:pre}
+
+.message-content code{background:rgba(110,110,170,.12);border-radius:4px;padding:2px 4px;font-size:.92em}
+
+.message-content pre code{background:transparent;padding:0}
+
+.message-content blockquote{border-left:3px solid #8b8fe8;padding-left:12px;color:#777b98;margin:10px 0}
+
+.typing-cursor-chat:after{content:"▋";color:#777ce9;animation:cursorBlink .65s infinite}
+
+.chat-input-area{border-top:1px solid #ededf5;padding:14px;background:#fdfdff}
+
+.input-row{display:flex;gap:10px;align-items:flex-end}
+
+#promptInput{flex:1;resize:none;min-height:45px;max-height:130px;border:1px solid #e5e6f2;border-radius:12px;outline:none;padding:13px;background:white;font-size:13px;color:#333750}
+
+#promptInput:focus{border-color:#999cf0}
+
+.send-btn{height:45px;padding:0 20px;border:none;border-radius:12px;background:#696ee0;color:white;font-size:12px;font-weight:750}
+
+.send-btn:disabled{opacity:.55;cursor:not-allowed}
+
+.input-footer{display:flex;justify-content:space-between;margin-top:10px;color:#a0a3b6;font-size:10px}
+
+.model-name{color:#777bd5;font-weight:700}
+
+
+
+@media(max-width:900px){
+
+.sidebar{width:190px}
+
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+}
+
+@media(max-width:650px){
+
+.landing-logo{margin-bottom:48px}
+
+.hero-title{letter-spacing:-1.7px}
+
+.hero-description{font-size:13px}
+
+.landing-footer{margin-top:48px}
+
+.app{padding:8px;gap:8px}
+
+.sidebar{width:62px;padding:18px 7px;align-items:center}
+
+.logo{font-size:13px;padding:0;margin-bottom:25px;writing-mode:vertical-rl}
+
+.nav-label,.nav-text,.support-box{display:none}
+
+.nav-item{justify-content:center;padding:12px 8px;width:45px}
+
+.main{padding:14px}
+
+.topbar{margin-bottom:18px}
+
+.search{width:45%}
+
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.tool-card{padding:13px}
+
+.chat-messages{height:320px;padding:13px}
+
+.message{max-width:95%}
+
+.welcome{padding:18px 5px}
+
+.user-email{display:none}
+
+.auth-card{padding:25px 20px}
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<section class="landing" id="landingScreen">
+
+<div class="landing-grid"></div>
+
+<div class="landing-orb one"></div>
+
+<div class="landing-orb two"></div>
+
+<div class="landing-orb three"></div>
+
+<div class="landing-content">
+
+<div class="landing-logo">QRVEXA<span>.</span></div>
+
+<div class="landing-badge"><span class="live-dot"></span>YOUR ALL-IN-ONE AI WORKSPACE</div>
+
+<h1 class="hero-title"><span id="heroTyping"></span><span class="hero-cursor" id="heroCursor">|</span></h1>
+
+<p class="hero-description">One powerful platform to chat, create, research, code and bring your ideas to life. Everything you need, all in one place.</p>
+
+<div class="landing-actions"><button class="get-started" id="getStarted">Get Started <span>→</span></button></div>
+
+<div class="landing-footer">Built for ideas. Designed for possibilities.<span>✦</span>Powered by AI</div>
+
+</div>
+
+</section>
+
+
+
+<section class="auth-screen" id="authScreen">
+
+<div class="landing-grid"></div>
+
+<div class="landing-orb one"></div>
+
+<div class="landing-orb two"></div>
+
+<div class="auth-card">
+
+<div class="auth-logo">QRVEXA<span>.</span></div>
+
+<p class="auth-subtitle">One Platform. Infinite Possibilities.</p>
+
+
+
+<div id="loginPanel">
+
+<h2 class="auth-title">Welcome back</h2>
+
+<p class="auth-description">Sign in to continue to your workspace.</p>
+
+<div id="loginMessage" class="auth-message"></div>
+
+<form id="loginForm">
+
+<div class="auth-field">
+
+<label>Email address</label>
+
+<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+</div>
+
+<div class="auth-field">
+
+<label>Password</label>
+
+<div class="password-wrap">
+
+<input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+<button class="show-password" type="button" data-target="loginPassword">Show</button>
+
+</div>
+
+</div>
+
+<div class="auth-options">
+
+<label><input id="rememberMe" type="checkbox" checked> Remember me</label>
+
+<a class="auth-link" id="forgotLink">Forgot password?</a>
+
+</div>
+
+<button class="auth-primary" id="loginButton" type="submit">Login</button>
+
+</form>
+
+<div class="auth-divider">OR CONTINUE WITH</div>
+
+
+
+<!-- GOOGLE LOGIN BUTTON WITH MULTICOLOR LOGO -->
+
+<button class="google-btn" id="googleLogin" type="button">
+
+<svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+
+<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+
+<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.68 5.95c4.48-4.14 7.1-10.24 7.1-17.6z"/>
+
+<path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.57 2.56 10.78l7.97-6.19z"/>
+
+<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.68-5.95c-2.13 1.45-4.87 2.3-8.22 2.3-6.26 0-11.57-4.22-13.46-9.92l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+
+</svg>
+
+Continue with Google
+
+</button>
+
+
+
+<p class="auth-switch">Don't have an account? <a class="auth-link" id="showSignup">Sign up</a></p>
+
+</div>
+
+
+
+<div id="signupPanel" class="auth-hidden">
+
+<h2 class="auth-title">Create your account</h2>
+
+<p class="auth-description">Join QRVEXA and explore your AI workspace.</p>
+
+<div id="signupMessage" class="auth-message"></div>
+
+<form id="signupForm">
+
+<div class="auth-field"><label>Your name</label><input id="signupName" type="text" placeholder="Your name" autocomplete="name" required></div>
+
+<div class="auth-field"><label>Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+
+<div class="auth-field">
+
+<label>Password</label>
+
+<div class="password-wrap">
+
+<input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+
+<button class="show-password" type="button" data-target="signupPassword">Show</button>
+
+</div>
+
+</div>
+
+<button class="auth-primary" id="signupButton" type="submit">Create Account</button>
+
+</form>
+
+<div class="auth-divider">OR CONTINUE WITH</div>
+
+
+
+<!-- GOOGLE SIGNUP BUTTON WITH MULTICOLOR LOGO -->
+
+<button class="google-btn" id="googleSignup" type="button">
+
+<svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+
+<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+
+<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.68 5.95c4.48-4.14 7.1-10.24 7.1-17.6z"/>
+
+<path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.57 2.56 10.78l7.97-6.19z"/>
+
+<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.68-5.95c-2.13 1.45-4.87 2.3-8.22 2.3-6.26 0-11.57-4.22-13.46-9.92l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+
+</svg>
+
+Continue with Google
+
+</button>
+
+<p class="auth-switch">Already have an account? <a class="auth-link" id="showLogin">Login</a></p>
+
+</div>
+
+
+
+<div id="forgotPanel" class="auth-hidden">
+
+<h2 class="auth-title">Forgot password?</h2>
+
+<p class="auth-description">Enter your email and we'll send you a reset link.</p>
+
+<div id="forgotMessage" class="auth-message"></div>
+
+<form id="forgotForm">
+
+<div class="auth-field"><label>Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com" required></div>
+
+<button class="auth-primary" id="forgotButton" type="submit">Send Reset Link</button>
+
+</form>
+
+<a class="auth-back" id="backToLogin">← Back to Login</a>
+
+</div>
+
+
+
+<div id="resetPanel" class="auth-hidden">
+
+<h2 class="auth-title">Set new password</h2>
+
+<p class="auth-description">Choose a new password for your account.</p>
+
+<div id="resetMessage" class="auth-message"></div>
+
+<form id="resetForm">
+
+<div class="auth-field"><label>New password</label><input id="newPassword" type="password" minlength="8" placeholder="At least 8 characters" required></div>
+
+<div class="auth-field"><label>Confirm password</label><input id="confirmPassword" type="password" minlength="8" placeholder="Confirm your password" required></div>
+
+<button class="auth-primary" id="resetButton" type="submit">Update Password</button>
+
+</form>
+
+</div>
+
+<a class="back-landing" id="backToLanding">← Back to Get Started</a>
+
+</div>
+
+</section>
+
+
+
+<div class="app" id="app">
+
+<aside class="sidebar">
+
+<div class="logo">QRVEXA<span>.</span></div>
+
+<div class="nav-label">WORKSPACE</div>
+
+<div class="nav-item active"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></div>
+
+<div class="nav-item"><span class="nav-icon">◈</span><span class="nav-text">AI Chat</span></div>
+
+<div class="nav-item"><span class="nav-icon">✧</span><span class="nav-text">AI Tools</span></div>
+
+<div class="nav-item"><span class="nav-icon">▣</span><span class="nav-text">Projects</span></div>
+
+<div class="nav-item"><span class="nav-icon">♧</span><span class="nav-text">Leaderboard</span></div>
+
+<div class="nav-label">PERSONAL</div>
+
+<div class="nav-item"><span class="nav-icon">◉</span><span class="nav-text">Profile</span></div>
+
+<div class="nav-item"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></div>
+
+<div class="sidebar-bottom">
+
+<div class="support-box"><strong>Need some help?</strong><p>We're here to help you.</p><button type="button">Get Support</button></div>
+
+</div>
+
+</aside>
+
+
+
+<main class="main">
+
+<header class="topbar">
+
+<div class="search"><span>⌕</span><input type="text" placeholder="Search anything..."></div>
+
+<div class="top-actions">
+
+<div class="credits">✦ 120 Credits</div>
+
+<span class="user-email" id="userEmail"></span>
+
+<div class="avatar" id="userAvatar">Q</div>
+
+<button class="logout-btn" id="logoutButton" type="button">Logout</button>
+
+</div>
+
+</header>
+
+
+
+<section class="welcome"><h1 id="welcomeText"></h1><p>Your all-in-one workspace for creativity and productivity.</p></section>
+
+<section>
+
+<h2 class="section-heading">Explore your workspace</h2>
+
+<div class="tools-grid">
+
+<div class="tool-card"><div class="tool-icon">✧</div><h3>AI Chat</h3><p>Chat with AI and get instant answers.</p></div>
+
+<div class="tool-card"><div class="tool-icon">⚡</div><h3>AI Tools</h3><p>Discover useful AI-powered tools.</p></div>
+
+<div class="tool-card"><div class="tool-icon">🎨</div><h3>Designer</h3><p>Explore your creative possibilities.</p></div>
+
+<div class="tool-card"><div class="tool-icon">⌘</div><h3>Coder</h3><p>Get help with programming and code.</p></div>
+
+<div class="tool-card"><div class="tool-icon">⌕</div><h3>Research</h3><p>Understand topics and explore ideas.</p></div>
+
+<div class="tool-card"><div class="tool-icon">✎</div><h3>Writing</h3><p>Create, improve and organize text.</p></div>
+
+</div>
+
+</section>
+
+
+
+<section class="chat-section">
+
+<div class="chat-heading"><h2>AI Assistant</h2><button class="clear-btn" id="clearChat" type="button">Clear Chat</button></div>
+
+<div class="chat-box">
+
+<div class="chat-messages" id="chatMessages">
+
+<div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><h3>How can I help you today?</h3><p>Ask anything and start a conversation.</p></div>
+
+</div>
+
+<div class="chat-input-area">
+
+<div class="input-row">
+
+<textarea id="promptInput" placeholder="Ask QRVEXA anything..." rows="1"></textarea>
+
+<button class="send-btn" id="sendBtn" type="button">Send ➤</button>
+
+</div>
+
+<div class="input-footer"><span>Press Enter to send · Shift + Enter for new line</span><span class="model-name">Gemini 3.5 Flash Lite</span></div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+
+<script>
+
+/* HERO ANIMATION */
+
+const heroText="One Platform. Infinite Possibilities.";
+
+const heroTyping=document.getElementById("heroTyping");
+
+const heroCursor=document.getElementById("heroCursor");
+
+let heroIndex=0;
+
+function typeHeroText(){
+
+if(heroIndex<heroText.length){
+
+const character=heroText.charAt(heroIndex++);
+
+const span=document.createElement("span");
+
+span.textContent=character;
+
+if(heroIndex>13)span.className="text-gradient";
+
+heroTyping.appendChild(span);
+
+setTimeout(typeHeroText,65);
+
+}else{heroCursor.style.display="none"}
+
+}
+
+typeHeroText();
+
+
+
+/* PAGE NAVIGATION */
+
+const landingScreen=document.getElementById("landingScreen");
+
+const authScreen=document.getElementById("authScreen");
+
+const app=document.getElementById("app");
+
+document.getElementById("getStarted").onclick=()=>{
+
+landingScreen.style.display="none";
+
+authScreen.style.display="flex";
+
+showAuthPanel("loginPanel");
+
+};
+
+document.getElementById("backToLanding").onclick=()=>{
+
+authScreen.style.display="none";
+
+landingScreen.style.display="flex";
+
+};
+
+
+
+/* SUPABASE */
+
+let supabaseClient=null;
+
+let currentSession=null;
+
+
+
+function showAuthPanel(panelName){
+
+["loginPanel","signupPanel","forgotPanel","resetPanel"].forEach(id=>{
+
+document.getElementById(id).classList.add("auth-hidden");
+
+});
+
+document.getElementById(panelName).classList.remove("auth-hidden");
+
+clearAuthMessages();
+
+}
+
+function showAuthMessage(id,message,type){
+
+const el=document.getElementById(id);
+
+el.textContent=message;
+
+el.className="auth-message "+type;
+
+}
+
+function clearAuthMessages(){
+
+document.querySelectorAll(".auth-message").forEach(el=>{
+
+el.textContent="";
+
+el.className="auth-message";
+
+});
+
+}
+
+function setButtonLoading(button,loading,text){
+
+button.disabled=loading;
+
+button.textContent=loading?"Please wait...":text;
+
+}
+
+function showDashboard(session){
+  const previousUserId=currentSession?.user?.id||null;
+  const nextUserId=session?.user?.id||null;
+  currentSession=session;
+  landingScreen.style.display="none";
+  authScreen.style.display="none";
+  app.style.display="flex";
+  const email=session.user.email||"";
+  document.getElementById("userEmail").textContent=email;
+  document.getElementById("userAvatar").textContent=(email.charAt(0)||"Q").toUpperCase();
+  if(previousUserId!==nextUserId){
+    startWelcome();
+    restoreVisibleMessages();
+  }
+}
+
+async function initializeSupabase(){
+  try{
+    const response=await fetch("/api/config", {cache:"no-store"});
+    if(!response.ok) throw new Error("Could not load Supabase configuration.");
+    const config=await response.json();
+    if(!config.supabaseUrl || !config.supabasePublishableKey){
+      throw new Error("Supabase URL or publishable key is missing.");
+    }
+    if(!window.supabase) throw new Error("Supabase library did not load.");
+
+    supabaseClient=window.supabase.createClient(
+      config.supabaseUrl,
+      config.supabasePublishableKey,
+      {
+        auth:{
+          persistSession:true,
+          autoRefreshToken:true,
+          detectSessionInUrl:true,
+          flowType:"pkce"
+        }
+      }
+    );
+
+    // Google OAuth callback ke baad Supabase session milte hi dashboard kholo.
+    supabaseClient.auth.onAuthStateChange((event, session)=>{
+      if(event==="PASSWORD_RECOVERY"){
+        currentSession=session;
+        landingScreen.style.display="none";
+        app.style.display="none";
+        authScreen.style.display="flex";
+        showAuthPanel("resetPanel");
+        return;
+      }
+
+      if(session){
+        showDashboard(session);
+        return;
+      }
+
+      // Sirf actual sign-out par landing page dikhao.
+      // INITIAL_SESSION ka null event OAuth callback ke waqt UI ko reset nahi karega.
+      if(event==="SIGNED_OUT"){
+        currentSession=null;
+        app.style.display="none";
+        authScreen.style.display="none";
+        landingScreen.style.display="flex";
+      }
+    });
+
+    // Supabase URL se OAuth code/session restore hone ka wait karke session check karo.
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error) throw error;
+
+    if(data.session){
+      showDashboard(data.session);
+    }else{
+      // OAuth callback processing abhi complete ho raha ho sakta hai.
+      // Landing screen default state mein rahegi; null session event dashboard ko overwrite nahi karega.
+      app.style.display="none";
+    }
+  }catch(error){
+    console.error("Supabase initialization:",error);
+    app.style.display="none";
+    authScreen.style.display="none";
+    landingScreen.style.display="flex";
+  }
+}
+
+/* AUTH NAVIGATION */
+
+document.getElementById("showSignup").onclick=()=>showAuthPanel("signupPanel");
+
+document.getElementById("showLogin").onclick=()=>showAuthPanel("loginPanel");
+
+document.getElementById("forgotLink").onclick=()=>{
+
+document.getElementById("forgotEmail").value=document.getElementById("loginEmail").value;
+
+showAuthPanel("forgotPanel");
+
+};
+
+document.getElementById("backToLogin").onclick=()=>showAuthPanel("loginPanel");
+
+
+
+/* SHOW PASSWORD */
+
+document.querySelectorAll(".show-password").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+const input=document.getElementById(button.dataset.target);
+
+const visible=input.type==="text";
+
+input.type=visible?"password":"text";
+
+button.textContent=visible?"Show":"Hide";
+
+});
+
+});
+
+
+
+/* SIGN UP */
+
+document.getElementById("signupForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+if(!supabaseClient)return;
+
+const button=document.getElementById("signupButton");
+
+const name=document.getElementById("signupName").value.trim();
+
+const email=document.getElementById("signupEmail").value.trim();
+
+const password=document.getElementById("signupPassword").value;
+
+if(password.length<8){
+
+showAuthMessage("signupMessage","Password must be at least 8 characters.","error");
+
+return;
+
+}
+
+setButtonLoading(button,true,"Create Account");
+
+try{
+
+const {data,error}=await supabaseClient.auth.signUp({
+
+email,password,options:{data:{full_name:name},emailRedirectTo:window.location.origin}
+
+});
+
+if(error)throw error;
+
+if(data.session)showDashboard(data.session);
+
+else showAuthMessage("signupMessage","Account created! Check your email and click the verification link before logging in.","success");
+
+}catch(error){showAuthMessage("signupMessage",error.message,"error")}
+
+finally{setButtonLoading(button,false,"Create Account")}
+
+});
+
+
+
+/* LOGIN */
+
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+if(!supabaseClient)return;
+
+const button=document.getElementById("loginButton");
+
+const email=document.getElementById("loginEmail").value.trim();
+
+const password=document.getElementById("loginPassword").value;
+
+setButtonLoading(button,true,"Login");
+
+try{
+
+const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+if(error)throw error;
+
+showDashboard(data.session);
+
+}catch(error){showAuthMessage("loginMessage",error.message,"error")}
+
+finally{setButtonLoading(button,false,"Login")}
+
+});
+
+
+
+/* GOOGLE LOGIN */
+
+async function googleLogin(){
+
+if(!supabaseClient)return;
+
+try{
+
+const {error}=await supabaseClient.auth.signInWithOAuth({
+
+provider:"google",options:{redirectTo:window.location.origin + "/"}
+
+});
+
+if(error)throw error;
+
+}catch(error){showAuthMessage("loginMessage",error.message,"error")}
+
+}
+
+document.getElementById("googleLogin").onclick=googleLogin;
+
+document.getElementById("googleSignup").onclick=googleLogin;
+
+
+
+/* FORGOT PASSWORD */
+
+document.getElementById("forgotForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+if(!supabaseClient)return;
+
+const button=document.getElementById("forgotButton");
+
+const email=document.getElementById("forgotEmail").value.trim();
+
+setButtonLoading(button,true,"Send Reset Link");
+
+try{
+
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+
+if(error)throw error;
+
+showAuthMessage("forgotMessage","If an account exists for this email, a password reset link has been sent.","success");
+
+}catch(error){showAuthMessage("forgotMessage",error.message,"error")}
+
+finally{setButtonLoading(button,false,"Send Reset Link")}
+
+});
+
+
+
+/* RESET PASSWORD */
+
+document.getElementById("resetForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+if(!supabaseClient)return;
+
+const password=document.getElementById("newPassword").value;
+
+const confirm=document.getElementById("confirmPassword").value;
+
+const button=document.getElementById("resetButton");
+
+if(password.length<8){showAuthMessage("resetMessage","Password must be at least 8 characters.","error");return}
+
+if(password!==confirm){showAuthMessage("resetMessage","Passwords do not match.","error");return}
+
+setButtonLoading(button,true,"Update Password");
+
+try{
+
+const {error}=await supabaseClient.auth.updateUser({password});
+
+if(error)throw error;
+
+showAuthMessage("resetMessage","Password updated successfully.","success");
+
+}catch(error){showAuthMessage("resetMessage",error.message,"error")}
+
+finally{setButtonLoading(button,false,"Update Password")}
+
+});
+
+
+
+/* LOGOUT */
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+
+if(!supabaseClient)return;
+
+const {error}=await supabaseClient.auth.signOut();
+
+if(error){alert("Logout failed: "+error.message);return}
+
+// Keep this account's chat cache for its next login.
+
+landingScreen.style.display="flex";
+
+app.style.display="none";
+
+authScreen.style.display="none";
+
+});
+
+
+
+/* WELCOME ANIMATION */
+
+const welcomeMessage="Welcome to QRVEXA ✨";
+
+const welcomeElement=document.getElementById("welcomeText");
+
+let welcomeTimer=null;
+
+function startWelcome(){
+
+clearTimeout(welcomeTimer);
+
+welcomeElement.textContent="";
+
+let index=0;
+
+function type(){
+
+if(index<welcomeMessage.length){
+
+welcomeElement.textContent+=welcomeMessage.charAt(index++);
+
+welcomeTimer=setTimeout(type,65);
+
+}
+
+}
+
+type();
+
+}
+
+
+
+/* CHAT SYSTEM */
+
+const promptInput=document.getElementById("promptInput");
+
+const sendBtn=document.getElementById("sendBtn");
+
+const chatMessages=document.getElementById("chatMessages");
+
+let isGenerating=false;
+
+let currentController=null;
+
+let animationToken=0;
+
+
+
+function renderMarkdown(text){
+
+if(!window.marked||!window.DOMPurify)return null;
+
+return DOMPurify.sanitize(marked.parse(text),{
+
+USE_PROFILES:{html:true},
+
+FORBID_TAGS:["style","script","iframe","object","embed"],
+
+FORBID_ATTR:["style","onerror","onclick","onload"]
+
+});
+
+}
+
+function previewMarkdown(text){
+  let preview=text;
+  const count=(value,regex)=>(value.match(regex)||[]).length;
+  if(count(preview, /\*\*/g)%2!==0) preview+="**";
+  if(count(preview, /(?<!\*)\*(?!\*)/g)%2!==0) preview+="*";
+  if(count(preview, /```/g)%2!==0) preview+="\n```";
+  if(count(preview, /(?<!`)`(?!`)/g)%2!==0) preview+="`";
+  return preview;
+}
+
+function getChatStorageKey(){
+  const userId=currentSession?.user?.id;
+  return userId ? `qrvexa_chat_display_${userId}` : null;
+}
+
+function saveVisibleMessages(){
+  const key=getChatStorageKey();
+  if(!key) return;
+  const messages=[];
+  document.querySelectorAll(".message").forEach(message=>{
+    messages.push({role:message.classList.contains("user")?"user":"ai",text:message.dataset.rawText||message.innerText});
+  });
+  localStorage.setItem(key,JSON.stringify(messages));
+}
+
+function addMessage(role,text=""){
+
+const empty=document.getElementById("emptyState");
+
+if(empty)empty.remove();
+
+const message=document.createElement("div");
+
+message.className="message "+role;
+
+const label=document.createElement("div");
+
+label.className="message-label";
+
+label.textContent=role==="user"?"YOU":"QRVEXA";
+
+const content=document.createElement("div");
+
+content.className="message-content";
+
+message.append(label,content);
+
+message.dataset.rawText=text;
+
+if(text)updateMessageContent(message,text);
+
+chatMessages.appendChild(message);
+
+chatMessages.scrollTop=chatMessages.scrollHeight;
+
+return message;
+
+}
+
+function updateMessageContent(message,text){
+
+message.dataset.rawText=text;
+
+const content=message.querySelector(".message-content");
+
+const html=renderMarkdown(text);
+
+if(html!==null)content.innerHTML=html;
+
+else content.textContent=text;
+
+chatMessages.scrollTop=chatMessages.scrollHeight;
+
+}
+
+function restoreVisibleMessages(){
+  try{
+    const key=getChatStorageKey();
+    const saved=JSON.parse(key ? localStorage.getItem(key)||"[]" : "[]");
+    chatMessages.innerHTML='<div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><h3>How can I help you today?</h3><p>Ask anything and start a conversation.</p></div>';
+    if(!Array.isArray(saved)||!saved.length) return;
+    const empty=document.getElementById("emptyState");
+    if(empty) empty.remove();
+    saved.forEach(item=>{
+      if(item&&["user","ai"].includes(item.role)&&typeof item.text==="string") addMessage(item.role,item.text);
+    });
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }catch(error){console.error("Restore error:",error)}
+}
+
+async function readAIStream(response,onText){
+
+if(!response.ok){
+
+let message="AI request failed.";
+
+try{const data=await response.json();message=data.error||message}catch{}
+
+throw new Error(message);
+
+}
+
+if(!response.body)throw new Error("Streaming unavailable.");
+
+const reader=response.body.getReader();
+
+const decoder=new TextDecoder();
+
+let buffer="";
+
+let fullText="";
+
+let finished=false;
+
+function processEvent(event){
+
+for(const line of event.split(/\r?\n/)){
+
+if(!line.startsWith("data: "))continue;
+
+const raw=line.slice(6);
+
+if(raw==="[DONE]"){finished=true;continue}
+
+let data;
+
+try{data=JSON.parse(raw)}catch{continue}
+
+if(data.error)throw new Error(data.error);
+
+if(typeof data.text==="string"){fullText+=data.text;onText(fullText)}
+
+}
+
+}
+
+while(!finished){
+
+const {value,done}=await reader.read();
+
+if(done)break;
+
+buffer+=decoder.decode(value,{stream:true});
+
+const events=buffer.split(/\r?\n\r?\n/);
+
+buffer=events.pop()||"";
+
+for(const event of events){processEvent(event);if(finished)break}
+
+}
+
+buffer+=decoder.decode();
+
+if(buffer.trim()&&!finished)processEvent(buffer);
+
+return fullText;
+
+}
+
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+
+async function animateIncoming(message,getText,isFinished,token){
+
+const content=message.querySelector(".message-content");
+
+let position=0;
+
+content.classList.add("typing-cursor-chat");
+
+while(!isFinished()||position<getText().length){
+
+if(token!==animationToken)return;
+
+const fullText=getText();
+
+const pending=fullText.length-position;
+
+if(pending>0){
+
+const batch=pending>500?9:pending>150?5:pending>40?2:1;
+
+position=Math.min(position+batch,fullText.length);
+
+const partial=fullText.slice(0,position);
+
+message.dataset.rawText=partial;
+
+const html=renderMarkdown(previewMarkdown(partial));
+
+if(html!==null)content.innerHTML=html;
+
+else content.textContent=partial;
+
+chatMessages.scrollTop=chatMessages.scrollHeight;
+
+await sleep(pending>500?12:pending>100?17:24);
+
+}else{await sleep(15)}
+
+}
+
+if(token!==animationToken)return;
+
+content.classList.remove("typing-cursor-chat");
+
+updateMessageContent(message,getText());
+
+saveVisibleMessages();
+
+}
+
+async function sendPrompt(){
+
+const message=promptInput.value.trim();
+
+if(!message||isGenerating)return;
+
+if(!currentSession)return;
+
+isGenerating=true;
+
+sendBtn.disabled=true;
+
+sendBtn.textContent="Generating...";
+
+addMessage("user",message);
+
+saveVisibleMessages();
+
+promptInput.value="";
+
+promptInput.style.height="45px";
+
+const aiMessage=addMessage("ai","");
+
+const content=aiMessage.querySelector(".message-content");
+
+content.textContent="Thinking...";
+
+currentController=new AbortController();
+
+const token=++animationToken;
+
+let receivedText="";
+
+let streamFinished=false;
+
+let streamError=null;
+
+try{
+
+const streamPromise=(async()=>{
+
+try{
+
+const response=await fetch("/api/chat",{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
+
+credentials:"same-origin",
+
+body:JSON.stringify({message}),
+
+signal:currentController.signal
+
+});
+
+await readAIStream(response,text=>{receivedText=text});
+
+}catch(error){streamError=error}
+
+finally{streamFinished=true}
+
+})();
+
+content.textContent="";
+
+await animateIncoming(aiMessage,()=>receivedText,()=>streamFinished,token);
+
+await streamPromise;
+
+if(streamError)throw streamError;
+
+if(!receivedText.trim()){
+
+updateMessageContent(aiMessage,"No response received. Please try again.");
+
+saveVisibleMessages();
+
+}
+
+}catch(error){
+
+console.error("Chat error:",error);
+
+if(error.name!=="AbortError")updateMessageContent(aiMessage,"Sorry! "+(error.message||"AI request failed."));
+
+else updateMessageContent(aiMessage,"Request cancelled.");
+
+saveVisibleMessages();
+
+}finally{
+
+isGenerating=false;
+
+currentController=null;
+
+sendBtn.disabled=false;
+
+sendBtn.textContent="Send ➤";
+
+}
+
+}
+
+
+
+/* CHAT EVENTS */
+
+sendBtn.addEventListener("click",sendPrompt);
+
+promptInput.addEventListener("keydown",event=>{
+
+if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendPrompt()}
+
+});
+
+promptInput.addEventListener("input",function(){
+
+this.style.height="45px";
+
+this.style.height=Math.min(this.scrollHeight,130)+"px";
+
+});
+
+document.getElementById("clearChat").addEventListener("click",()=>{
+
+animationToken++;
+
+if(currentController)currentController.abort();
+
+isGenerating=false;
+
+sendBtn.disabled=false;
+
+sendBtn.textContent="Send ➤";
+
+chatMessages.innerHTML=`
+
+<div class="empty-state" id="emptyState">
+
+<div class="empty-icon">✧</div>
+
+<h3>How can I help you today?</h3>
+
+<p>Ask anything and start a conversation.</p>
+
+</div>`;
+
+const key=getChatStorageKey();
+if(key) localStorage.removeItem(key);
+
+});
+
+
+
+/* START APP */
+
+initializeSupabase();
+
+</script>
+
+</body>
+
+</html>

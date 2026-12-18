@@ -1,697 +1,3999 @@
-
+ 
+ 
 <!DOCTYPE html>
+ 
 <html lang="en">
+ 
 <head>
+ 
 <meta charset="UTF-8">
+ 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
 <title>QRVEXA — One Platform. Infinite Possibilities.</title>
-
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+ 
+ 
+ 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    padding: 25px;
-    background:
-        radial-gradient(circle at 10% 10%, #dce5ff, transparent 40%),
-        radial-gradient(circle at 90% 90%, #e9ddff, transparent 40%),
-        #f3f5ff;
-    color: #252943;
-}
-
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-
-.dashboard {
-    display: flex;
-    width: 100%;
-    max-width: 1500px;
-    min-height: calc(100vh - 50px);
-    margin: auto;
-    overflow: hidden;
-    background: rgba(255,255,255,.88);
-    border: 1px solid rgba(255,255,255,.9);
-    border-radius: 25px;
-    box-shadow: 0 15px 55px rgba(76,83,140,.12);
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 245px;
-    flex-shrink: 0;
-    padding: 28px 18px;
-    background: rgba(246,247,255,.85);
-    border-right: 1px solid #eceeff;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin: 0 0 42px 10px;
-    font-size: 23px;
-    font-weight: 850;
-    letter-spacing: 1.5px;
-    color: #5556d9;
-}
-
-.logo-icon {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    color: white;
-    border-radius: 12px;
-    background: linear-gradient(135deg,#7777f4,#9c78ed);
-}
-
-.nav-label {
-    margin: 24px 10px 12px;
-    color: #999bb2;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 12px 14px;
-    margin: 5px 0;
-    border-radius: 12px;
-    color: #777991;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-.nav-item:hover, .nav-item.active {
-    color: #6263df;
-    background: #e9eaff;
-}
-
-.nav-icon {
-    width: 20px;
-    text-align: center;
-    font-size: 17px;
-}
-
-.sidebar-bottom {
-    margin-top: 45px;
-    padding-top: 20px;
-    border-top: 1px solid #e9eaf5;
-}
-
-/* MAIN */
-
-.main {
-    flex: 1;
-    min-width: 0;
-    padding: 28px 35px 35px;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 48px;
-}
-
-.search-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 330px;
-    padding: 12px 16px;
-    background: #f7f7ff;
-    border: 1px solid #ededfa;
-    border-radius: 12px;
-}
-
-.search-box input {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #333;
-    font-size: 13px;
-}
-
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.credits {
-    padding: 10px 15px;
-    color: #6665d9;
-    background: #eeeeff;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 750;
-}
-
-.avatar {
-    display: grid;
-    place-items: center;
-    width: 39px;
-    height: 39px;
-    color: white;
-    background: linear-gradient(135deg,#7777ed,#a17bec);
-    border-radius: 50%;
-    font-weight: 800;
-}
-
-/* WELCOME */
-
-.welcome {
-    margin-bottom: 35px;
-    animation: fadeUp .6s ease both;
-}
-
-.welcome h1 {
-    min-height: 44px;
-    margin-bottom: 12px;
-    color: #292d50;
-    font-size: clamp(25px,3vw,34px);
-    font-weight: 800;
-    letter-spacing: -.8px;
-}
-
-.cursor {
-    display: inline-block;
-    width: 2px;
-    height: 29px;
-    margin-left: 4px;
-    vertical-align: middle;
-    background: #7777ed;
-    animation: blink .8s steps(2) infinite;
-}
-
-.welcome p {
-    color: #888aa4;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* TOOLS */
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-}
-
-.section-heading h2 {
-    font-size: 18px;
-    font-weight: 750;
-}
-
-.section-heading span {
-    color: #7777e8;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 17px;
-    margin-bottom: 35px;
-}
-
-.tool-card {
-    min-height: 155px;
-    padding: 20px;
-    background: rgba(255,255,255,.85);
-    border: 1px solid #ededf8;
-    border-radius: 17px;
-    box-shadow: 0 5px 18px rgba(70,75,130,.035);
-    cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease;
-    animation: fadeUp .55s ease both;
-}
-
-.tool-card:hover {
-    transform: translateY(-4px);
-    border-color: #d6d6ff;
-    box-shadow: 0 12px 25px rgba(90,90,170,.10);
-}
-
-.tool-icon {
-    display: grid;
-    place-items: center;
-    width: 43px;
-    height: 43px;
-    margin-bottom: 17px;
-    border-radius: 13px;
-    background: #eeeeff;
-    font-size: 21px;
-}
-
-.tool-card h3 {
-    margin-bottom: 7px;
-    font-size: 15px;
-}
-
-.tool-card p {
-    color: #9698ac;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.tool-card:nth-child(2) { animation-delay: .06s; }
-.tool-card:nth-child(3) { animation-delay: .12s; }
-.tool-card:nth-child(4) { animation-delay: .18s; }
-.tool-card:nth-child(5) { animation-delay: .24s; }
-.tool-card:nth-child(6) { animation-delay: .30s; }
-
+ 
+*{margin:0;padding:0;box-sizing:border-box}
+ 
+:root{--primary:#8585ff;--text:#f0f0ff;--muted:#a0a1bd;--border:rgba(160,160,220,.16)}
+ 
+html{background:#0c0c18}
+ 
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;min-height:100vh;color:var(--text);background:#0c0c18}
+ 
+button,input,textarea{font:inherit;color:inherit}
+ 
+button{cursor:pointer}
+ 
+body.auth-boot #landingScreen,body.auth-boot #authScreen,body.auth-boot #app,body.auth-boot #usernameModal{display:none!important}
+ 
+#bootScreen{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:#0c0c18}
+ 
+body.auth-boot #bootScreen{display:flex}
+ 
+.boot-spinner{width:43px;height:43px;border:3px solid rgba(133,133,255,.18);border-top-color:#8585ff;border-radius:50%;animation:bootSpin .8s linear infinite}
+ 
+.boot-text{color:#aaa8ff;font-size:12px;font-weight:750;letter-spacing:2px}
+ 
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+ 
+.brand-image{display:block;width:210px;height:70px;object-fit:contain;margin:0 auto}
+ 
+ 
+ 
+/* MOUSE FOLLOWING NEON LINE */
+ 
+#mouseTrail{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;opacity:0;transition:opacity .35s ease}
+ 
+body.mouse-active #mouseTrail{opacity:1}
+ 
+@media(hover:none),(prefers-reduced-motion:reduce){#mouseTrail{display:none}}
+ 
+.mouse-glow{position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(119,112,255,.095),rgba(139,93,255,.035) 38%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+ 
+body.mouse-active .mouse-glow{opacity:1}
+ 
+ 
+ 
+/* LANDING */
+ 
+.landing{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:25px;background:#10102c;isolation:isolate}
+ 
+.landing::before{content:"";position:absolute;inset:-50%;z-index:-2;background:radial-gradient(ellipse at 25% 35%,rgba(92,87,230,.30),transparent 35%),radial-gradient(ellipse at 75% 65%,rgba(130,86,220,.24),transparent 35%),radial-gradient(ellipse at 50% 50%,rgba(60,120,230,.15),transparent 50%);animation:ambient 12s ease-in-out infinite alternate}
+ 
+@keyframes ambient{0%{transform:translate(-3%,-2%) scale(1)}50%{transform:translate(3%,2%) scale(1.08)}100%{transform:translate(-1%,3%) scale(1.03)}}
+ 
+.landing-grid{position:absolute;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(rgba(160,160,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(160,160,255,.13) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}
+ 
+.landing-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+ 
+.landing-orb.one{width:380px;height:380px;top:-130px;left:-110px;background:radial-gradient(circle,rgba(105,110,255,.32),transparent 70%);animation:floatOne 9s ease-in-out infinite alternate}
+ 
+.landing-orb.two{width:450px;height:450px;right:-140px;bottom:-170px;background:radial-gradient(circle,rgba(165,100,255,.27),transparent 70%);animation:floatTwo 11s ease-in-out infinite alternate}
+ 
+.landing-orb.three{width:280px;height:280px;left:65%;top:10%;background:radial-gradient(circle,rgba(70,145,255,.18),transparent 70%);animation:floatOne 13s ease-in-out infinite alternate-reverse}
+ 
+@keyframes floatOne{from{transform:translate(0,0)}to{transform:translate(65px,45px)}}
+ 
+@keyframes floatTwo{from{transform:translate(0,0)}to{transform:translate(-55px,-45px)}}
+ 
+.landing-content{position:relative;z-index:2;width:100%;max-width:850px;text-align:center}
+ 
+.landing-logo{display:flex;justify-content:center;margin-bottom:65px}
+ 
+.landing-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 17px;border:1px solid rgba(160,160,255,.25);background:rgba(110,110,220,.10);backdrop-filter:blur(12px);border-radius:30px;font-size:11px;font-weight:750;color:#aaa8ff;margin-bottom:27px}
+ 
+.live-dot{width:7px;height:7px;border-radius:50%;background:#8d91ff;box-shadow:0 0 12px #8585ff;animation:livePulse 1.5s infinite}
+ 
+@keyframes livePulse{50%{opacity:.35;transform:scale(.7)}}
+ 
+.hero-title{font-size:clamp(37px,7vw,72px);font-weight:900;line-height:1.15;letter-spacing:-3px;color:#fff;min-height:1.2em;margin-bottom:22px}
+ 
+.hero-title span.text-gradient{background:linear-gradient(90deg,#8585ff,#c08bff,#7bbcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+ 
+.hero-cursor{display:inline-block;color:#9995ff;font-weight:400;animation:cursorBlink .7s infinite}
+ 
+@keyframes cursorBlink{50%{opacity:0}}
+ 
+.hero-description{max-width:570px;margin:0 auto;color:#aaaac8;font-size:15px;line-height:1.8}
+ 
+.landing-actions{margin-top:36px;display:flex;justify-content:center}
+ 
+.get-started{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 34px;font-size:14px;font-weight:800;color:white;background:linear-gradient(110deg,#696ee0,#9875ed);box-shadow:0 12px 35px rgba(105,110,224,.3);transition:.25s}
+ 
+.get-started:hover{transform:translateY(-4px);box-shadow:0 17px 40px rgba(105,110,224,.45)}
+ 
+.get-started span{margin-left:12px}
+ 
+.landing-footer{margin-top:65px;font-size:11px;color:#777796}
+ 
+.landing-footer span{margin:0 10px;color:#9995ff}
+ 
+ 
+ 
+/* AUTH */
+ 
+.auth-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden;background:#10102c;isolation:isolate}
+ 
+.auth-screen::before{content:"";position:absolute;inset:-50%;z-index:-2;background:radial-gradient(ellipse at 20% 30%,rgba(92,87,230,.28),transparent 35%),radial-gradient(ellipse at 80% 70%,rgba(130,86,220,.22),transparent 40%);animation:ambient 12s ease-in-out infinite alternate}
+ 
+.auth-card{position:relative;z-index:2;width:100%;max-width:430px;background:rgba(24,24,44,.97);border:1px solid rgba(160,160,220,.18);border-radius:24px;padding:36px;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+ 
+.auth-logo{display:flex;justify-content:center;margin-bottom:12px}
+ 
+.auth-subtitle{text-align:center;color:#a0a1bd;font-size:13px;margin-bottom:28px}
+ 
+.auth-title{font-size:23px;text-align:center;margin-bottom:8px;color:#f3f2ff}
+ 
+.auth-description{text-align:center;font-size:12px;color:#a0a1bd;margin-bottom:24px}
+ 
+.auth-field{margin-bottom:15px}
+ 
+.auth-field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#c5c5df}
+ 
+.auth-field input{width:100%;height:45px;border:1px solid #383852;border-radius:11px;padding:0 13px;outline:none;font-size:13px;background:#111124;color:#f1f1ff}
+ 
+.auth-field input:focus{border-color:#8585ff;box-shadow:0 0 0 3px rgba(133,133,255,.12)}
+ 
+.auth-field input::placeholder{color:#777995}
+ 
+.password-wrap{position:relative}
+ 
+.password-wrap input{padding-right:65px}
+ 
+.show-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#aaa8ff;font-size:11px;font-weight:700}
+ 
+.auth-options{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:3px 0 19px;color:#a0a1bd}
+ 
+.auth-options label{display:flex;align-items:center;gap:6px}
+ 
+.auth-link{color:#aaa8ff;font-weight:700;text-decoration:none;cursor:pointer}
+ 
+.auth-primary{width:100%;height:46px;border:0;border-radius:11px;background:linear-gradient(110deg,#696ee0,#8980e9);color:white;font-size:13px;font-weight:750;transition:.2s}
+ 
+.auth-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+ 
+.auth-primary:disabled{opacity:.6;cursor:not-allowed}
+ 
+.auth-divider{display:flex;align-items:center;gap:12px;color:#8587a5;font-size:11px;margin:20px 0}
+ 
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#383852;flex:1}
+ 
+.google-btn{height:45px;width:100%;border:1px solid #3b3b58;background:#202039;border-radius:11px;font-size:12px;font-weight:650;color:#eeeeff;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+ 
+.google-btn:hover{background:#292946;border-color:#6868a0}
+ 
+.google-icon{width:19px;height:19px;flex-shrink:0}
+ 
+.auth-switch{text-align:center;font-size:12px;color:#a0a1bd;margin-top:22px}
+ 
+.auth-message{font-size:12px;line-height:1.5;margin:0 0 15px;padding:10px 12px;border-radius:9px;display:none}
+ 
+.auth-message.error{display:block;background:rgba(220,75,85,.13);color:#ff9a9f;border:1px solid rgba(220,75,85,.22)}
+ 
+.auth-message.success{display:block;background:rgba(32,182,106,.13);color:#80e4ad;border:1px solid rgba(32,182,106,.2)}
+ 
+.auth-back{display:block;text-align:center;font-size:12px;color:#aaa8ff;margin-top:17px;cursor:pointer}
+ 
+.auth-hidden{display:none!important}
+ 
+.back-landing{display:block;text-align:center;margin-top:18px;color:#a0a1bd;font-size:11px;cursor:pointer}
+ 
+ 
+ 
+/* USERNAME */
+ 
+.username-input-wrap{position:relative}
+ 
+.username-input-wrap input{padding-right:48px}
+ 
+.username-status{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:23px;height:23px;border-radius:50%;display:none;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:900}
+ 
+.username-status.checking{display:flex;background:#a0a3b6}
+ 
+.username-status.available{display:flex;background:#20b66a}
+ 
+.username-status.unavailable,.username-status.invalid{display:flex;background:#e45151}
+ 
+.username-hint{font-size:11px;color:#9294b1;margin-top:7px;min-height:15px}
+ 
+.username-hint.good{color:#20a35e}
+ 
+.username-hint.bad{color:#ff8585}
+ 
+ 
+ 
+/* DASHBOARD LAYOUT */
+ 
+.app{display:none;min-height:100vh;padding:18px;gap:18px;background:radial-gradient(ellipse at 12% 8%,rgba(103,91,220,.13),transparent 36%),radial-gradient(ellipse at 90% 90%,rgba(68,130,220,.10),transparent 35%),#0c0c18}
+ 
+.sidebar{width:235px;flex-shrink:0;background:rgba(22,22,42,.94);border:1px solid rgba(160,160,220,.13);border-radius:22px;padding:24px 16px;display:flex;flex-direction:column;box-shadow:0 18px 55px rgba(0,0,0,.25);backdrop-filter:blur(18px)}
+ 
+.logo{padding:0 10px;margin-bottom:35px}
+ 
+.logo .brand-image{width:175px;height:58px;margin:0}
+ 
+.nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#777995;padding:0 12px;margin:18px 0 10px}
+ 
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:5px;color:#a4a5c0;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+ 
+.nav-item:hover,.nav-item.active{background:rgba(120,115,238,.16);color:#aaa8ff}
+ 
+.nav-icon{width:20px;text-align:center;font-size:16px}
+ 
+.sidebar-bottom{margin-top:auto}
+ 
+.support-box{background:linear-gradient(135deg,rgba(105,105,220,.16),rgba(70,130,220,.10));border:1px solid rgba(150,150,255,.12);border-radius:15px;padding:15px;margin-top:20px}
+ 
+.support-box strong{font-size:13px;color:#ededff}
+ 
+.support-box p{font-size:11px;color:#a0a1bd;margin:7px 0 12px}
+ 
+.support-box button{border:none;background:#656be0;color:white;padding:8px 12px;border-radius:8px;font-size:11px}
+ 
+.main{flex:1;min-width:0;background:rgba(22,22,42,.94);border:1px solid rgba(160,160,220,.13);border-radius:22px;padding:25px;box-shadow:0 18px 55px rgba(0,0,0,.25);backdrop-filter:blur(18px)}
+ 
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:32px}
+ 
+.search{width:min(360px,50%);position:relative}
+ 
+.search input{width:100%;border:1px solid #30304c;background:#111124;padding:12px 15px 12px 38px;border-radius:12px;outline:none;font-size:12px;color:#f1f1ff}
+ 
+.search input::placeholder{color:#777995}
+ 
+.search span{position:absolute;left:13px;top:10px;color:#9698b8}
+ 
+.top-actions{display:flex;align-items:center;gap:12px}
+ 
+.credits{background:rgba(119,117,238,.16);color:#aaa8ff;border:1px solid rgba(140,135,255,.18);border-radius:12px;padding:10px 14px;font-size:12px;font-weight:750}
+ 
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#777ce9,#b5a6f4);display:grid;place-items:center;color:white;font-weight:800;border:0;object-fit:cover}
+ 
+.user-email{font-size:11px;color:#9698b5;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ 
+.logout-btn{border:1px solid #373752;background:#202039;color:#c1c1dc;padding:9px 11px;border-radius:9px;font-size:11px}
+ 
+.logout-btn:hover{background:#292946}
+ 
+.section-heading{font-size:16px;font-weight:750;margin:10px 0 15px;color:#ededff}
+ 
+.page-heading{font-size:27px;margin:8px 0;color:#f2f1ff}
+ 
+.page-subtitle{font-size:13px;color:#9698b5;margin-bottom:25px}
+ 
+.profile-page,.workspace-page{display:none;animation:pageIn .25s ease}
+ 
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ 
+ 
+ 
+/* HOME */
+ 
+.home-hero{position:relative;overflow:hidden;padding:35px 32px;border:1px solid rgba(151,145,255,.22);border-radius:22px;background:radial-gradient(ellipse at 85% 20%,rgba(149,111,255,.26),transparent 38%),radial-gradient(ellipse at 10% 100%,rgba(82,117,255,.17),transparent 40%),linear-gradient(125deg,#25244a,#1b1b36 65%,#252044);margin-bottom:27px;min-height:245px;display:flex;align-items:center}
+ 
+.home-hero::after{content:"✦";position:absolute;right:8%;top:20%;font-size:125px;color:rgba(185,170,255,.08);transform:rotate(15deg);pointer-events:none}
+ 
+.home-hero-content{position:relative;z-index:1;max-width:650px}
+ 
+.home-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c1baff;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:17px}
+ 
+.home-eyebrow span{width:7px;height:7px;border-radius:50%;background:#8c8cff;box-shadow:0 0 12px #8585ff}
+ 
+.home-hero h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1.5px;line-height:1.18;margin-bottom:12px}
+ 
+.home-hero h1 span{background:linear-gradient(90deg,#aaa6ff,#d2a5ff,#87caff);-webkit-background-clip:text;background-clip:text;color:transparent}
+ 
+.home-hero p{font-size:13px;line-height:1.8;color:#b2b1d0;max-width:510px}
+ 
+.home-hero-actions{display:flex;gap:11px;margin-top:23px;flex-wrap:wrap}
+ 
+.home-primary-btn,.home-secondary-btn{border-radius:10px;padding:12px 17px;font-size:11px;font-weight:800;transition:.2s}
+ 
+.home-primary-btn{border:0;background:linear-gradient(110deg,#696ee0,#9875ed);color:white;box-shadow:0 8px 22px rgba(105,110,224,.22)}
+ 
+.home-secondary-btn{border:1px solid rgba(181,177,255,.27);background:rgba(255,255,255,.05);color:#d9d7ff}
+ 
+.home-primary-btn:hover,.home-secondary-btn:hover{transform:translateY(-2px)}
+ 
+.home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:27px}
+ 
+.home-stat{border:1px solid #30304b;background:linear-gradient(145deg,#20203a,#19192e);border-radius:15px;padding:17px}
+ 
+.home-stat-top{display:flex;align-items:center;justify-content:space-between;color:#9698b5;font-size:11px}
+ 
+.home-stat-icon{width:31px;height:31px;display:grid;place-items:center;background:rgba(119,117,238,.16);border-radius:10px;color:#b3adff;font-size:15px}
+ 
+.home-stat strong{display:block;font-size:21px;margin-top:12px;color:#f2f1ff}
+ 
+.home-stat small{font-size:10px;color:#8587a6;display:block;margin-top:4px}
+ 
+.home-section-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+ 
+.home-section-top h2{font-size:16px}
+ 
+.home-section-top span{font-size:10px;color:#9294b1}
+ 
+ 
+ 
+/* TOOL CARDS */
+ 
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+ 
+.tool-card{position:relative;overflow:hidden;border:1px solid #30304b;background:linear-gradient(145deg,#20203a,#19192e);color:#ededff;border-radius:17px;padding:21px;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:pointer;isolation:isolate}
+ 
+.tool-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(133,133,255,.19),transparent 55%);opacity:0;transition:opacity .3s}
+ 
+.tool-card:hover::before{opacity:1}
+ 
+.tool-card:hover{transform:translateY(-5px);border-color:rgba(145,137,255,.7);box-shadow:0 14px 35px rgba(0,0,0,.28),0 0 25px rgba(133,133,255,.08)}
+ 
+.tool-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(119,117,238,.17);color:#b0adff;margin-bottom:15px;box-shadow:inset 0 0 18px rgba(133,133,255,.06)}
+ 
+.tool-card h3{font-size:14px;margin-bottom:7px}
+ 
+.tool-card p{font-size:11px;line-height:1.65;color:#9698b5}
+ 
+.tool-open{display:inline-flex;align-items:center;gap:7px;margin-top:17px;color:#aaa8ff;font-size:11px;font-weight:800}
+ 
+.tool-arrow{transition:transform .25s}
+ 
+.tool-card:hover .tool-arrow{transform:translateX(5px)}
+ 
+.tool-card.featured{border-color:rgba(133,133,255,.38);background:linear-gradient(145deg,#29284d,#1b1b35)}
+ 
+.home-bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:24px}
+ 
+.home-panel{border:1px solid #30304b;background:linear-gradient(145deg,#20203a,#19192e);border-radius:16px;padding:19px}
+ 
+.home-panel h3{font-size:13px;margin-bottom:8px}
+ 
+.home-panel p{font-size:11px;color:#9698b5;line-height:1.7}
+ 
+.suggestion-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+ 
+.suggestion-chip{border:1px solid #41415f;background:#17172c;color:#c2beff;border-radius:9px;padding:9px 11px;font-size:10px;cursor:pointer}
+ 
+.suggestion-chip:hover{border-color:#8585ff;background:#242342}
+ 
+.home-tip-icon{font-size:25px;margin-bottom:10px}
+ 
+ 
+ 
 /* CHAT */
-
-.chat-section {
-    padding: 23px;
-    background: #fafaff;
-    border: 1px solid #ececff;
-    border-radius: 19px;
+ 
+.chat-page-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+ 
+.chat-page-header h1{font-size:27px;margin-bottom:7px}
+ 
+.chat-page-header p{font-size:13px;color:#9698b5}
+ 
+.clear-btn{background:rgba(119,117,238,.15);color:#aaa8ff;border:none;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:650}
+ 
+.chat-box{border:1px solid #30304b;border-radius:17px;background:#141428;overflow:hidden}
+ 
+.chat-messages{height:min(58vh,560px);min-height:330px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:17px;background:#141428}
+ 
+.empty-state{margin:auto;text-align:center;color:#8587a6}
+ 
+.empty-icon{font-size:32px;margin-bottom:10px}
+ 
+.empty-state h3{color:#e1e1f6;font-size:15px;margin-bottom:6px}
+ 
+.empty-state p{font-size:12px}
+ 
+.message{max-width:85%;display:flex;flex-direction:column;gap:6px}
+ 
+.message.user{align-self:flex-end}
+ 
+.message.ai{align-self:flex-start}
+ 
+.message-label{font-size:10px;color:#8587a6;font-weight:700}
+ 
+.message-content{padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:normal}
+ 
+.user .message-content{background:linear-gradient(120deg,#6267d9,#8172e8);color:#fff;border-bottom-right-radius:4px}
+ 
+.ai .message-content{background:#22223d;color:#e7e7f8;border-bottom-left-radius:4px}
+ 
+.message-content p{margin:0 0 9px}
+ 
+.message-content p:last-child{margin-bottom:0}
+ 
+.message-content h1,.message-content h2,.message-content h3{margin:12px 0 7px}
+ 
+.message-content ul,.message-content ol{padding-left:22px;margin:8px 0}
+ 
+.message-content pre{background:#0b0b16;border:1px solid #34344e;color:#e9e9ff;border-radius:9px;padding:13px;overflow-x:auto;margin:10px 0;font-size:12px;white-space:pre}
+ 
+.message-content code{background:rgba(160,160,220,.15);color:#d5d1ff;border-radius:4px;padding:2px 4px;font-size:.92em}
+ 
+.message-content pre code{background:transparent;padding:0}
+ 
+.message-content blockquote{border-left:3px solid #8b8fe8;padding-left:12px;color:#a7a7c4;margin:10px 0}
+ 
+.typing-cursor-chat:after{content:"▋";color:#aaa8ff;animation:cursorBlink .65s infinite}
+ 
+.chat-input-area{border-top:1px solid #30304b;padding:14px;background:#19192e}
+ 
+.input-row{display:flex;gap:10px;align-items:flex-end}
+ 
+#promptInput{flex:1;resize:none;min-height:45px;max-height:130px;border:1px solid #353550;border-radius:12px;outline:none;padding:13px;background:#111124;font-size:13px;color:#f0f0ff}
+ 
+#promptInput:focus{border-color:#8585ff;box-shadow:0 0 0 3px rgba(133,133,255,.12)}
+ 
+#promptInput::placeholder{color:#777995}
+ 
+.send-btn{height:45px;padding:0 20px;border:none;border-radius:12px;background:linear-gradient(110deg,#696ee0,#9875ed);color:white;font-size:12px;font-weight:750}
+ 
+.send-btn:disabled{opacity:.55;cursor:not-allowed}
+ 
+.input-footer{display:flex;justify-content:space-between;margin-top:10px;color:#9698b5;font-size:10px}
+ 
+.model-name{display:none!important}
+ 
+ 
+ 
+/* PROFILE */
+ 
+.profile-header{margin-bottom:25px}
+ 
+.profile-header h1{font-size:27px;margin-bottom:7px}
+ 
+.profile-header p{color:#9698b5;font-size:13px}
+ 
+.profile-card{max-width:760px;border:1px solid #30304b;background:linear-gradient(145deg,#20203a,#19192e);border-radius:20px;padding:25px;margin-bottom:18px}
+ 
+.profile-cover{height:115px;border-radius:14px;background:radial-gradient(ellipse at 20% 30%,rgba(133,133,255,.55),transparent 55%),linear-gradient(120deg,#29295a,#34305f,#202047)}
+ 
+.profile-identity{display:flex;align-items:center;gap:18px;padding:0 18px;margin-top:-37px;margin-bottom:22px}
+ 
+.profile-large-avatar{width:82px;height:82px;border-radius:50%;border:5px solid #20203a;background:linear-gradient(135deg,#777ce9,#b5a6f4);display:grid;place-items:center;font-size:28px;font-weight:850;object-fit:cover}
+ 
+.profile-identity h2{font-size:19px;margin-top:38px}
+ 
+.profile-identity p{font-size:12px;color:#9698b5;margin-top:5px;word-break:break-all}
+ 
+.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ 
+.profile-field label{display:block;font-size:11px;font-weight:750;color:#aaaac8;margin-bottom:8px}
+ 
+.profile-field input{width:100%;height:45px;border:1px solid #383852;border-radius:11px;padding:0 13px;outline:none;background:#111124;color:#f1f1ff;font-size:13px}
+ 
+.profile-field input:focus{border-color:#8585ff}
+ 
+.profile-field input[readonly]{color:#9294b1;background:#151529;cursor:not-allowed}
+ 
+.profile-save-row{display:flex;align-items:center;gap:14px;margin-top:20px}
+ 
+.profile-save-btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(110deg,#696ee0,#9875ed);font-size:12px;font-weight:800;color:white}
+ 
+.profile-save-btn:disabled{opacity:.55;cursor:not-allowed}
+ 
+.profile-message{font-size:12px;color:#80e4ad}
+ 
+.profile-message.error{color:#ff8585}
+ 
+.profile-info-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #30304b;font-size:12px}
+ 
+.profile-info-row:last-child{border-bottom:0}
+ 
+.profile-info-row span:first-child{color:#9698b5}
+ 
+.profile-info-row span:last-child{color:#ededff;text-align:right;word-break:break-all}
+ 
+.profile-back{border:1px solid #373752;background:#202039;color:#c1c1dc;padding:9px 13px;border-radius:9px;font-size:11px;margin-bottom:20px}
+ 
+ 
+ 
+/* WORKSPACE PAGES */
+ 
+.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ 
+.workspace-card{background:linear-gradient(145deg,#20203a,#19192e);border:1px solid #30304b;border-radius:16px;padding:20px;margin-bottom:15px}
+ 
+.workspace-card h3{font-size:14px;margin:10px 0 6px}
+ 
+.workspace-card p{font-size:11px;color:#9698b5;line-height:1.6}
+ 
+.workspace-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(119,117,238,.17);font-size:20px}
+ 
+.workspace-btn{background:linear-gradient(110deg,#696ee0,#9875ed);border:0;border-radius:9px;padding:10px 15px;color:white;font-size:12px;font-weight:750;margin-top:14px}
+ 
+.workspace-input,.workspace-textarea{width:100%;border:1px solid #383852;border-radius:10px;background:#111124;color:white;padding:12px;outline:none;margin:8px 0 13px;font-size:13px}
+ 
+.workspace-input:focus,.workspace-textarea:focus{border-color:#8585ff}
+ 
+.workspace-textarea{min-height:110px;resize:vertical}
+ 
+.workspace-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ 
+.workspace-empty{padding:35px 15px;text-align:center;border:1px dashed #41415f;border-radius:15px;color:#9698b5;font-size:13px}
+ 
+.project-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px;border:1px solid #30304b;border-radius:12px;margin-top:10px;background:#19192e}
+ 
+.project-item h3{font-size:13px;margin-bottom:5px}
+ 
+.project-item p{font-size:11px;color:#9698b5}
+ 
+.project-actions{display:flex;gap:7px;flex-wrap:wrap}
+ 
+.project-actions button,.setting-row button{border:1px solid #393957;background:#24243e;border-radius:8px;padding:8px 11px;font-size:11px}
+ 
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid #30304b}
+ 
+.setting-row h3{font-size:13px;margin-bottom:5px}
+ 
+.setting-row p{font-size:11px;color:#9698b5}
+ 
+.tool-result{margin-top:18px;padding:18px;background:#141428;border:1px solid #30304b;border-radius:13px;white-space:pre-wrap;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+ 
+.workspace-note{font-size:11px;color:#9698b5;line-height:1.7;margin-top:15px}
+ 
+.username-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,3,14,.78);backdrop-filter:blur(12px)}
+ 
+.username-modal.show{display:flex}
+ 
+.username-modal-card{width:100%;max-width:440px;padding:35px;border:1px solid rgba(160,160,220,.2);border-radius:25px;background:linear-gradient(145deg,#20203a,#17172b);color:#f0f0ff;box-shadow:0 25px 90px rgba(0,0,0,.35);animation:modalIn .35s ease}
+ 
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+ 
+.modal-logo{display:flex;justify-content:center;margin-bottom:22px}
+ 
+.modal-logo .brand-image{width:190px;height:63px}
+ 
+.modal-icon{width:65px;height:65px;border-radius:20px;background:linear-gradient(135deg,#7479ed,#b18cf4);display:grid;place-items:center;color:white;font-size:29px;margin:0 auto 19px}
+ 
+.username-modal-card h2{text-align:center;font-size:23px;margin-bottom:9px}
+ 
+.modal-description{text-align:center;font-size:12px;color:#a0a1bd;line-height:1.7;margin-bottom:25px}
+ 
+.modal-field{margin-bottom:20px}
+ 
+.modal-field label{display:block;font-size:12px;font-weight:750;color:#c5c5df;margin-bottom:8px}
+ 
+.modal-field input{width:100%;height:49px;border:1px solid #383852;border-radius:12px;padding:0 15px;outline:none;background:#111124;color:#f1f1ff;font-size:14px}
+ 
+.modal-field input:focus{border-color:#8585ff}
+ 
+.modal-field .username-hint{font-size:11px;margin-top:8px}
+ 
+.continue-btn{height:49px;width:100%;border:0;border-radius:12px;background:linear-gradient(110deg,#696ee0,#9875ed);color:white;font-weight:800;font-size:13px}
+ 
+.continue-btn:disabled{opacity:.55;cursor:not-allowed}
+ 
+.modal-error{display:none;padding:10px 12px;margin-bottom:14px;background:rgba(220,75,85,.13);color:#ff9a9f;border-radius:9px;font-size:12px}
+ 
+.modal-error.show{display:block}
+ 
+ 
+ 
+/* =================================================
+ 
+   LIGHT THEME - FULL CONTRAST FIX
+ 
+================================================= */
+ 
+body.light-theme .app{
+ 
+background:#edf0fa;
+ 
 }
-
-.chat-section h2 {
-    margin-bottom: 7px;
-    font-size: 17px;
+ 
+body.light-theme .sidebar{
+ 
+background:#ffffff!important;
+ 
+border-color:#dfe3f0;
+ 
+box-shadow:0 12px 35px rgba(35,45,80,.07);
+ 
 }
-
-.chat-section > p {
-    margin-bottom: 17px;
-    color: #999bb0;
-    font-size: 12px;
+ 
+body.light-theme .main{
+ 
+background:#ffffff!important;
+ 
+border-color:#dfe3f0;
+ 
+color:#172033!important;
+ 
+box-shadow:0 12px 35px rgba(35,45,80,.07);
+ 
 }
-
-.chat-messages {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-height: 440px;
-    overflow-y: auto;
-    margin-bottom: 18px;
+ 
+ 
+ 
+/* Sidebar */
+ 
+body.light-theme .nav-label{color:#8490a5}
+ 
+body.light-theme .nav-item{color:#526078}
+ 
+body.light-theme .nav-item:hover,
+ 
+body.light-theme .nav-item.active{background:#eeedff;color:#6259d9}
+ 
+body.light-theme .support-box{background:#f2f1ff;border-color:#e0ddff}
+ 
+body.light-theme .support-box strong{color:#202744}
+ 
+body.light-theme .support-box p{color:#667085}
+ 
+body.light-theme .support-box button{background:#696ee0;color:#fff}
+ 
+ 
+ 
+/* Topbar */
+ 
+body.light-theme .search input{
+ 
+background:#f7f8fc;color:#172033;border-color:#dce1ec
+ 
 }
-
-.message {
-    max-width: 85%;
-    padding: 13px 16px;
-    border-radius: 15px;
-    font-size: 13px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+ 
+body.light-theme .search input::placeholder{color:#929caf}
+ 
+body.light-theme .search span{color:#75819a}
+ 
+body.light-theme .user-email{color:#58647b}
+ 
+body.light-theme .logout-btn{
+ 
+background:#f5f6fb;color:#35415a;border-color:#dce1ec
+ 
 }
-
-.message.user {
-    align-self: flex-end;
-    color: white;
-    background: linear-gradient(135deg,#7777ed,#9b79e9);
-    border-bottom-right-radius: 4px;
+ 
+body.light-theme .logout-btn:hover{background:#e9ecf5}
+ 
+body.light-theme .credits{background:#eeedff;color:#6259d9;border-color:#dedbff}
+ 
+ 
+ 
+/* Headings and general text */
+ 
+body.light-theme .section-heading,
+ 
+body.light-theme .page-heading,
+ 
+body.light-theme .profile-header h1,
+ 
+body.light-theme .chat-page-header h1,
+ 
+body.light-theme .home-section-top h2{
+ 
+color:#172033!important
+ 
 }
-
-.message.ai {
-    align-self: flex-start;
-    color: #393b59;
-    background: white;
-    border: 1px solid #e9e9f6;
-    border-bottom-left-radius: 4px;
+ 
+body.light-theme .page-subtitle,
+ 
+body.light-theme .profile-header p,
+ 
+body.light-theme .chat-page-header p{
+ 
+color:#68748b
+ 
 }
-
-.message.error {
-    color: #b33a50;
-    background: #fff0f2;
-    border: 1px solid #ffd9df;
+ 
+body.light-theme .home-section-top span{color:#7b879d}
+ 
+ 
+ 
+/* Home cards */
+ 
+body.light-theme .home-stat,
+ 
+body.light-theme .home-panel{
+ 
+background:#f7f8fd;border-color:#e1e5ef
+ 
 }
-
-.message.loading {
-    color: #888aa4;
-    font-style: italic;
+ 
+body.light-theme .home-stat-top{color:#66738a}
+ 
+body.light-theme .home-stat strong{color:#202b42}
+ 
+body.light-theme .home-stat small{color:#8490a5}
+ 
+body.light-theme .home-panel h3{color:#202b42}
+ 
+body.light-theme .home-panel p{color:#68748b}
+ 
+body.light-theme .suggestion-chip{
+ 
+background:#fff;color:#5148b8;border-color:#dcd9fa
+ 
 }
-
-.prompt-box {
-    padding: 15px;
-    background: white;
-    border: 1px solid #e7e7f5;
-    border-radius: 14px;
+ 
+body.light-theme .suggestion-chip:hover{background:#f0efff}
+ 
+ 
+ 
+/* Tool cards */
+ 
+body.light-theme .tool-card,
+ 
+body.light-theme .tool-card.featured{
+ 
+background:#f7f8fd!important;
+ 
+border-color:#e0e4ef;
+ 
+color:#202b42!important;
+ 
+box-shadow:0 5px 15px rgba(35,45,80,.035)
+ 
 }
-
-.prompt-box textarea {
-    width: 100%;
-    min-height: 65px;
-    max-height: 180px;
-    resize: vertical;
-    border: none;
-    outline: none;
-    color: #333;
-    background: transparent;
-    font-size: 13px;
-    line-height: 1.6;
+ 
+body.light-theme .tool-card h3{color:#202b42}
+ 
+body.light-theme .tool-card p{color:#68748b}
+ 
+body.light-theme .tool-open{color:#6259d9}
+ 
+body.light-theme .tool-icon{background:#eeedff;color:#6259d9}
+ 
+body.light-theme .tool-card:hover{
+ 
+border-color:#aaa5f0;
+ 
+box-shadow:0 12px 28px rgba(80,75,160,.10)
+ 
 }
-
-.prompt-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
+ 
+ 
+ 
+/* Profile */
+ 
+body.light-theme .profile-card{
+ 
+background:#f8f9fd;border-color:#e0e4ef
+ 
 }
-
-.model-select {
-    padding: 9px 12px;
-    color: #7777d9;
-    background: #f0f0ff;
-    border: none;
-    border-radius: 9px;
-    font-size: 12px;
+ 
+body.light-theme .profile-identity h2{color:#202b42}
+ 
+body.light-theme .profile-identity p{color:#68748b}
+ 
+body.light-theme .profile-large-avatar{border-color:#f8f9fd}
+ 
+body.light-theme .profile-field label{color:#47536a}
+ 
+body.light-theme .profile-field input,
+ 
+body.light-theme .profile-field input[readonly]{
+ 
+background:#fff;color:#202b42;border-color:#d9dfeb
+ 
 }
-
-.send-btn {
-    padding: 10px 19px;
-    color: white;
-    background: linear-gradient(135deg,#7777ed,#9b79e9);
-    border: none;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 750;
-    transition: .2s ease;
+ 
+body.light-theme .profile-field input[readonly]{
+ 
+background:#eef1f7;color:#68748b
+ 
 }
-
-.send-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px #7777ed40;
+ 
+body.light-theme .profile-field input::placeholder{color:#929caf}
+ 
+body.light-theme .profile-info-row{border-color:#e1e5ef}
+ 
+body.light-theme .profile-info-row span:first-child{color:#68748b}
+ 
+body.light-theme .profile-info-row span:last-child{color:#202b42}
+ 
+body.light-theme .profile-back{
+ 
+background:#f2f3fa;color:#39455e;border-color:#dce1ec
+ 
 }
-
-.send-btn:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-    transform: none;
+ 
+body.light-theme .username-hint{color:#68748b}
+ 
+ 
+ 
+/* Workspace cards and project items */
+ 
+body.light-theme .workspace-card{
+ 
+background:#f8f9fd;border-color:#e0e4ef
+ 
 }
-
-.footer {
-    margin-top: 27px;
-    color: #a0a1b4;
-    text-align: center;
-    font-size: 11px;
+ 
+body.light-theme .workspace-card h3{color:#202b42}
+ 
+body.light-theme .workspace-card p{color:#68748b}
+ 
+body.light-theme .workspace-note{color:#68748b}
+ 
+body.light-theme .workspace-empty{
+ 
+color:#68748b;border-color:#cbd3e2
+ 
 }
-
-@keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+ 
+body.light-theme .project-item{
+ 
+background:#fff;border-color:#e0e4ef
+ 
 }
-
-@keyframes blink {
-    50% { opacity: 0; }
+ 
+body.light-theme .project-item h3{color:#202b42}
+ 
+body.light-theme .project-item p{color:#68748b}
+ 
+body.light-theme .project-actions button,
+ 
+body.light-theme .setting-row button{
+ 
+background:#f1f2fa;color:#39455e;border-color:#dce1ec
+ 
 }
-
-@media(max-width:1000px) {
-    .sidebar { width: 205px; }
-    .main { padding: 25px; }
-    .tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ 
+body.light-theme .setting-row{border-color:#e1e5ef}
+ 
+body.light-theme .setting-row h3{color:#202b42}
+ 
+body.light-theme .setting-row p{color:#68748b}
+ 
+ 
+ 
+/* Chat */
+ 
+body.light-theme .chat-box,
+ 
+body.light-theme .chat-messages{background:#f7f8fc;border-color:#e0e4ef}
+ 
+body.light-theme .empty-state{color:#68748b}
+ 
+body.light-theme .empty-state h3{color:#202b42}
+ 
+body.light-theme .message-label{color:#75819a}
+ 
+body.light-theme .ai .message-content{
+ 
+background:#e9ecf5;color:#202b42
+ 
 }
-
-@media(max-width:650px) {
-    body { padding: 0; }
-    .dashboard { min-height: 100vh; border-radius: 0; }
-    .sidebar { display: none; }
-    .main { padding: 20px 16px; }
-    .topbar { margin-bottom: 35px; }
-    .search-box { width: 100%; }
-    .tools-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tool-card { min-height: 145px; padding: 14px; }
-    .top-actions { gap: 8px; }
-    .credits { padding: 9px; font-size: 11px; }
-    .welcome h1 { font-size: 25px; }
-    .message { max-width: 95%; }
+ 
+body.light-theme .ai .message-content pre{
+ 
+background:#20263a;color:#f1f3ff;border-color:#3c4660
+ 
 }
-
-@media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
+ 
+body.light-theme .ai .message-content code{color:#5548bd}
+ 
+body.light-theme .ai .message-content pre code{color:#f1f3ff}
+ 
+body.light-theme .ai .message-content blockquote{color:#68748b}
+ 
+body.light-theme .chat-input-area{
+ 
+background:#fff;border-color:#e0e4ef
+ 
 }
+ 
+body.light-theme #promptInput{
+ 
+background:#f7f8fc;color:#202b42;border-color:#dce1ec
+ 
+}
+ 
+body.light-theme #promptInput::placeholder{color:#929caf}
+ 
+body.light-theme .input-footer{color:#75819a}
+ 
+body.light-theme .clear-btn{background:#eeedff;color:#6259d9}
+ 
+ 
+ 
+/* Workspace input fields */
+ 
+body.light-theme .workspace-input,
+ 
+body.light-theme .workspace-textarea{
+ 
+background:#fff;color:#202b42;border-color:#d9dfeb
+ 
+}
+ 
+body.light-theme .workspace-input::placeholder,
+ 
+body.light-theme .workspace-textarea::placeholder{color:#929caf}
+ 
+body.light-theme .workspace-input:focus,
+ 
+body.light-theme .workspace-textarea:focus{border-color:#8585ff}
+ 
+ 
+ 
+/* Tool output */
+ 
+body.light-theme .tool-result{
+ 
+background:#f1f3fa;color:#202b42;border-color:#e0e4ef
+ 
+}
+ 
+ 
+ 
+/* Preserve white text on colored buttons */
+ 
+body.light-theme .home-primary-btn,
+ 
+body.light-theme .workspace-btn,
+ 
+body.light-theme .profile-save-btn,
+ 
+body.light-theme .send-btn,
+ 
+body.light-theme .auth-primary,
+ 
+body.light-theme .continue-btn{
+ 
+color:#fff
+ 
+}
+ 
+ 
+ 
+/* Hero intentionally remains dark */
+ 
+body.light-theme .home-hero h1{color:#fff!important}
+ 
+body.light-theme .home-hero p{color:#b2b1d0}
+ 
+body.light-theme .home-hero .home-eyebrow{color:#c1baff}
+ 
+body.light-theme .home-hero .home-secondary-btn{color:#e8e6ff}
+ 
+ 
+ 
+/* Modal and auth remain dark regardless of workspace theme */
+ 
+body.light-theme .username-modal-card,
+ 
+body.light-theme .auth-card{color:#f0f0ff}
+ 
+ 
+ 
+/* SCROLL PERFORMANCE OPTIMIZATION */
+ 
+html{
+ 
+  scroll-behavior:smooth;
+ 
+  -webkit-text-size-adjust:100%;
+ 
+}
+ 
+body{
+ 
+  overscroll-behavior-y:contain;
+ 
+  -webkit-overflow-scrolling:touch;
+ 
+}
+ 
+/* The dashboard panels already have nearly-opaque backgrounds.
+ 
+   Removing large-area backdrop filters reduces repaint work while scrolling. */
+ 
+.sidebar,.main{
+ 
+  -webkit-backdrop-filter:none!important;
+ 
+  backdrop-filter:none!important;
+ 
+}
+ 
+@media(prefers-reduced-motion:reduce){
+ 
+  html{scroll-behavior:auto}
+ 
+  *,*::before,*::after{
+ 
+    scroll-behavior:auto!important;
+ 
+    animation-duration:.01ms!important;
+ 
+    animation-iteration-count:1!important;
+ 
+    transition-duration:.01ms!important;
+ 
+  }
+ 
+}
+ 
+ 
+ 
+/* Responsive */
+ 
+@media(max-width:900px){.sidebar{width:190px}.tools-grid,.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ 
+@media(max-width:650px){
+ 
+.brand-image{width:180px;height:60px}
+ 
+.landing-logo{margin-bottom:48px}
+ 
+.hero-title{letter-spacing:-1.7px}
+ 
+.hero-description{font-size:13px}
+ 
+.landing-footer{margin-top:48px}
+ 
+.app{padding:8px;gap:8px}
+ 
+.sidebar{width:62px;padding:18px 7px;align-items:center;background:#151529;border-color:#30304b}
+ 
+.logo{padding:0;margin-bottom:25px}
+ 
+.logo .brand-image{width:46px;height:35px}
+ 
+.nav-label,.nav-text,.support-box{display:none}
+ 
+.nav-item{justify-content:center;padding:12px 8px;width:45px}
+ 
+.main{padding:14px;background:rgba(22,22,42,.96)}
+ 
+.topbar{margin-bottom:18px}
+ 
+.search{width:45%}
+ 
+.tools-grid,.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ 
+.tool-card{padding:13px}
+ 
+.chat-messages{height:320px;min-height:280px;padding:13px}
+ 
+.message{max-width:95%}
+ 
+.user-email{display:none}
+ 
+.auth-card{padding:25px 20px}
+ 
+.username-modal-card{padding:27px 21px}
+ 
+.profile-card{padding:15px}
+ 
+.profile-fields{grid-template-columns:1fr}
+ 
+.profile-identity{padding:0 8px;gap:12px}
+ 
+.profile-large-avatar{width:70px;height:70px}
+ 
+.profile-identity h2{font-size:16px}
+ 
+.page-heading{font-size:22px}
+ 
+.project-item{align-items:flex-start;flex-direction:column}
+ 
+.home-hero{padding:25px 20px;min-height:250px}
+ 
+.home-hero::after{right:0;font-size:90px}
+ 
+.home-stats{gap:8px}
+ 
+.home-stat{padding:12px}
+ 
+.home-stat strong{font-size:17px}
+ 
+.home-stat-top{font-size:9px}
+ 
+.home-bottom-grid{grid-template-columns:1fr}
+ 
+.chat-page-header h1{font-size:22px}
+ 
+}
+ 
+input[type=checkbox]{accent-color:#8585ff}
+ 
+::selection{background:rgba(133,133,255,.35);color:white}
+ 
+ 
+ 
+ 
+/* REWARDED AD EARN-CREDITS PANEL */
+.earn-credits-card{border:1px solid rgba(145,137,255,.25);border-radius:15px;padding:16px;margin:0 0 20px;background:linear-gradient(130deg,rgba(105,110,224,.13),rgba(152,117,237,.08))}
+.earn-credits-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.earn-credits-top h3{font-size:15px;margin:0}
+.earn-credits-tag{font-size:10px;font-weight:800;color:#a9a3ff;background:rgba(133,133,255,.13);border:1px solid rgba(133,133,255,.2);border-radius:20px;padding:6px 9px;white-space:nowrap}
+.earn-credits-card p{font-size:11px;line-height:1.6;opacity:.72;margin:0 0 12px}
+.earn-credits-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.earn-credits-meta span{font-size:10px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.055);border:1px solid rgba(150,150,255,.12)}
+.earn-ad-button{width:100%;border:0;border-radius:10px;padding:12px 14px;background:linear-gradient(110deg,#696ee0,#9875ed);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.earn-ad-button:disabled{opacity:.55;cursor:not-allowed}
+.earn-ad-status{font-size:11px;line-height:1.5;margin-top:9px;min-height:16px;color:#aaa8ff}
+.earn-ad-status.error{color:#ff9298}.earn-ad-status.success{color:#63d9a5}
+body.light-theme .earn-credits-card{background:linear-gradient(130deg,#f0efff,#f7f4ff);border-color:#dedbff}
+body.light-theme .earn-credits-card h3{color:#202b42}
+body.light-theme .earn-credits-card p{color:#68748b}
+body.light-theme .earn-credits-meta span{background:#fff;border-color:#e3e1f7;color:#59627a}
+ 
+/* QRVEXA CREDIT WALLET */
+ 
+#creditDisplay{cursor:pointer;user-select:none}
+ 
+.credit-modal{position:fixed;inset:0;z-index:10050;background:rgba(5,8,20,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+ 
+.credit-modal.show{display:flex}
+ 
+.credit-modal-card{width:min(520px,100%);max-height:min(78vh,680px);overflow:auto;background:var(--panel,#171a2b);border:1px solid rgba(150,150,255,.22);border-radius:20px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.4);color:var(--text,#fff)}
+ 
+.credit-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+ 
+.credit-modal-head h2{font-size:20px;margin:0}
+ 
+.credit-modal-close{border:0;background:rgba(255,255,255,.09);color:inherit;border-radius:10px;padding:8px 12px;cursor:pointer}
+ 
+.credit-wallet-balance{font-size:30px;font-weight:800;margin:8px 0 18px;color:#a9a3ff}
+ 
+.credit-history-list{display:grid;gap:9px}
+ 
+.credit-history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid rgba(150,150,255,.14);border-radius:12px;background:rgba(255,255,255,.035)}
+ 
+.credit-history-item strong{display:block;font-size:13px}
+ 
+.credit-history-item small{display:block;opacity:.65;font-size:11px;margin-top:4px}
+ 
+.credit-history-amount{font-weight:800;white-space:nowrap}
+ 
+.credit-history-amount.positive{color:#54d6a0}.credit-history-amount.negative{color:#ff8585}
+ 
+.credit-history-empty{opacity:.65;text-align:center;padding:24px 8px;font-size:13px}
+ 
+.credit-daily-note{font-size:12px;opacity:.7;margin:-10px 0 16px}
+ 
 </style>
+ 
 </head>
-
-<body>
-
-<div class="dashboard">
-
-    <aside class="sidebar">
-        <div class="logo">
-            <div class="logo-icon">Q</div>
-            QRVEXA
-        </div>
-
-        <div class="nav-label">WORKSPACE</div>
-        <div class="nav-item active"><span class="nav-icon">⌂</span> Dashboard</div>
-        <div class="nav-item"><span class="nav-icon">✧</span> AI Chat</div>
-        <div class="nav-item"><span class="nav-icon">▦</span> Tools</div>
-        <div class="nav-item"><span class="nav-icon">◈</span> Projects</div>
-        <div class="nav-item"><span class="nav-icon">♧</span> Leaderboard</div>
-
-        <div class="nav-label">ACCOUNT</div>
-        <div class="nav-item"><span class="nav-icon">◉</span> Profile</div>
-        <div class="nav-item"><span class="nav-icon">⚙</span> Settings</div>
-
-        <div class="sidebar-bottom">
-            <div class="nav-item"><span class="nav-icon">?</span> Help & Support</div>
-            <div class="nav-item"><span class="nav-icon">✉</span> Feedback</div>
-        </div>
-    </aside>
-
-    <main class="main">
-
-        <header class="topbar">
-            <div class="search-box">
-                <span>⌕</span>
-                <input type="text" placeholder="Search anything...">
-            </div>
-
-            <div class="top-actions">
-                <div class="credits">✦ 120 Credits</div>
-                <div class="avatar">Q</div>
-            </div>
-        </header>
-
-        <section class="welcome">
-            <h1>
-                <span id="welcomeText"></span><span class="cursor"></span>
-            </h1>
-            <p>
-                Your intelligent workspace for creativity, productivity
-                and everything in between.
-            </p>
-        </section>
-
-        <section>
-            <div class="section-heading">
-                <h2>Explore QRVEXA</h2>
-                <span>View all tools →</span>
-            </div>
-
-            <div class="tools-grid">
-                <div class="tool-card">
-                    <div class="tool-icon">✧</div>
-                    <h3>AI Chat</h3>
-                    <p>Chat, ask questions and get intelligent answers.</p>
-                </div>
-
-                <div class="tool-card">
-                    <div class="tool-icon">⚡</div>
-                    <h3>AI Tools</h3>
-                    <p>Discover useful tools for everyday tasks.</p>
-                </div>
-
-                <div class="tool-card">
-                    <div class="tool-icon">🎨</div>
-                    <h3>Designer</h3>
-                    <p>Bring your creative ideas to life.</p>
-                </div>
-
-                <div class="tool-card">
-                    <div class="tool-icon">⌘</div>
-                    <h3>Coder</h3>
-                    <p>Write, understand and improve your code.</p>
-                </div>
-
-                <div class="tool-card">
-                    <div class="tool-icon">⌕</div>
-                    <h3>Research</h3>
-                    <p>Explore information and learn new things.</p>
-                </div>
-
-                <div class="tool-card">
-                    <div class="tool-icon">✎</div>
-                    <h3>Writing</h3>
-                    <p>Create, rewrite and improve your content.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="chat-section">
-            <h2>What can I help you with?</h2>
-            <p>Ask anything and get a response from Gemini.</p>
-
-            <div
-                class="chat-messages"
-                id="chatMessages"
-                aria-live="polite"
-                aria-label="Chat messages"
-            ></div>
-
-            <div class="prompt-box">
-                <textarea
-                    id="prompt"
-                    placeholder="Ask QRVEXA anything..."
-                    aria-label="Your message"
-                ></textarea>
-
-                <div class="prompt-bottom">
-                    <select class="model-select" disabled>
-                        <option>Gemini 2.5 Flash</option>
-                    </select>
-
-                    <button
-                        class="send-btn"
-                        id="sendButton"
-                        onclick="sendPrompt()"
-                    >
-                        Send ↗
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <div class="footer">
-            © 2026 QRVEXA. All rights reserved.
-        </div>
-
-    </main>
+ 
+ 
+ 
+<body class="auth-boot">
+ 
+<canvas id="mouseTrail"></canvas>
+ 
+<div class="mouse-glow" id="mouseGlow"></div>
+ 
+<div id="bootScreen"><div class="boot-spinner"></div><div class="boot-text">LOADING QRVEXA...</div></div>
+ 
+ 
+ 
+<section class="landing" id="landingScreen">
+ 
+<div class="landing-grid"></div><div class="landing-orb one"></div><div class="landing-orb two"></div><div class="landing-orb three"></div>
+ 
+<div class="landing-content">
+ 
+<div class="landing-logo"><img class="brand-image" src="/assets/qrvexa-logo-transparent.png" alt="QRVEXA Logo"></div>
+ 
+<div class="landing-badge"><span class="live-dot"></span>YOUR ALL-IN-ONE AI WORKSPACE</div>
+ 
+<h1 class="hero-title"><span id="heroTyping"></span><span class="hero-cursor" id="heroCursor">|</span></h1>
+ 
+<p class="hero-description">One powerful platform to chat, create, research, code and bring your ideas to life. Everything you need, all in one place.</p>
+ 
+<div class="landing-actions"><button class="get-started" id="getStarted">Get Started <span>→</span></button></div>
+ 
+<div class="landing-footer">Built for ideas. Designed for possibilities.<span>✦</span>Powered by AI</div>
+ 
 </div>
-
+ 
+</section>
+ 
+ 
+ 
+<section class="auth-screen" id="authScreen">
+ 
+<div class="landing-grid"></div><div class="landing-orb one"></div><div class="landing-orb two"></div>
+ 
+<div class="auth-card">
+ 
+<div class="auth-logo"><img class="brand-image" src="/assets/qrvexa-logo-transparent.png" alt="QRVEXA Logo"></div>
+ 
+<p class="auth-subtitle">One Platform. Infinite Possibilities.</p>
+ 
+ 
+ 
+<div id="loginPanel">
+ 
+<h2 class="auth-title">Welcome back</h2><p class="auth-description">Sign in to continue to your workspace.</p>
+ 
+<div id="loginMessage" class="auth-message"></div>
+ 
+<form id="loginForm">
+ 
+<div class="auth-field"><label>Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+ 
+<div class="auth-field"><label>Password</label><div class="password-wrap"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="show-password" type="button" data-target="loginPassword">Show</button></div></div>
+ 
+<div class="auth-options"><label><input id="rememberMe" type="checkbox" checked> Remember me</label><a class="auth-link" id="forgotLink">Forgot password?</a></div>
+ 
+<button class="auth-primary" id="loginButton" type="submit">Login</button>
+ 
+</form>
+ 
+<div class="auth-divider">OR CONTINUE WITH</div>
+ 
+<button class="google-btn" id="googleLogin" type="button">
+ 
+<svg class="google-icon" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.68 5.95c4.48-4.14 7.1-10.24 7.1-17.6z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.57 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.68-5.95c-2.13 1.45-4.87 2.3-8.22 2.3-6.26 0-11.57-4.22-13.46-9.92l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+ 
+Continue with Google</button>
+ 
+<p class="auth-switch">Don't have an account? <a class="auth-link" id="showSignup">Sign up</a></p>
+ 
+</div>
+ 
+ 
+ 
+<div id="signupPanel" class="auth-hidden">
+ 
+<h2 class="auth-title">Create your account</h2><p class="auth-description">Join QRVEXA and explore your AI workspace.</p>
+ 
+<div id="signupMessage" class="auth-message"></div>
+ 
+<form id="signupForm">
+ 
+<div class="auth-field"><label>Your name</label><input id="signupName" type="text" placeholder="Your name" autocomplete="name" required></div>
+ 
+<div class="auth-field"><label>Choose username</label><div class="username-input-wrap"><input id="signupUsername" type="text" placeholder="e.g. qrvexa_user" autocomplete="username" minlength="3" maxlength="20" required><span id="signupUsernameStatus" class="username-status"></span></div><p id="signupUsernameHint" class="username-hint">3–20 characters. Letters, numbers and underscore only.</p></div>
+ 
+<div class="auth-field"><label>Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+ 
+<div class="auth-field"><label>Password</label><div class="password-wrap"><input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required><button class="show-password" type="button" data-target="signupPassword">Show</button></div></div>
+ 
+<button class="auth-primary" id="signupButton" type="submit">Create Account</button>
+ 
+</form>
+ 
+<div class="auth-divider">OR CONTINUE WITH</div>
+ 
+<button class="google-btn" id="googleSignup" type="button">Continue with Google</button>
+ 
+<p class="auth-switch">Already have an account? <a class="auth-link" id="showLogin">Login</a></p>
+ 
+</div>
+ 
+ 
+ 
+<div id="forgotPanel" class="auth-hidden">
+ 
+<h2 class="auth-title">Forgot password?</h2><p class="auth-description">Enter your email and we'll send you a reset link.</p>
+ 
+<div id="forgotMessage" class="auth-message"></div>
+ 
+<form id="forgotForm"><div class="auth-field"><label>Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com" required></div><button class="auth-primary" id="forgotButton" type="submit">Send Reset Link</button></form>
+ 
+<a class="auth-back" id="backToLogin">← Back to Login</a>
+ 
+</div>
+ 
+ 
+ 
+<div id="resetPanel" class="auth-hidden">
+ 
+<h2 class="auth-title">Set new password</h2><p class="auth-description">Choose a new password for your account.</p>
+ 
+<div id="resetMessage" class="auth-message"></div>
+ 
+<form id="resetForm"><div class="auth-field"><label>New password</label><input id="newPassword" type="password" minlength="8" placeholder="At least 8 characters" required></div><div class="auth-field"><label>Confirm password</label><input id="confirmPassword" type="password" minlength="8" placeholder="Confirm your password" required></div><button class="auth-primary" id="resetButton" type="submit">Update Password</button></form>
+ 
+</div>
+ 
+<a class="back-landing" id="backToLanding">← Back to Get Started</a>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<div class="username-modal" id="usernameModal">
+ 
+<div class="username-modal-card">
+ 
+<div class="modal-logo"><img class="brand-image" src="/assets/qrvexa-logo-transparent.png" alt="QRVEXA Logo"></div>
+ 
+<div class="modal-icon">✦</div><h2>Choose your username</h2>
+ 
+<p class="modal-description">One last step! Create your unique QRVEXA username to continue to your workspace.</p>
+ 
+<div id="modalError" class="modal-error"></div>
+ 
+<div class="modal-field"><label>Your username</label><div class="username-input-wrap"><input id="googleUsername" type="text" placeholder="Choose a unique username" minlength="3" maxlength="20" autocomplete="username"><span id="googleUsernameStatus" class="username-status"></span></div><p id="googleUsernameHint" class="username-hint">3–20 characters. Letters, numbers and underscore only.</p></div>
+ 
+<button class="continue-btn" id="continueQrvexa" type="button">Continue with QRVEXA →</button>
+ 
+</div>
+ 
+</div>
+ 
+ 
+ 
+<div class="app" id="app">
+ 
+<aside class="sidebar">
+ 
+<div class="logo"><img class="brand-image" src="/assets/qrvexa-logo-transparent.png" alt="QRVEXA Logo"></div>
+ 
+<div class="nav-label">WORKSPACE</div>
+ 
+<div class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></div>
+ 
+<div class="nav-item" data-page="chat"><span class="nav-icon">◈</span><span class="nav-text">AI Chat</span></div>
+ 
+<div class="nav-item" data-page="tools"><span class="nav-icon">✧</span><span class="nav-text">AI Tools</span></div>
+ 
+<div class="nav-item" data-page="projects"><span class="nav-icon">▣</span><span class="nav-text">Projects</span></div>
+ 
+<div class="nav-item" data-page="leaderboard"><span class="nav-icon">♧</span><span class="nav-text">Leaderboard</span></div>
+ 
+<div class="nav-label">PERSONAL</div>
+ 
+<div class="nav-item" data-page="profile"><span class="nav-icon">◉</span><span class="nav-text">Profile</span></div>
+ 
+<div class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></div>
+ 
+<div class="nav-item" data-page="feedback"><span class="nav-icon">✉</span><span class="nav-text">Feedback & Support</span></div>
+ 
+<div class="sidebar-bottom"><div class="support-box"><strong>Need some help?</strong><p>We're here to help you.</p><button type="button" onclick="showPage('feedback')">Get Support</button></div></div>
+ 
+</aside>
+ 
+ 
+ 
+<main class="main">
+ 
+<header class="topbar">
+ 
+<div class="search"><span>⌕</span><input id="globalSearch" type="text" placeholder="Search pages..."></div>
+ 
+<div class="top-actions">
+ 
+<div class="credits" id="creditDisplay">✦ Loading Credits</div>
+ 
+<span class="user-email" id="userEmail"></span>
+ 
+<img class="avatar" id="userAvatar" alt="Profile" src="" style="display:none">
+ 
+<div class="avatar" id="userAvatarFallback">Q</div>
+ 
+<button class="logout-btn" id="logoutButton" type="button">Logout</button>
+ 
+</div>
+ 
+</header>
+ 
+ 
+ 
+<div id="dashboardPage">
+ 
+<section class="home-hero">
+ 
+<div class="home-hero-content">
+ 
+<div class="home-eyebrow"><span></span> YOUR CREATIVE AI SPACE</div>
+ 
+<h1 id="welcomeText">Welcome to <span>QRVEXA</span></h1>
+ 
+<p>Your ideas deserve more than ordinary tools. Chat, create and explore — all from one intelligent workspace.</p>
+ 
+<div class="home-hero-actions">
+ 
+<button class="home-primary-btn" onclick="showPage('chat')">Start AI Conversation →</button>
+ 
+<button class="home-secondary-btn" onclick="showPage('tools')">Explore AI Tools ✦</button>
+ 
+</div>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<section class="home-stats">
+ 
+<div class="home-stat"><div class="home-stat-top">Your workspace <span class="home-stat-icon">✦</span></div><strong>All in one</strong><small>Everything connected</small></div>
+ 
+<div class="home-stat"><div class="home-stat-top">Available credits <span class="home-stat-icon">◈</span></div><strong id="homeCreditCount">—</strong><small>Use credits for AI features</small></div>
+ 
+<div class="home-stat"><div class="home-stat-top">Your account <span class="home-stat-icon">◉</span></div><strong id="homeAccountName">Ready</strong><small>Your personal AI workspace</small></div>
+ 
+</section>
+ 
+ 
+ 
+<section>
+ 
+<div class="home-section-top"><h2>Explore AI Tools</h2><span>YOUR CREATIVE TOOLKIT</span></div>
+ 
+<div class="tools-grid">
+ 
+<div class="tool-card" onclick="showPage('chat')"><div class="tool-icon">✧</div><h3>AI Chat</h3><p>Chat with AI and get instant answers.</p><span class="tool-open">Open Chat <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card featured" onclick="showPage('tools')"><div class="tool-icon">⚡</div><h3>AI Tools</h3><p>Explore six focused AI creation tools.</p><span class="tool-open">Explore Tools <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('writing')"><div class="tool-icon">✎</div><h3>AI Writer</h3><p>Write, rewrite and improve your content.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('summarizer')"><div class="tool-icon">⚡</div><h3>AI Summarizer</h3><p>Summarize long text into key points.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('translator')"><div class="tool-icon">🌐</div><h3>AI Translator</h3><p>Translate text between languages.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('image')"><div class="tool-icon">🖼️</div><h3>AI Image Creator</h3><p>Turn your ideas into image prompts and concepts.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('video')"><div class="tool-icon">🎬</div><h3>AI Video Creator</h3><p>Develop video ideas and scene descriptions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('design')"><div class="tool-icon">🎨</div><h3>AI Design</h3><p>Explore layouts, colors and creative directions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<div class="home-bottom-grid">
+ 
+<div class="home-panel">
+ 
+<h3>Need a little inspiration?</h3>
+ 
+<p>Choose an idea to start a new AI conversation.</p>
+ 
+<div class="suggestion-list">
+ 
+<button class="suggestion-chip" onclick="startSuggestedChat('Explain an interesting new technology in simple words.')">Explore technology</button>
+ 
+<button class="suggestion-chip" onclick="startSuggestedChat('Help me brainstorm a creative project idea.')">Brainstorm ideas</button>
+ 
+<button class="suggestion-chip" onclick="startSuggestedChat('Teach me a useful coding concept with an example.')">Learn coding</button>
+ 
+<button class="suggestion-chip" onclick="startSuggestedChat('Help me write a professional introduction.')">Write something</button>
+ 
+</div>
+ 
+</div>
+ 
+<div class="home-panel">
+ 
+<div class="home-tip-icon">✦</div>
+ 
+<h3>Your ideas. Your workspace.</h3>
+ 
+<p>Use AI Chat for conversations, AI Tools for focused tasks, and Projects to organize your work. Your QRVEXA workspace starts here.</p>
+ 
+</div>
+ 
+</div>
+ 
+</div>
+ 
+ 
+ 
+<section class="profile-page" id="profilePage">
+ 
+<button class="profile-back" onclick="showPage('dashboard')" type="button">← Back to Dashboard</button>
+ 
+<div class="profile-header"><h1>My Profile</h1><p>Manage your QRVEXA account information.</p></div>
+ 
+<div class="profile-card">
+ 
+<div class="profile-cover"></div>
+ 
+<div class="profile-identity">
+ 
+<img id="profilePhoto" class="profile-large-avatar" src="" alt="Profile photo" style="display:none">
+ 
+<div id="profilePhotoFallback" class="profile-large-avatar">Q</div>
+ 
+<div><h2 id="profileDisplayName">Your Name</h2><p id="profileEmailText">your@email.com</p></div>
+ 
+</div>
+ 
+<div class="profile-fields">
+ 
+<div class="profile-field"><label>Full Name</label><input id="profileFullName" type="text" maxlength="80" placeholder="Your full name"></div>
+ 
+<div class="profile-field"><label>Username</label><input id="profileUsername" type="text" minlength="3" maxlength="20" placeholder="your_username"></div>
+ 
+<div class="profile-field"><label>Email Address</label><input id="profileEmail" type="email" readonly></div>
+ 
+<div class="profile-field"><label>Account Provider</label><input id="profileProvider" type="text" readonly></div>
+ 
+</div>
+ 
+<div id="profileUsernameHint" class="username-hint">Username: 3–20 characters, letters, numbers and underscore only.</div>
+ 
+<div class="profile-save-row"><button class="profile-save-btn" id="saveProfileButton" type="button">Save Changes</button><span id="profileMessage" class="profile-message"></span></div>
+ 
+</div>
+ 
+<div class="profile-card">
+ 
+<h3 style="font-size:15px;margin-bottom:10px">Account Information</h3>
+ 
+<div class="profile-info-row"><span>QRVEXA User ID</span><span id="profileUserId">—</span></div>
+ 
+<div class="profile-info-row"><span>Account Created</span><span id="profileCreatedAt">—</span></div>
+ 
+<div class="profile-info-row"><span>Email Verification</span><span id="profileVerified">—</span></div>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<section class="workspace-page" id="chatPage">
+ 
+<div class="chat-page-header">
+ 
+<div><h1>AI Chat</h1><p>Your personal AI conversation workspace.</p></div>
+ 
+<button class="clear-btn" id="clearChat" type="button">Clear Chat</button>
+ 
+</div>
+ 
+<div class="chat-box">
+ 
+<div class="chat-messages" id="chatMessages">
+ 
+<div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><h3>How can I help you today?</h3><p>Ask anything and start a conversation.</p></div>
+ 
+</div>
+ 
+<div class="chat-input-area">
+ 
+<div class="input-row"><textarea id="promptInput" placeholder="Ask QRVEXA anything..." rows="1"></textarea><button class="send-btn" id="sendBtn" type="button">Send ➤</button></div>
+ 
+<div class="input-footer"><span>Press Enter to send · Shift + Enter for new line</span><span class="model-name">AI Assistant</span></div>
+ 
+</div>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<section class="workspace-page" id="toolsPage">
+ 
+<h1 class="page-heading">AI Tools</h1>
+ 
+<p class="page-subtitle">Choose your creative tool and bring your ideas to life.</p>
+ 
+<div class="tools-grid" id="aiToolsGrid">
+ 
+<div class="tool-card" onclick="openAITool('writing')"><div class="tool-icon">✎</div><h3>AI Writer</h3><p>Write, rewrite and improve your content.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('summarizer')"><div class="tool-icon">⚡</div><h3>AI Summarizer</h3><p>Summarize long text into key points.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('translator')"><div class="tool-icon">🌐</div><h3>AI Translator</h3><p>Translate text between languages.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('image')"><div class="tool-icon">🖼️</div><h3>AI Image Creator</h3><p>Turn your ideas into image prompts and concepts.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('video')"><div class="tool-icon">🎬</div><h3>AI Video Creator</h3><p>Develop video ideas and scene descriptions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('design')"><div class="tool-icon">🎨</div><h3>AI Design</h3><p>Explore layouts, colors and creative directions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+</div>
+ 
+<div id="toolWorkspace" style="display:none;margin-top:25px">
+ 
+<div class="workspace-card">
+ 
+<div class="workspace-row"><h2 id="toolTitle">AI Tool</h2><button class="profile-back" onclick="closeAITool()">← Close</button></div>
+ 
+<p id="toolDescription"></p>
+ 
+<textarea class="workspace-textarea" id="toolInput" placeholder="Enter your instructions or text..."></textarea>
+ 
+<button class="workspace-btn" id="runToolButton" onclick="runAITool()">Generate →</button>
+ 
+<div class="tool-result" id="toolResult" style="display:none"></div>
+ 
+</div>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<section class="workspace-page" id="projectsPage">
+ 
+<h1 class="page-heading">My Projects</h1><p class="page-subtitle">Create and manage your workspace projects.</p>
+ 
+<div class="workspace-card">
+ 
+<h3>Create a new project</h3>
+ 
+<input class="workspace-input" id="newProjectName" maxlength="60" placeholder="Enter project name">
+ 
+<textarea class="workspace-textarea" id="newProjectDescription" placeholder="Project description (optional)"></textarea>
+ 
+<button class="workspace-btn" onclick="createProject()">+ Create Project</button>
+ 
+</div>
+ 
+<h2 class="section-heading">Your projects</h2><div id="projectList"></div>
+ 
+</section>
+ 
+ 
+ 
+<section class="workspace-page" id="leaderboardPage">
+ 
+<h1 class="page-heading">Leaderboard</h1><p class="page-subtitle">QRVEXA community rankings.</p>
+ 
+<div class="workspace-card"><div class="workspace-icon">🏆</div><h3>Community leaderboard</h3><p id="leaderboardStatus">Leaderboard database is not connected yet.</p><p class="workspace-note">Real rankings require a Supabase credits table and a secure ranking query. No fake rankings are displayed.</p><button class="workspace-btn" onclick="showPage('feedback')">Suggest a leaderboard feature</button></div>
+ 
+</section>
+ 
+ 
+ 
+<section class="workspace-page" id="settingsPage">
+ 
+<h1 class="page-heading">Settings</h1><p class="page-subtitle">Manage your QRVEXA workspace preferences.</p>
+ 
+<div class="workspace-card">
+ 
+<div class="setting-row"><div><h3>Appearance</h3><p>Switch between dark and light workspace themes.</p></div><button onclick="toggleWorkspaceTheme()">Toggle Theme</button></div>
+ 
+<div class="setting-row"><div><h3>Chat history</h3><p>Clear your saved conversation from this browser.</p></div><button onclick="clearSavedChat()">Clear History</button></div>
+ 
+<div class="setting-row"><div><h3>Account profile</h3><p>Manage your username and account details.</p></div><button onclick="showPage('profile')">Open Profile</button></div>
+ 
+<div class="setting-row"><div><h3>Sign out</h3><p>Sign out of your QRVEXA account.</p></div><button onclick="document.getElementById('logoutButton').click()">Logout</button></div>
+ 
+</div>
+ 
+</section>
+ 
+ 
+ 
+<section class="workspace-page" id="feedbackPage">
+ 
+<h1 class="page-heading">Feedback & Support</h1><p class="page-subtitle">Tell us what you think about QRVEXA.</p>
+ 
+<div class="workspace-card">
+ 
+<h3>Send feedback</h3>
+ 
+<input class="workspace-input" id="feedbackSubject" maxlength="100" placeholder="Subject">
+ 
+<textarea class="workspace-textarea" id="feedbackText" maxlength="3000" placeholder="Write your feedback here..."></textarea>
+ 
+<button class="workspace-btn" onclick="submitFeedback()">Submit Feedback</button>
+ 
+<p id="feedbackStatus" class="workspace-note"></p>
+ 
+</div>
+ 
+</section>
+ 
+</main>
+ 
+</div>
+ 
+ 
+ 
+<div class="credit-modal" id="creditModal" aria-hidden="true">
+ 
+ <div class="credit-modal-card" role="dialog" aria-modal="true" aria-labelledby="creditModalTitle">
+ 
+  <div class="credit-modal-head"><h2 id="creditModalTitle">✦ Credit Wallet</h2><button class="credit-modal-close" id="closeCreditModal" type="button">Close ✕</button></div>
+ 
+  <div class="credit-wallet-balance" id="walletModalBalance">Loading...</div>
+ 
+  <p class="credit-daily-note">New account: 100 credits · Daily login reward: 30 credits · AI Chat: 2 credits per message</p>
+ 
+  <section class="earn-credits-card" aria-label="Earn credits by watching ads">
+   <div class="earn-credits-top"><h3>🎬 Earn free credits</h3><span class="earn-credits-tag">REWARDED ADS</span></div>
+   <p>Watch a rewarded ad to earn credits. Credits are added only after the ad provider and QRVEXA server verify the reward.</p>
+   <div class="earn-credits-meta"><span>+10 credits / completed ad</span><span>Up to 30 ads daily</span><span>300 credits daily max</span></div>
+   <button class="earn-ad-button" id="watchRewardedAdBtn" type="button" disabled>Ad setup pending</button>
+   <div class="earn-ad-status" id="rewardedAdStatus" role="status" aria-live="polite">Rewarded ads will be enabled after the ad unit and server verification are configured.</div>
+  </section>
+ 
+  <h3 style="font-size:14px;margin:0 0 10px">Transaction history</h3>
+ 
+  <div class="credit-history-list" id="creditHistoryList"><div class="credit-history-empty">Loading transactions...</div></div>
+ 
+ </div>
+ 
+</div>
+ 
+ 
+ 
 <script>
-// WELCOME TYPEWRITER
-
-const welcomeMessage = "Welcome to QRVEXA ✨";
-const welcomeElement = document.getElementById("welcomeText");
-let characterIndex = 0;
-
-function typeWelcome() {
-    if (characterIndex < welcomeMessage.length) {
-        welcomeElement.textContent += welcomeMessage.charAt(characterIndex);
-        characterIndex++;
-        setTimeout(typeWelcome, 65);
-    }
+ 
+/* MOUSE TRAIL ANIMATION */
+ 
+(()=>{
+ 
+const canvas=document.getElementById("mouseTrail");
+ 
+const ctx=canvas.getContext("2d");
+ 
+const glow=document.getElementById("mouseGlow");
+ 
+let width=0,height=0,dpr=1;
+ 
+let points=[];
+ 
+let mouse={x:-100,y:-100};
+ 
+let active=false;
+ 
+let lastMove=0;
+ 
+ 
+ 
+function resize(){
+ 
+dpr=Math.min(window.devicePixelRatio||1,2);
+ 
+width=window.innerWidth;height=window.innerHeight;
+ 
+canvas.width=width*dpr;canvas.height=height*dpr;
+ 
+canvas.style.width=width+"px";
+ 
+canvas.style.height=height+"px";
+ 
+ctx.setTransform(dpr,0,0,dpr,0,0);
+ 
 }
-
-window.addEventListener("DOMContentLoaded", () => {
-    setTimeout(typeWelcome, 350);
+ 
+resize();
+ 
+window.addEventListener("resize",resize);
+ 
+ 
+ 
+window.addEventListener("pointermove",event=>{
+ 
+if(event.pointerType==="touch")return;
+ 
+mouse.x=event.clientX;mouse.y=event.clientY;
+ 
+active=true;lastMove=performance.now();
+ 
+document.body.classList.add("mouse-active");
+ 
+glow.style.left=mouse.x+"px";
+ 
+glow.style.top=mouse.y+"px";
+ 
+points.push({x:mouse.x,y:mouse.y,time:performance.now()});
+ 
+if(points.length>45)points.shift();
+ 
+scheduleTrailDraw();
+ 
+},{passive:true});
+ 
+ 
+ 
+window.addEventListener("pointerleave",()=>{
+ 
+active=false;
+ 
+document.body.classList.remove("mouse-active");
+ 
 });
-
-// CHAT ELEMENTS
-
-const promptInput = document.getElementById("prompt");
-const chatMessages = document.getElementById("chatMessages");
-const sendButton = document.getElementById("sendButton");
-
-let isSending = false;
-
-// ADD MESSAGE TO CHAT
-
-function addMessage(text, type) {
-    const message = document.createElement("div");
-    message.className = "message " + type;
-    message.textContent = text;
-
-    chatMessages.appendChild(message);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    return message;
+ 
+ 
+ 
+let trailFrame=0;
+ 
+function scheduleTrailDraw(){
+ 
+if(!trailFrame)trailFrame=requestAnimationFrame(draw);
+ 
 }
-
-// SEND MESSAGE TO BACKEND
-
-async function sendPrompt() {
-    const message = promptInput.value.trim();
-
-    if (!message || isSending) return;
-
-    isSending = true;
-    sendButton.disabled = true;
-    sendButton.textContent = "Thinking...";
-
-    addMessage(message, "user");
-    promptInput.value = "";
-
-    const loadingMessage = addMessage("QRVEXA is thinking...", "ai loading");
-
-    try {
-        const response = await fetch("/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ message })
-        });
-
-        const data = await response.json();
-
-        loadingMessage.remove();
-
-        if (!response.ok) {
-            throw new Error(data.error || "AI request failed.");
-        }
-
-        if (!data.reply) {
-            throw new Error("The AI returned an empty response.");
-        }
-
-        addMessage(data.reply, "ai");
-
-    } catch (error) {
-        loadingMessage.remove();
-
-        addMessage(
-            "Sorry! " + error.message +
-            "\n\nCheck that the backend is running and your Gemini API key is configured correctly.",
-            "error"
-        );
-
-        console.error("Chat error:", error);
-
-    } finally {
-        isSending = false;
-        sendButton.disabled = false;
-        sendButton.textContent = "Send ↗";
-        promptInput.focus();
-    }
+ 
+function draw(){
+ 
+trailFrame=0;
+ 
+const now=performance.now();
+ 
+if(now-lastMove>1800)document.body.classList.remove("mouse-active");
+ 
+ctx.clearRect(0,0,width,height);
+ 
+points=points.filter(point=>now-point.time<420);
+ 
+if(points.length>1){
+ 
+for(let i=1;i<points.length;i++){
+ 
+const previous=points[i-1],current=points[i];
+ 
+const age=(now-current.time)/420;
+ 
+const alpha=Math.max(0,1-age);
+ 
+ctx.beginPath();
+ 
+ctx.moveTo(previous.x,previous.y);
+ 
+ctx.lineTo(current.x,current.y);
+ 
+ctx.strokeStyle="rgba(165,150,255,"+(alpha*.55)+")";
+ 
+ctx.lineWidth=1.5*(1-age*.5);
+ 
+ctx.lineCap="round";
+ 
+ctx.stroke();
+ 
 }
-
-// ENTER TO SEND, SHIFT + ENTER FOR NEW LINE
-
-promptInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        sendPrompt();
-    }
+ 
+const last=points[points.length-1];
+ 
+const age=Math.max(0,1-(now-last.time)/420);
+ 
+ctx.beginPath();
+ 
+ctx.arc(last.x,last.y,2,0,Math.PI*2);
+ 
+ctx.fillStyle="rgba(195,184,255,"+age+")";
+ 
+ctx.fill();
+ 
+}
+ 
+if(points.length)scheduleTrailDraw();
+ 
+}
+ 
+})();
+ 
+ 
+ 
+/* HERO ANIMATION */
+ 
+const heroText="One Platform. Infinite Possibilities.";
+ 
+const heroTyping=document.getElementById("heroTyping");
+ 
+const heroCursor=document.getElementById("heroCursor");
+ 
+let heroIndex=0;
+ 
+function typeHeroText(){
+ 
+if(heroIndex<heroText.length){
+ 
+const character=heroText.charAt(heroIndex++);
+ 
+const span=document.createElement("span");
+ 
+span.textContent=character;
+ 
+if(heroIndex>13)span.className="text-gradient";
+ 
+heroTyping.appendChild(span);
+ 
+setTimeout(typeHeroText,65);
+ 
+}else heroCursor.style.display="none";
+ 
+}
+ 
+typeHeroText();
+ 
+ 
+ 
+const landingScreen=document.getElementById("landingScreen");
+ 
+const authScreen=document.getElementById("authScreen");
+ 
+const app=document.getElementById("app");
+ 
+const usernameModal=document.getElementById("usernameModal");
+ 
+ 
+ 
+document.getElementById("getStarted").onclick=()=>{
+ 
+landingScreen.style.display="none";
+ 
+authScreen.style.display="flex";
+ 
+showAuthPanel("loginPanel");
+ 
+};
+ 
+document.getElementById("backToLanding").onclick=()=>{
+ 
+authScreen.style.display="none";
+ 
+landingScreen.style.display="flex";
+ 
+};
+ 
+ 
+ 
+let supabaseClient=null,currentSession=null,processingUserId=null;
+ 
+let signupUsernameTimer=null,modalUsernameTimer=null,profileUsernameTimer=null;
+ 
+let signupUsernameAvailable=false,modalUsernameAvailable=false;
+ 
+let signupUsernameChecked="",modalUsernameChecked="";
+ 
+let currentProfileUsername="";
+ 
+let walletLoadSequence=0;
+ 
+ 
+ 
+async function walletRequest(endpoint,method="GET",body){
+ 
+ if(!currentSession)throw new Error("Please log in again.");
+ 
+ const response=await fetch(endpoint,{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},credentials:"same-origin",...(body?{body:JSON.stringify(body)}:{})});
+ 
+ let data={};try{data=await response.json()}catch{}
+ 
+ if(!response.ok)throw new Error(data.error||"Wallet request failed.");
+ 
+ return data;
+ 
+}
+ 
+function renderCreditBalance(balance){
+ 
+ const value=Number(balance);
+ 
+ if(!Number.isFinite(value))return;
+ 
+ document.getElementById("creditDisplay").textContent="✦ "+value+" Credits";
+ 
+ document.getElementById("homeCreditCount").textContent=String(value);
+ 
+ document.getElementById("walletModalBalance").textContent=value+" Credits";
+ 
+}
+ 
+function getWalletBalance(data){
+ 
+ // Current server.js returns { balance: number }; accept { credits } too for compatibility.
+ 
+ const raw=data?.balance ?? data?.credits ?? data?.wallet?.balance;
+ 
+ const value=Number(raw);
+ 
+ return Number.isFinite(value) && value>=0 ? value : null;
+ 
+}
+ 
+async function refreshCreditBalance(){
+ 
+ const sequence=++walletLoadSequence;
+ 
+ try{
+ 
+  const data=await walletRequest("/api/credits");
+ 
+  const balance=getWalletBalance(data);
+ 
+  if(balance===null)throw new Error("Wallet API did not return a valid balance.");
+ 
+  if(sequence===walletLoadSequence)renderCreditBalance(balance);
+ 
+  return balance;
+ 
+ }catch(error){
+ 
+  console.error("Wallet load error:",error);
+ 
+  return null;
+ 
+ }
+ 
+}
+ 
+async function initializeCreditWallet(){
+ 
+ try{
+ 
+  const data=await walletRequest("/api/credits/daily","POST",{});
+ 
+  const balance=getWalletBalance(data);
+ 
+  if(balance===null)throw new Error("Daily reward API did not return a valid balance.");
+ 
+  renderCreditBalance(balance);
+ 
+ }catch(error){
+ 
+  console.error("Daily reward check error:",error);
+ 
+  await refreshCreditBalance();
+ 
+ }
+ 
+}
+ 
+function formatCreditDate(value){
+ 
+ const date=new Date(value);
+ 
+ return Number.isNaN(date.getTime())?"":date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+ 
+}
+ 
+function creditTypeLabel(type){
+ 
+ return ({signup_bonus:"Signup bonus",daily_login:"Daily login reward",chat_usage:"AI Chat usage",refund:"AI request refund",admin_adjustment:"Credit adjustment",rewarded_ad:"Watched rewarded ad"})[type]||"Credit transaction";
+ 
+}
+ 
+async function openCreditHistory(){
+ 
+ const modal=document.getElementById("creditModal");
+ 
+ modal.classList.add("show");modal.setAttribute("aria-hidden","false");
+ 
+ const list=document.getElementById("creditHistoryList");
+ 
+ list.innerHTML='<div class="credit-history-empty">Loading transactions...</div>';
+ 
+ try{
+ 
+  const [wallet,history]=await Promise.all([walletRequest("/api/credits"),walletRequest("/api/credits/transactions?limit=50")]);
+ 
+  const balance=getWalletBalance(wallet);
+ 
+  if(balance===null)throw new Error("Wallet API did not return a valid balance.");
+ 
+  renderCreditBalance(balance);
+ 
+  list.innerHTML="";
+ 
+  if(!history.transactions.length){list.innerHTML='<div class="credit-history-empty">No transactions yet.</div>';return;}
+ 
+  history.transactions.forEach(item=>{
+ 
+   const row=document.createElement("div");row.className="credit-history-item";
+ 
+   const info=document.createElement("div");
+ 
+   const title=document.createElement("strong");title.textContent=creditTypeLabel(item.type);
+ 
+   const date=document.createElement("small");date.textContent=formatCreditDate(item.created_at);
+ 
+   const description=document.createElement("small");description.textContent=item.description||"";
+ 
+   info.append(title,date,description);
+ 
+   const amount=document.createElement("div");amount.className="credit-history-amount "+(item.amount>0?"positive":"negative");
+ 
+   amount.textContent=(item.amount>0?"+":"")+item.amount+" credits";
+ 
+   row.append(info,amount);list.appendChild(row);
+ 
+  });
+ 
+ }catch(error){list.innerHTML="";const message=document.createElement("div");message.className="credit-history-empty";message.textContent=error.message;list.appendChild(message);}
+ 
+}
+ 
+// Rewarded-ad frontend. The button remains disabled until a real Google Ad Manager
+// ad-unit path is configured; the backend must verify each reward before crediting.
+const QRVEXA_REWARDED_AD_UNIT = ""; // Set by the project owner after publisher setup.
+let rewardedAdBusy = false;
+let rewardedAdSlot = null;
+let rewardedAdGranted = false;
+let rewardedAdSessionId = null;
+function setRewardedAdStatus(message,type=""){
+ const el=document.getElementById("rewardedAdStatus");
+ if(!el)return;el.textContent=message;el.className="earn-ad-status"+(type?" "+type:"");
+}
+function setRewardedAdButtonState(){
+ const button=document.getElementById("watchRewardedAdBtn");if(!button)return;
+ button.disabled=!QRVEXA_REWARDED_AD_UNIT||rewardedAdBusy;
+ button.textContent=rewardedAdBusy?"Preparing rewarded ad…":(QRVEXA_REWARDED_AD_UNIT?"▶ Watch ad · Earn 10 credits":"Ad setup pending");
+}
+async function loadGooglePublisherTag(){
+ if(window.googletag?.apiReady)return;
+ if(window.qrvexaGPTLoading){await window.qrvexaGPTLoading;return;}
+ window.qrvexaGPTLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.async=true;script.src="https://securepubads.g.doubleclick.net/tag/js/gpt.js";
+  script.onload=()=>{window.googletag=window.googletag||{cmd:[]};resolve();};
+  script.onerror=()=>reject(new Error("Google ad library could not load."));document.head.appendChild(script);
+ });
+ await window.qrvexaGPTLoading;
+}
+async function startRewardedAd(){
+ if(!QRVEXA_REWARDED_AD_UNIT){setRewardedAdStatus("Ad setup is not complete yet. A valid Google Ad Manager ad unit and server verification are required.");return;}
+ if(rewardedAdBusy)return;
+ rewardedAdBusy=true;rewardedAdGranted=false;setRewardedAdButtonState();
+ try{
+  const start=await walletRequest("/api/rewards/ad/start","POST",{});
+  if(!start.sessionId)throw new Error("Server did not create a rewarded-ad session.");
+  rewardedAdSessionId=start.sessionId;
+  await loadGooglePublisherTag();
+  await new Promise((resolve,reject)=>{
+   window.googletag=window.googletag||{cmd:[]};
+   window.googletag.cmd.push(()=>{
+    try{
+     const slot=window.googletag.defineOutOfPageSlot(QRVEXA_REWARDED_AD_UNIT,window.googletag.enums.OutOfPageFormat.REWARDED);
+     if(!slot){reject(new Error("Rewarded ads are not available on this page/device right now."));return;}
+     rewardedAdSlot=slot;slot.addService(window.googletag.pubads());
+     window.googletag.pubads().addEventListener("rewardedSlotReady",event=>{if(event.slot===slot){setRewardedAdStatus("Ad ready. Choose to watch it; close early and no credits will be awarded.");event.makeRewardedVisible();}});
+     window.googletag.pubads().addEventListener("rewardedSlotGranted",event=>{if(event.slot===slot)rewardedAdGranted=true;});
+     window.googletag.pubads().addEventListener("rewardedSlotClosed",async event=>{
+      if(event.slot!==slot)return;
+      try{
+       if(!rewardedAdGranted){setRewardedAdStatus("Ad closed before a reward was granted. No credits added.");return;}
+       setRewardedAdStatus("Reward received. Waiting for secure server verification…");
+       const result=await walletRequest("/api/rewards/ad/claim","POST",{sessionId:rewardedAdSessionId});
+       const balance=getWalletBalance(result);if(balance!==null)renderCreditBalance(balance);
+       setRewardedAdStatus(result.credited?"10 credits added to your wallet!":"Reward is being verified. Refresh your wallet shortly.",result.credited?"success":"");
+      }catch(error){setRewardedAdStatus(error.message||"Reward verification is pending. No duplicate claim was made.","error");}
+      finally{rewardedAdBusy=false;rewardedAdSessionId=null;setRewardedAdButtonState();if(rewardedAdSlot){window.googletag.destroySlots([rewardedAdSlot]);rewardedAdSlot=null;}}
+     });
+     window.googletag.enableServices();window.googletag.display(slot);
+     setTimeout(()=>{if(!rewardedAdGranted&&rewardedAdBusy){setRewardedAdStatus("No ad was available. Please try again later.");rewardedAdBusy=false;setRewardedAdButtonState();if(rewardedAdSlot){window.googletag.destroySlots([rewardedAdSlot]);rewardedAdSlot=null;}}},30000);
+     resolve();
+    }catch(error){reject(error);}
+   });
+  });
+ }catch(error){
+  console.error("Rewarded ad error:",error);setRewardedAdStatus(error.message||"Could not start the rewarded ad.","error");
+  rewardedAdBusy=false;rewardedAdSessionId=null;setRewardedAdButtonState();
+ }
+}
+document.getElementById("watchRewardedAdBtn").addEventListener("click",startRewardedAd);
+setRewardedAdButtonState();
+ 
+document.getElementById("creditDisplay").addEventListener("click",openCreditHistory);
+ 
+document.getElementById("closeCreditModal").addEventListener("click",()=>{const modal=document.getElementById("creditModal");modal.classList.remove("show");modal.setAttribute("aria-hidden","true");});
+ 
+document.getElementById("creditModal").addEventListener("click",event=>{if(event.target.id==="creditModal")document.getElementById("closeCreditModal").click();});
+ 
+document.addEventListener("keydown",event=>{if(event.key==="Escape")document.getElementById("closeCreditModal").click();});
+ 
+ 
+ 
+function showAuthPanel(panelName){
+ 
+["loginPanel","signupPanel","forgotPanel","resetPanel"].forEach(id=>document.getElementById(id).classList.add("auth-hidden"));
+ 
+document.getElementById(panelName).classList.remove("auth-hidden");
+ 
+clearAuthMessages();
+ 
+}
+ 
+function showAuthMessage(id,message,type){
+ 
+const el=document.getElementById(id);
+ 
+el.textContent=message;
+ 
+el.className="auth-message "+type;
+ 
+}
+ 
+function clearAuthMessages(){
+ 
+document.querySelectorAll(".auth-message").forEach(el=>{
+ 
+el.textContent="";
+ 
+el.className="auth-message";
+ 
 });
+ 
+}
+ 
+function setButtonLoading(button,loading,text){
+ 
+button.disabled=loading;
+ 
+button.textContent=loading?"Please wait...":text;
+ 
+}
+ 
+function normalizeUsername(value){return value.trim().toLowerCase()}
+ 
+function validateUsername(value){
+ 
+const username=normalizeUsername(value);
+ 
+if(username.length<3)return "Username must contain at least 3 characters.";
+ 
+if(username.length>20)return "Username must contain no more than 20 characters.";
+ 
+if(!/^[a-z0-9_]+$/.test(username))return "Only letters, numbers and underscore (_) are allowed.";
+ 
+return "";
+ 
+}
+ 
+ 
+ 
+async function checkUsernameAvailability(value){
+ 
+const username=normalizeUsername(value);
+ 
+const validation=validateUsername(username);
+ 
+if(validation)return {available:false,message:validation};
+ 
+if(!supabaseClient)return {available:false,message:"Connection not ready. Please try again."};
+ 
+const {data,error}=await supabaseClient.rpc("check_qrvexa_username_available",{p_username:username});
+ 
+if(error){
+ 
+console.error("Username check error:",error);
+ 
+return {available:false,message:"Could not check username. Please try again."};
+ 
+}
+ 
+return {available:data===true,message:data===true?"Username is available.":"This username is already taken."};
+ 
+}
+ 
+ 
+ 
+function updateUsernameUI(statusElement,hintElement,state,message){
+ 
+statusElement.className="username-status";
+ 
+hintElement.className="username-hint";
+ 
+if(state==="checking"){
+ 
+statusElement.textContent="…";statusElement.classList.add("checking");
+ 
+hintElement.textContent="Checking username availability...";
+ 
+}else if(state==="available"){
+ 
+statusElement.textContent="✓";statusElement.classList.add("available");
+ 
+hintElement.textContent=message;hintElement.classList.add("good");
+ 
+}else if(state==="unavailable"||state==="invalid"){
+ 
+statusElement.textContent="×";statusElement.classList.add(state==="invalid"?"invalid":"unavailable");
+ 
+hintElement.textContent=message;hintElement.classList.add("bad");
+ 
+}else{
+ 
+statusElement.textContent="";hintElement.textContent=message;
+ 
+}
+ 
+}
+ 
+ 
+ 
+async function validateSignupUsername(){
+ 
+const input=document.getElementById("signupUsername");
+ 
+const value=normalizeUsername(input.value);
+ 
+const error=validateUsername(value);
+ 
+if(error){
+ 
+signupUsernameAvailable=false;signupUsernameChecked="";
+ 
+updateUsernameUI(document.getElementById("signupUsernameStatus"),document.getElementById("signupUsernameHint"),"invalid",error);
+ 
+return false;
+ 
+}
+ 
+if(signupUsernameAvailable&&signupUsernameChecked===value)return true;
+ 
+updateUsernameUI(document.getElementById("signupUsernameStatus"),document.getElementById("signupUsernameHint"),"checking","");
+ 
+const result=await checkUsernameAvailability(value);
+ 
+if(normalizeUsername(input.value)!==value)return false;
+ 
+signupUsernameAvailable=result.available;
+ 
+signupUsernameChecked=result.available?value:"";
+ 
+updateUsernameUI(document.getElementById("signupUsernameStatus"),document.getElementById("signupUsernameHint"),result.available?"available":"unavailable",result.message);
+ 
+return result.available;
+ 
+}
+ 
+ 
+ 
+async function validateModalUsername(){
+ 
+const input=document.getElementById("googleUsername");
+ 
+const value=normalizeUsername(input.value);
+ 
+const error=validateUsername(value);
+ 
+if(error){
+ 
+modalUsernameAvailable=false;modalUsernameChecked="";
+ 
+updateUsernameUI(document.getElementById("googleUsernameStatus"),document.getElementById("googleUsernameHint"),"invalid",error);
+ 
+return false;
+ 
+}
+ 
+if(modalUsernameAvailable&&modalUsernameChecked===value)return true;
+ 
+updateUsernameUI(document.getElementById("googleUsernameStatus"),document.getElementById("googleUsernameHint"),"checking","");
+ 
+const result=await checkUsernameAvailability(value);
+ 
+if(normalizeUsername(input.value)!==value)return false;
+ 
+modalUsernameAvailable=result.available;
+ 
+modalUsernameChecked=result.available?value:"";
+ 
+updateUsernameUI(document.getElementById("googleUsernameStatus"),document.getElementById("googleUsernameHint"),result.available?"available":"unavailable",result.message);
+ 
+return result.available;
+ 
+}
+ 
+ 
+ 
+document.getElementById("signupUsername").addEventListener("input",()=>{
+ 
+clearTimeout(signupUsernameTimer);
+ 
+signupUsernameAvailable=false;signupUsernameChecked="";
+ 
+signupUsernameTimer=setTimeout(()=>validateSignupUsername(),400);
+ 
+});
+ 
+document.getElementById("googleUsername").addEventListener("input",()=>{
+ 
+clearTimeout(modalUsernameTimer);
+ 
+modalUsernameAvailable=false;modalUsernameChecked="";
+ 
+document.getElementById("modalError").classList.remove("show");
+ 
+modalUsernameTimer=setTimeout(()=>validateModalUsername(),400);
+ 
+});
+ 
+ 
+ 
+async function getUserProfile(userId){
+ 
+const {data,error}=await supabaseClient.from("qrvexa_profiles").select("username").eq("id",userId).maybeSingle();
+ 
+if(error)throw error;
+ 
+return data;
+ 
+}
+ 
+async function saveUsername(username){
+ 
+if(!currentSession)throw new Error("Your session has expired. Please log in again.");
+ 
+const normalized=normalizeUsername(username);
+ 
+const validation=validateUsername(normalized);
+ 
+if(validation)throw new Error(validation);
+ 
+const {data,error}=await supabaseClient.from("qrvexa_profiles").upsert({
+ 
+id:currentSession.user.id,username:normalized,updated_at:new Date().toISOString()
+ 
+},{onConflict:"id"}).select("username").single();
+ 
+if(error){
+ 
+if(error.code==="23505")throw new Error("This username is already taken. Choose another one.");
+ 
+throw error;
+ 
+}
+ 
+return data.username;
+ 
+}
+ 
+ 
+ 
+function showUsernameModal(){
+ 
+usernameModal.classList.add("show");
+ 
+document.getElementById("googleUsername").value="";
+ 
+document.getElementById("modalError").classList.remove("show");
+ 
+modalUsernameAvailable=false;modalUsernameChecked="";
+ 
+updateUsernameUI(document.getElementById("googleUsernameStatus"),document.getElementById("googleUsernameHint"),"idle","3–20 characters. Letters, numbers and underscore only.");
+ 
+setTimeout(()=>document.getElementById("googleUsername").focus(),100);
+ 
+}
+ 
+function hideUsernameModal(){usernameModal.classList.remove("show")}
+ 
+ 
+ 
+function getGooglePhoto(user){
+ 
+const metadata=user?.user_metadata||{};
+ 
+return metadata.avatar_url||metadata.picture||metadata.photo_url||"";
+ 
+}
+ 
+function getFullName(user){
+ 
+const metadata=user?.user_metadata||{};
+ 
+return metadata.full_name||metadata.name||metadata.fullName||"";
+ 
+}
+ 
+function getProvider(user){
+ 
+const providers=user?.app_metadata?.providers||[];
+ 
+return providers.includes("google")?"Google":(user?.app_metadata?.provider||"Email");
+ 
+}
+ 
+function setAvatar(photo,name){
+ 
+const img=document.getElementById("userAvatar");
+ 
+const fallback=document.getElementById("userAvatarFallback");
+ 
+const initial=(name||"Q").trim().charAt(0).toUpperCase()||"Q";
+ 
+fallback.textContent=initial;
+ 
+if(photo){
+ 
+img.src=photo;img.style.display="block";fallback.style.display="none";
+ 
+img.onerror=()=>{img.style.display="none";fallback.style.display="grid";};
+ 
+}else{
+ 
+img.removeAttribute("src");img.style.display="none";fallback.style.display="grid";
+ 
+}
+ 
+}
+ 
+ 
+ 
+async function handleAuthenticatedSession(session){
+ 
+if(!session||!supabaseClient)return;
+ 
+const userId=session.user.id;
+ 
+if(processingUserId===userId)return;
+ 
+processingUserId=userId;
+ 
+try{
+ 
+currentSession=session;
+ 
+const profile=await getUserProfile(userId);
+ 
+if(profile&&profile.username){
+ 
+hideUsernameModal();showDashboard(session,profile.username);processingUserId=null;return;
+ 
+}
+ 
+const metadataUsername=session.user.user_metadata?.username;
+ 
+if(metadataUsername){
+ 
+try{
+ 
+const saved=await saveUsername(metadataUsername);
+ 
+hideUsernameModal();showDashboard(session,saved);processingUserId=null;return;
+ 
+}catch(error){console.error("Metadata username save:",error)}
+ 
+}
+ 
+app.style.display="none";landingScreen.style.display="none";authScreen.style.display="none";
+ 
+showUsernameModal();
+ 
+}catch(error){
+ 
+console.error("Profile loading error:",error);
+ 
+processingUserId=null;authScreen.style.display="flex";app.style.display="none";
+ 
+showAuthMessage("loginMessage","Could not load your profile: "+error.message,"error");
+ 
+}
+ 
+processingUserId=null;
+ 
+}
+ 
+ 
+ 
+function showDashboard(session,username){
+ 
+currentSession=session;
+ 
+landingScreen.style.display="none";
+ 
+authScreen.style.display="none";
+ 
+hideUsernameModal();
+ 
+app.style.display="flex";
+ 
+const user=session.user;
+ 
+const displayName=username||user.user_metadata?.username||"User";
+ 
+document.getElementById("userEmail").textContent=displayName;
+ 
+document.getElementById("userEmail").title=user.email||"";
+ 
+document.getElementById("homeAccountName").textContent=displayName;
+ 
+setAvatar(getGooglePhoto(user),getFullName(user)||displayName);
+ 
+restoreVisibleMessages();
+ 
+showPage("dashboard");
+ 
+initializeCreditWallet();
+ 
+}
+ 
+ 
+ 
+document.getElementById("continueQrvexa").addEventListener("click",async()=>{
+ 
+const button=document.getElementById("continueQrvexa");
+ 
+const errorBox=document.getElementById("modalError");
+ 
+errorBox.classList.remove("show");
+ 
+if(!currentSession){
+ 
+errorBox.textContent="Session not found. Please log in again.";
+ 
+errorBox.classList.add("show");return;
+ 
+}
+ 
+const username=normalizeUsername(document.getElementById("googleUsername").value);
+ 
+setButtonLoading(button,true,"Continue with QRVEXA →");
+ 
+try{
+ 
+let isAvailable=modalUsernameAvailable&&modalUsernameChecked===username;
+ 
+if(!isAvailable)isAvailable=await validateModalUsername();
+ 
+if(!isAvailable)throw new Error("Please choose an available username.");
+ 
+const savedUsername=await saveUsername(username);
+ 
+hideUsernameModal();showDashboard(currentSession,savedUsername);
+ 
+}catch(error){
+ 
+console.error("Username save error:",error);
+ 
+errorBox.textContent=error.message||"Could not save username. Please try again.";
+ 
+errorBox.classList.add("show");
+ 
+}finally{
+ 
+button.disabled=false;button.textContent="Continue with QRVEXA →";
+ 
+}
+ 
+});
+ 
+ 
+ 
+/* PAGE NAVIGATION */
+ 
+const allPages=["dashboard","chat","tools","projects","leaderboard","profile","settings","feedback"];
+ 
+function showPage(page){
+ 
+if(!allPages.includes(page))page="dashboard";
+ 
+document.getElementById("dashboardPage").style.display=page==="dashboard"?"block":"none";
+ 
+document.getElementById("profilePage").style.display=page==="profile"?"block":"none";
+ 
+["chat","tools","projects","leaderboard","settings","feedback"].forEach(name=>{
+ 
+const element=document.getElementById(name+"Page");
+ 
+if(element)element.style.display=page===name?"block":"none";
+ 
+});
+ 
+document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.page===page));
+ 
+if(page==="profile")loadProfilePage();
+ 
+if(page==="projects")renderProjects();
+ 
+if(page==="chat")setTimeout(()=>document.getElementById("promptInput").focus(),100);
+ 
+window.scrollTo({top:0,behavior:"smooth"});
+ 
+}
+ 
+document.querySelectorAll(".nav-item").forEach(item=>item.addEventListener("click",()=>showPage(item.dataset.page)));
+ 
+ 
+ 
+function startSuggestedChat(text){
+ 
+showPage("chat");
+ 
+document.getElementById("promptInput").value=text;
+ 
+setTimeout(()=>sendPrompt(),150);
+ 
+}
+ 
+ 
+ 
+/* PROFILE */
+ 
+function loadProfilePage(){
+ 
+if(!currentSession)return;
+ 
+const user=currentSession.user;
+ 
+const metadata=user.user_metadata||{};
+ 
+const fullName=getFullName(user);
+ 
+const username=document.getElementById("userEmail").textContent||metadata.username||"";
+ 
+const photo=getGooglePhoto(user);
+ 
+document.getElementById("profileDisplayName").textContent=fullName||username||"QRVEXA User";
+ 
+document.getElementById("profileEmailText").textContent=user.email||"";
+ 
+document.getElementById("profileFullName").value=fullName;
+ 
+document.getElementById("profileUsername").value=username;
+ 
+document.getElementById("profileEmail").value=user.email||"";
+ 
+document.getElementById("profileProvider").value=getProvider(user);
+ 
+document.getElementById("profileUserId").textContent=user.id;
+ 
+document.getElementById("profileCreatedAt").textContent=user.created_at?new Date(user.created_at).toLocaleDateString():"—";
+ 
+document.getElementById("profileVerified").textContent=user.email_confirmed_at?"Verified":"Not verified";
+ 
+const photoEl=document.getElementById("profilePhoto");
+ 
+const fallback=document.getElementById("profilePhotoFallback");
+ 
+fallback.textContent=(fullName||username||"Q").charAt(0).toUpperCase();
+ 
+if(photo){
+ 
+photoEl.src=photo;photoEl.style.display="block";fallback.style.display="none";
+ 
+photoEl.onerror=()=>{photoEl.style.display="none";fallback.style.display="grid";};
+ 
+}else{
+ 
+photoEl.removeAttribute("src");photoEl.style.display="none";fallback.style.display="grid";
+ 
+}
+ 
+document.getElementById("profileMessage").textContent="";
+ 
+document.getElementById("profileMessage").className="profile-message";
+ 
+currentProfileUsername=username;
+ 
+}
+ 
+ 
+ 
+document.getElementById("profileUsername").addEventListener("input",()=>{
+ 
+clearTimeout(profileUsernameTimer);
+ 
+const hint=document.getElementById("profileUsernameHint");
+ 
+hint.className="username-hint";hint.textContent="Checking username availability...";
+ 
+profileUsernameTimer=setTimeout(async()=>{
+ 
+const input=document.getElementById("profileUsername");
+ 
+const value=normalizeUsername(input.value);
+ 
+const validation=validateUsername(value);
+ 
+if(validation){hint.textContent=validation;hint.classList.add("bad");return;}
+ 
+if(value===currentProfileUsername){hint.textContent="This is your current username.";hint.classList.add("good");return;}
+ 
+const result=await checkUsernameAvailability(value);
+ 
+if(normalizeUsername(input.value)!==value)return;
+ 
+hint.textContent=result.message;hint.classList.add(result.available?"good":"bad");
+ 
+},450);
+ 
+});
+ 
+ 
+ 
+document.getElementById("profileFullName").addEventListener("input",()=>{
+ 
+const name=document.getElementById("profileFullName").value.trim();
+ 
+document.getElementById("profileDisplayName").textContent=name||currentProfileUsername||"QRVEXA User";
+ 
+});
+ 
+ 
+ 
+document.getElementById("saveProfileButton").addEventListener("click",async()=>{
+ 
+const button=document.getElementById("saveProfileButton");
+ 
+const message=document.getElementById("profileMessage");
+ 
+const username=normalizeUsername(document.getElementById("profileUsername").value);
+ 
+const fullName=document.getElementById("profileFullName").value.trim();
+ 
+message.textContent="";message.className="profile-message";
+ 
+const validation=validateUsername(username);
+ 
+if(validation){message.textContent=validation;message.classList.add("error");return;}
+ 
+if(!fullName){message.textContent="Please enter your full name.";message.classList.add("error");return;}
+ 
+button.disabled=true;button.textContent="Saving...";
+ 
+try{
+ 
+if(username!==currentProfileUsername){
+ 
+const result=await checkUsernameAvailability(username);
+ 
+if(!result.available)throw new Error(result.message);
+ 
+}
+ 
+const savedUsername=await saveUsername(username);
+ 
+const {error:metadataError}=await supabaseClient.auth.updateUser({
+ 
+data:{...currentSession.user.user_metadata,full_name:fullName,username:savedUsername}
+ 
+});
+ 
+if(metadataError)throw metadataError;
+ 
+const {data:{user}}=await supabaseClient.auth.getUser();
+ 
+if(user)currentSession={...currentSession,user};
+ 
+currentProfileUsername=savedUsername;
+ 
+document.getElementById("userEmail").textContent=savedUsername;
+ 
+document.getElementById("userEmail").title=currentSession.user.email||"";
+ 
+document.getElementById("homeAccountName").textContent=savedUsername;
+ 
+document.getElementById("profileDisplayName").textContent=fullName;
+ 
+setAvatar(getGooglePhoto(currentSession.user),fullName||savedUsername);
+ 
+message.textContent="Profile updated successfully!";
+ 
+message.className="profile-message";
+ 
+}catch(error){
+ 
+console.error("Profile update:",error);
+ 
+message.textContent=error.message||"Could not update profile.";
+ 
+message.className="profile-message error";
+ 
+}finally{
+ 
+button.disabled=false;button.textContent="Save Changes";
+ 
+}
+ 
+});
+ 
+ 
+ 
+/* AI TOOL SYSTEM */
+ 
+const toolInformation={
+ 
+writing:{
+ 
+title:"AI Writer",
+ 
+description:"Write, rewrite, improve and polish your content.",
+ 
+instruction:"Act as a professional writing assistant. Produce clear, polished and well-structured writing based on the user's request."
+ 
+},
+ 
+summarizer:{
+ 
+title:"AI Summarizer",
+ 
+description:"Turn long text into concise summaries and key points.",
+ 
+instruction:"Summarize the following text. Include the main points, important details and a short conclusion. Do not invent information."
+ 
+},
+ 
+translator:{
+ 
+title:"AI Translator",
+ 
+description:"Translate text while preserving its meaning and tone.",
+ 
+instruction:"Translate the user's text accurately. Preserve the original meaning and tone. Return only the translation unless clarification is needed."
+ 
+},
+ 
+image:{
+ 
+title:"AI Image Creator",
+ 
+description:"Describe the image you want to create. Get a detailed image-generation prompt and visual concept.",
+ 
+instruction:"Act as an expert AI image prompt designer. Convert the user's idea into a detailed image-generation prompt. Include subject, environment, composition, lighting, camera perspective, colors, art style and aspect ratio. Do not claim that an image has been generated. Clearly label the output as an image prompt."
+ 
+},
+ 
+video:{
+ 
+title:"AI Video Creator",
+ 
+description:"Turn your ideas into detailed video concepts, scene descriptions and generation prompts.",
+ 
+instruction:"Act as an AI video creative director. Turn the user's idea into a detailed video-generation prompt. Include scene, subject movement, camera movement, environment, lighting, visual style, transitions and suggested duration. If useful, provide a scene-by-scene storyboard. Do not claim that a video has been generated."
+ 
+},
+ 
+design:{
+ 
+title:"AI Design",
+ 
+description:"Explore creative layouts, colors, typography and design directions.",
+ 
+instruction:"Act as a professional UI and graphic designer. Create a detailed design concept based on the user's request. Include layout, visual hierarchy, colors, typography, spacing, components and responsive design suggestions."
+ 
+}
+ 
+};
+ 
+ 
+ 
+let activeAITool=null;
+ 
+function openAITool(name){
+ 
+const tool=toolInformation[name];
+ 
+if(!tool)return;
+ 
+activeAITool=name;
+ 
+showPage("tools");
+ 
+document.getElementById("aiToolsGrid").style.display="none";
+ 
+document.getElementById("toolWorkspace").style.display="block";
+ 
+document.getElementById("toolTitle").textContent=tool.title;
+ 
+document.getElementById("toolDescription").textContent=tool.description;
+ 
+document.getElementById("toolInput").value="";
+ 
+document.getElementById("toolInput").placeholder=name==="summarizer"?"Paste the text you want summarized...":name==="translator"?"Enter the text you want translated and the target language...":name==="image"?"Describe the image you want to create...":name==="video"?"Describe the video you want to create...":"Enter your instructions or text...";
+ 
+document.getElementById("toolResult").style.display="none";
+ 
+document.getElementById("toolWorkspace").scrollIntoView({behavior:"smooth"});
+ 
+}
+ 
+function closeAITool(){
+ 
+activeAITool=null;
+ 
+document.getElementById("toolWorkspace").style.display="none";
+ 
+document.getElementById("aiToolsGrid").style.display="grid";
+ 
+}
+ 
+async function runAITool(){
+ 
+if(!activeAITool||!currentSession)return;
+ 
+const input=document.getElementById("toolInput").value.trim();
+ 
+if(!input){alert("Please enter your prompt first.");return;}
+ 
+const button=document.getElementById("runToolButton");
+ 
+const result=document.getElementById("toolResult");
+ 
+button.disabled=true;button.textContent="Generating...";
+ 
+result.style.display="block";result.textContent="QRVEXA is thinking...";
+ 
+try{
+ 
+const tool=toolInformation[activeAITool];
+ 
+const response=await fetch("/api/tools",{
+ 
+method:"POST",
+ 
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
+ 
+credentials:"same-origin",
+ 
+body:JSON.stringify({message:tool.instruction+"\n\nUser request:\n"+input})
+ 
+});
+ 
+if(!response.ok){
+ 
+let data={};try{data=await response.json()}catch{}
+ 
+throw new Error(data.error||"AI request failed.");
+ 
+}
+ 
+let output="";
+ 
+if(!response.body)throw new Error("Streaming is not supported by this response.");
+ 
+const reader=response.body.getReader();
+ 
+const decoder=new TextDecoder();
+ 
+let buffer="",finished=false;
+ 
+while(!finished){
+ 
+const {value,done}=await reader.read();
+ 
+if(done)break;
+ 
+buffer+=decoder.decode(value,{stream:true});
+ 
+const events=buffer.split(/\r?\n\r?\n/);
+ 
+buffer=events.pop()||"";
+ 
+for(const event of events){
+ 
+for(const line of event.split(/\r?\n/)){
+ 
+if(!line.startsWith("data: "))continue;
+ 
+const raw=line.slice(6);
+ 
+if(raw==="[DONE]"){finished=true;break;}
+ 
+const data=JSON.parse(raw);
+ 
+if(data.error)throw new Error(data.error);
+ 
+if(typeof data.text==="string"){output+=data.text;result.textContent=output;}
+ 
+}
+ 
+if(finished)break;
+ 
+}
+ 
+}
+ 
+if(!output.trim())throw new Error("No AI response received.");
+ 
+result.textContent=output;
+ 
+}catch(error){
+ 
+console.error("AI Tool Error:",error);result.textContent="Error: "+error.message;
+ 
+}finally{
+ 
+button.disabled=false;button.textContent="Generate →";
+ 
+}
+ 
+}
+ 
+ 
+ 
+/* PROJECTS */
+ 
+function getProjectsKey(){return currentSession?.user?.id?"qrvexa_projects_"+currentSession.user.id:null}
+ 
+function getProjects(){
+ 
+const key=getProjectsKey();if(!key)return [];
+ 
+try{const data=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(data)?data:[]}
+ 
+catch{return []}
+ 
+}
+ 
+function saveProjects(projects){const key=getProjectsKey();if(key)localStorage.setItem(key,JSON.stringify(projects))}
+ 
+function createProject(){
+ 
+const name=document.getElementById("newProjectName").value.trim();
+ 
+const description=document.getElementById("newProjectDescription").value.trim();
+ 
+if(!name){alert("Please enter a project name.");return;}
+ 
+const projects=getProjects();
+ 
+projects.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,description,createdAt:new Date().toISOString()});
+ 
+saveProjects(projects);
+ 
+document.getElementById("newProjectName").value="";
+ 
+document.getElementById("newProjectDescription").value="";
+ 
+renderProjects();
+ 
+}
+ 
+function renderProjects(){
+ 
+const container=document.getElementById("projectList");
+ 
+if(!container)return;
+ 
+const projects=getProjects();
+ 
+container.innerHTML="";
+ 
+if(!projects.length){container.innerHTML='<div class="workspace-empty">No projects yet. Create your first project above.</div>';return;}
+ 
+projects.forEach(project=>{
+ 
+const item=document.createElement("div");item.className="project-item";
+ 
+const info=document.createElement("div");
+ 
+const title=document.createElement("h3");title.textContent=project.name;
+ 
+const description=document.createElement("p");description.textContent=project.description||"No description";
+ 
+const date=document.createElement("p");date.textContent="Created "+new Date(project.createdAt).toLocaleDateString();
+ 
+info.append(title,description,date);
+ 
+const actions=document.createElement("div");actions.className="project-actions";
+ 
+const open=document.createElement("button");open.textContent="Open in Chat";
+ 
+open.onclick=()=>{
+ 
+showPage("chat");
+ 
+promptInput.value="Help me work on this project: "+project.name+"\nProject description: "+(project.description||"No description");
+ 
+promptInput.focus();
+ 
+};
+ 
+const rename=document.createElement("button");rename.textContent="Rename";
+ 
+rename.onclick=()=>{
+ 
+const newName=prompt("Enter the new project name:",project.name);
+ 
+if(!newName||!newName.trim())return;
+ 
+saveProjects(getProjects().map(p=>p.id===project.id?{...p,name:newName.trim()}:p));
+ 
+renderProjects();
+ 
+};
+ 
+const remove=document.createElement("button");remove.textContent="Delete";
+ 
+remove.onclick=()=>{
+ 
+if(!confirm("Delete this project?"))return;
+ 
+saveProjects(getProjects().filter(p=>p.id!==project.id));renderProjects();
+ 
+};
+ 
+actions.append(open,rename,remove);item.append(info,actions);container.appendChild(item);
+ 
+});
+ 
+}
+ 
+ 
+ 
+/* SETTINGS - FIXED LIGHT/DARK THEME */
+ 
+let lightWorkspace=false;
+ 
+ 
+ 
+function applyWorkspaceTheme(theme){
+ 
+lightWorkspace=theme==="light";
+ 
+document.body.classList.toggle("light-theme",lightWorkspace);
+ 
+try{localStorage.setItem("qrvexa_theme",lightWorkspace?"light":"dark")}catch{}
+ 
+}
+ 
+ 
+ 
+function toggleWorkspaceTheme(){
+ 
+applyWorkspaceTheme(lightWorkspace?"dark":"light");
+ 
+}
+ 
+ 
+ 
+/* Restore theme */
+ 
+try{
+ 
+applyWorkspaceTheme(localStorage.getItem("qrvexa_theme")==="light"?"light":"dark");
+ 
+}catch{
+ 
+applyWorkspaceTheme("dark");
+ 
+}
+ 
+ 
+ 
+function clearSavedChat(){
+ 
+if(!confirm("Clear your saved chat history?"))return;
+ 
+const key=getChatStorageKey();
+ 
+if(key)localStorage.removeItem(key);
+ 
+document.getElementById("clearChat").click();
+ 
+alert("Chat history cleared.");
+ 
+}
+ 
+ 
+ 
+/* FEEDBACK */
+ 
+function submitFeedback(){
+ 
+const subject=document.getElementById("feedbackSubject").value.trim();
+ 
+const message=document.getElementById("feedbackText").value.trim();
+ 
+const status=document.getElementById("feedbackStatus");
+ 
+if(!subject||!message){status.textContent="Please enter both a subject and feedback.";return;}
+ 
+status.textContent="Feedback submission is not connected yet. A feedback API or Supabase feedback table is required.";
+ 
+}
+ 
+ 
+ 
+/* SEARCH */
+ 
+document.getElementById("globalSearch").addEventListener("keydown",event=>{
+ 
+if(event.key!=="Enter")return;
+ 
+const query=event.target.value.trim().toLowerCase();
+ 
+if(!query)return;
+ 
+const pages={
+ 
+dashboard:["dashboard","home"],chat:["chat","ai chat","assistant"],
+ 
+tools:["tools","ai tools","designer","coder","writer","research","summarizer","translator","image","video","design"],
+ 
+projects:["projects","project"],leaderboard:["leaderboard","ranking"],
+ 
+profile:["profile","account"],settings:["settings","preferences"],feedback:["feedback","support","help"]
+ 
+};
+ 
+for(const [page,keywords] of Object.entries(pages)){
+ 
+if(keywords.some(word=>word.includes(query)||query.includes(word))){showPage(page);return;}
+ 
+}
+ 
+alert("No matching page found.");
+ 
+});
+ 
+ 
+ 
+/* SUPABASE INITIALIZATION */
+ 
+async function initializeSupabase(){
+ 
+try{
+ 
+const response=await fetch("/api/config",{cache:"no-store"});
+ 
+if(!response.ok)throw new Error("Could not load Supabase configuration.");
+ 
+const config=await response.json();
+ 
+if(!config.supabaseUrl||!config.supabasePublishableKey)throw new Error("Supabase URL or publishable key is missing.");
+ 
+if(!window.supabase)throw new Error("Supabase library did not load.");
+ 
+supabaseClient=window.supabase.createClient(config.supabaseUrl,config.supabasePublishableKey,{
+ 
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}
+ 
+});
+ 
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ 
+if(event==="PASSWORD_RECOVERY"){
+ 
+currentSession=session;landingScreen.style.display="none";app.style.display="none";
+ 
+authScreen.style.display="flex";showAuthPanel("resetPanel");return;
+ 
+}
+ 
+if(event!=="INITIAL_SESSION"&&session){setTimeout(()=>handleAuthenticatedSession(session),0);return;}
+ 
+if(event==="SIGNED_OUT"){
+ 
+currentSession=null;processingUserId=null;hideUsernameModal();
+ 
+app.style.display="none";authScreen.style.display="none";landingScreen.style.display="flex";
+ 
+}
+ 
+});
+ 
+const {data,error}=await supabaseClient.auth.getSession();
+ 
+if(error)throw error;
+ 
+if(data.session)await handleAuthenticatedSession(data.session);
+ 
+else{app.style.display="none";authScreen.style.display="none";landingScreen.style.display="flex";}
+ 
+}catch(error){
+ 
+console.error("Supabase initialization:",error);
+ 
+app.style.display="none";authScreen.style.display="none";landingScreen.style.display="flex";
+ 
+}finally{
+ 
+document.body.classList.remove("auth-boot");
+ 
+}
+ 
+}
+ 
+ 
+ 
+/* AUTH NAVIGATION */
+ 
+document.getElementById("showSignup").onclick=()=>showAuthPanel("signupPanel");
+ 
+document.getElementById("showLogin").onclick=()=>showAuthPanel("loginPanel");
+ 
+document.getElementById("forgotLink").onclick=()=>{
+ 
+document.getElementById("forgotEmail").value=document.getElementById("loginEmail").value;
+ 
+showAuthPanel("forgotPanel");
+ 
+};
+ 
+document.getElementById("backToLogin").onclick=()=>showAuthPanel("loginPanel");
+ 
+document.querySelectorAll(".show-password").forEach(button=>{
+ 
+button.addEventListener("click",()=>{
+ 
+const input=document.getElementById(button.dataset.target);
+ 
+const visible=input.type==="text";
+ 
+input.type=visible?"password":"text";
+ 
+button.textContent=visible?"Show":"Hide";
+ 
+});
+ 
+});
+ 
+ 
+ 
+/* SIGNUP */
+ 
+document.getElementById("signupForm").addEventListener("submit",async event=>{
+ 
+event.preventDefault();
+ 
+if(!supabaseClient)return;
+ 
+const button=document.getElementById("signupButton");
+ 
+const name=document.getElementById("signupName").value.trim();
+ 
+const email=document.getElementById("signupEmail").value.trim();
+ 
+const password=document.getElementById("signupPassword").value;
+ 
+const username=normalizeUsername(document.getElementById("signupUsername").value);
+ 
+if(password.length<8){showAuthMessage("signupMessage","Password must be at least 8 characters.","error");return;}
+ 
+if(!await validateSignupUsername()){showAuthMessage("signupMessage","Please choose an available username.","error");return;}
+ 
+if(username!==signupUsernameChecked){showAuthMessage("signupMessage","Username changed. Please check availability again.","error");return;}
+ 
+setButtonLoading(button,true,"Create Account");
+ 
+try{
+ 
+const {data,error}=await supabaseClient.auth.signUp({
+ 
+email,password,options:{data:{full_name:name,username},emailRedirectTo:window.location.origin}
+ 
+});
+ 
+if(error)throw error;
+ 
+if(data.session){
+ 
+currentSession=data.session;
+ 
+const saved=await saveUsername(username);
+ 
+showDashboard(data.session,saved);
+ 
+}else{
+ 
+showAuthMessage("signupMessage","Account created! Check your email and click the verification link. Your username will be saved when you first log in.","success");
+ 
+}
+ 
+}catch(error){
+ 
+console.error("Signup error:",error);showAuthMessage("signupMessage",error.message,"error");
+ 
+}finally{setButtonLoading(button,false,"Create Account");}
+ 
+});
+ 
+ 
+ 
+/* LOGIN */
+ 
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+ 
+event.preventDefault();if(!supabaseClient)return;
+ 
+const button=document.getElementById("loginButton");
+ 
+const email=document.getElementById("loginEmail").value.trim();
+ 
+const password=document.getElementById("loginPassword").value;
+ 
+setButtonLoading(button,true,"Login");
+ 
+try{
+ 
+const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ 
+if(error)throw error;
+ 
+await handleAuthenticatedSession(data.session);
+ 
+}catch(error){showAuthMessage("loginMessage",error.message,"error");}
+ 
+finally{setButtonLoading(button,false,"Login");}
+ 
+});
+ 
+ 
+ 
+/* GOOGLE LOGIN */
+ 
+async function googleLogin(){
+ 
+if(!supabaseClient)return;
+ 
+try{
+ 
+const {error}=await supabaseClient.auth.signInWithOAuth({
+ 
+provider:"google",options:{redirectTo:window.location.origin+"/"}
+ 
+});
+ 
+if(error)throw error;
+ 
+}catch(error){showAuthMessage("loginMessage",error.message,"error");}
+ 
+}
+ 
+document.getElementById("googleLogin").onclick=googleLogin;
+ 
+document.getElementById("googleSignup").onclick=googleLogin;
+ 
+ 
+ 
+/* FORGOT PASSWORD */
+ 
+document.getElementById("forgotForm").addEventListener("submit",async event=>{
+ 
+event.preventDefault();if(!supabaseClient)return;
+ 
+const button=document.getElementById("forgotButton");
+ 
+const email=document.getElementById("forgotEmail").value.trim();
+ 
+setButtonLoading(button,true,"Send Reset Link");
+ 
+try{
+ 
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ 
+if(error)throw error;
+ 
+showAuthMessage("forgotMessage","If an account exists for this email, a password reset link has been sent.","success");
+ 
+}catch(error){showAuthMessage("forgotMessage",error.message,"error");}
+ 
+finally{setButtonLoading(button,false,"Send Reset Link");}
+ 
+});
+ 
+ 
+ 
+/* RESET PASSWORD */
+ 
+document.getElementById("resetForm").addEventListener("submit",async event=>{
+ 
+event.preventDefault();if(!supabaseClient)return;
+ 
+const password=document.getElementById("newPassword").value;
+ 
+const confirm=document.getElementById("confirmPassword").value;
+ 
+const button=document.getElementById("resetButton");
+ 
+if(password.length<8){showAuthMessage("resetMessage","Password must be at least 8 characters.","error");return;}
+ 
+if(password!==confirm){showAuthMessage("resetMessage","Passwords do not match.","error");return;}
+ 
+setButtonLoading(button,true,"Update Password");
+ 
+try{
+ 
+const {error}=await supabaseClient.auth.updateUser({password});
+ 
+if(error)throw error;
+ 
+showAuthMessage("resetMessage","Password updated successfully.","success");
+ 
+}catch(error){showAuthMessage("resetMessage",error.message,"error");}
+ 
+finally{setButtonLoading(button,false,"Update Password");}
+ 
+});
+ 
+ 
+ 
+/* LOGOUT */
+ 
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ 
+if(!supabaseClient)return;
+ 
+const {error}=await supabaseClient.auth.signOut();
+ 
+if(error){alert("Logout failed: "+error.message);return;}
+ 
+currentSession=null;processingUserId=null;hideUsernameModal();
+ 
+landingScreen.style.display="flex";app.style.display="none";authScreen.style.display="none";
+ 
+});
+ 
+ 
+ 
+/* CHAT SYSTEM */
+ 
+const promptInput=document.getElementById("promptInput");
+ 
+const sendBtn=document.getElementById("sendBtn");
+ 
+const chatMessages=document.getElementById("chatMessages");
+ 
+let isGenerating=false,currentController=null,animationToken=0;
+ 
+function updateSendButtonLabel(){
+if(isGenerating){sendBtn.textContent="Generating...";return;}
+sendBtn.textContent=promptInput.value.trim()?"Send 2 Credits ➤":"Send ➤";
+}
+ 
+ 
+ 
+function renderMarkdown(text){
+ 
+if(!window.marked||!window.DOMPurify)return null;
+ 
+return DOMPurify.sanitize(marked.parse(text),{
+ 
+USE_PROFILES:{html:true},
+ 
+FORBID_TAGS:["style","script","iframe","object","embed"],
+ 
+FORBID_ATTR:["style","onerror","onclick","onload"]
+ 
+});
+ 
+}
+ 
+function previewMarkdown(text){
+ 
+let preview=text;
+ 
+const count=(value,regex)=>(value.match(regex)||[]).length;
+ 
+if(count(preview,/\*\*/g)%2!==0)preview+="**";
+ 
+if(count(preview,/(?<!\*)\*(?!\*)/g)%2!==0)preview+="*";
+ 
+if(count(preview,/```/g)%2!==0)preview+="\n```";
+ 
+if(count(preview,/(?<!`)(`)(?!`)/g)%2!==0)preview+="`";
+ 
+return preview;
+ 
+}
+ 
+function getChatStorageKey(){
+ 
+const userId=currentSession?.user?.id;
+ 
+return userId?"qrvexa_chat_display_"+userId:null;
+ 
+}
+ 
+function saveVisibleMessages(){
+ 
+const key=getChatStorageKey();if(!key)return;
+ 
+const messages=[];
+ 
+document.querySelectorAll("#chatMessages .message").forEach(message=>{
+ 
+messages.push({role:message.classList.contains("user")?"user":"ai",text:message.dataset.rawText||message.innerText});
+ 
+});
+ 
+localStorage.setItem(key,JSON.stringify(messages));
+ 
+}
+ 
+function addMessage(role,text=""){
+ 
+const empty=document.getElementById("emptyState");
+ 
+if(empty)empty.remove();
+ 
+const message=document.createElement("div");message.className="message "+role;
+ 
+const label=document.createElement("div");label.className="message-label";
+ 
+label.textContent=role==="user"?"YOU":"QRVEXA";
+ 
+const content=document.createElement("div");content.className="message-content";
+ 
+message.append(label,content);message.dataset.rawText=text;
+ 
+if(text)updateMessageContent(message,text);
+ 
+chatMessages.appendChild(message);
+ 
+chatMessages.scrollTop=chatMessages.scrollHeight;
+ 
+return message;
+ 
+}
+ 
+function updateMessageContent(message,text){
+ 
+message.dataset.rawText=text;
+ 
+const content=message.querySelector(".message-content");
+ 
+const html=renderMarkdown(text);
+ 
+if(html!==null)content.innerHTML=html;else content.textContent=text;
+ 
+chatMessages.scrollTop=chatMessages.scrollHeight;
+ 
+}
+ 
+function restoreVisibleMessages(){
+ 
+try{
+ 
+const key=getChatStorageKey();
+ 
+const saved=JSON.parse(key?localStorage.getItem(key)||"[]":"[]");
+ 
+chatMessages.innerHTML='<div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><h3>How can I help you today?</h3><p>Ask anything and start a conversation.</p></div>';
+ 
+if(!Array.isArray(saved)||!saved.length)return;
+ 
+const empty=document.getElementById("emptyState");if(empty)empty.remove();
+ 
+saved.forEach(item=>{
+ 
+if(item&&["user","ai"].includes(item.role)&&typeof item.text==="string")addMessage(item.role,item.text);
+ 
+});
+ 
+chatMessages.scrollTop=chatMessages.scrollHeight;
+ 
+}catch(error){console.error("Restore error:",error);}
+ 
+}
+ 
+async function readAIStream(response,onText){
+ 
+if(!response.ok){
+ 
+let message="AI request failed.";
+ 
+try{const data=await response.json();message=data.error||message;}catch{}
+ 
+throw new Error(message);
+ 
+}
+ 
+if(!response.body)throw new Error("Streaming unavailable.");
+ 
+const reader=response.body.getReader();
+ 
+const decoder=new TextDecoder();
+ 
+let buffer="",fullText="",finished=false;
+ 
+function processEvent(event){
+ 
+for(const line of event.split(/\r?\n/)){
+ 
+if(!line.startsWith("data: "))continue;
+ 
+const raw=line.slice(6);
+ 
+if(raw==="[DONE]"){finished=true;continue;}
+ 
+let data;try{data=JSON.parse(raw)}catch{continue}
+ 
+if(data.error)throw new Error(data.error);
+ 
+if(typeof data.text==="string"){fullText+=data.text;onText(fullText);}
+ 
+}
+ 
+}
+ 
+while(!finished){
+ 
+const {value,done}=await reader.read();
+ 
+if(done)break;
+ 
+buffer+=decoder.decode(value,{stream:true});
+ 
+const events=buffer.split(/\r?\n\r?\n/);
+ 
+buffer=events.pop()||"";
+ 
+for(const event of events){processEvent(event);if(finished)break;}
+ 
+}
+ 
+buffer+=decoder.decode();
+ 
+if(buffer.trim()&&!finished)processEvent(buffer);
+ 
+return fullText;
+ 
+}
+ 
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+ 
+async function animateIncoming(message,getText,isFinished,token){
+ 
+const content=message.querySelector(".message-content");
+ 
+let position=0;
+ 
+content.classList.add("typing-cursor-chat");
+ 
+while(!isFinished()||position<getText().length){
+ 
+if(token!==animationToken)return;
+ 
+const fullText=getText();
+ 
+const pending=fullText.length-position;
+ 
+if(pending>0){
+ 
+const batch=pending>500?9:pending>150?5:pending>40?2:1;
+ 
+position=Math.min(position+batch,fullText.length);
+ 
+const partial=fullText.slice(0,position);
+ 
+message.dataset.rawText=partial;
+ 
+const html=renderMarkdown(previewMarkdown(partial));
+ 
+if(html!==null)content.innerHTML=html;else content.textContent=partial;
+ 
+chatMessages.scrollTop=chatMessages.scrollHeight;
+ 
+await sleep(pending>500?12:pending>100?17:24);
+ 
+}else{await sleep(15);}
+ 
+}
+ 
+if(token!==animationToken)return;
+ 
+content.classList.remove("typing-cursor-chat");
+ 
+updateMessageContent(message,getText());
+ 
+saveVisibleMessages();
+ 
+}
+ 
+ 
+ 
+async function sendPrompt(){
+ 
+const message=promptInput.value.trim();
+ 
+if(!message||isGenerating||!currentSession)return;
+ 
+isGenerating=true;sendBtn.disabled=true;sendBtn.textContent="Generating...";
+ 
+addMessage("user",message);saveVisibleMessages();
+ 
+promptInput.value="";promptInput.style.height="45px";
+ 
+const aiMessage=addMessage("ai","");
+ 
+const content=aiMessage.querySelector(".message-content");
+ 
+content.textContent="Thinking...";
+ 
+currentController=new AbortController();
+ 
+const token=++animationToken;
+ 
+let receivedText="",streamFinished=false,streamError=null;
+ 
+try{
+ 
+const streamPromise=(async()=>{
+ 
+try{
+ 
+const response=await fetch("/api/chat",{
+ 
+method:"POST",
+ 
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
+ 
+credentials:"same-origin",
+ 
+body:JSON.stringify({message,chargeCredits:true,requestId:crypto.randomUUID()}),
+ 
+signal:currentController.signal
+ 
+});
+ 
+await readAIStream(response,text=>{receivedText=text;});
+ 
+}catch(error){streamError=error;}
+ 
+finally{streamFinished=true;}
+ 
+})();
+ 
+content.textContent="";
+ 
+await animateIncoming(aiMessage,()=>receivedText,()=>streamFinished,token);
+ 
+await streamPromise;
+ 
+if(streamError)throw streamError;
+ 
+if(!receivedText.trim()){
+ 
+updateMessageContent(aiMessage,"No response received. Please try again.");
+ 
+saveVisibleMessages();
+ 
+}
+ 
+}catch(error){
+ 
+console.error("Chat error:",error);
+ 
+if(error.name!=="AbortError")updateMessageContent(aiMessage,"Sorry! "+(error.message||"AI request failed."));
+ 
+else updateMessageContent(aiMessage,"Request cancelled.");
+ 
+saveVisibleMessages();
+ 
+}finally{
+ 
+isGenerating=false;currentController=null;
+ 
+sendBtn.disabled=false;updateSendButtonLabel();
+ 
+refreshCreditBalance();
+ 
+}
+ 
+}
+ 
+sendBtn.addEventListener("click",sendPrompt);
+ 
+promptInput.addEventListener("keydown",event=>{
+ 
+if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendPrompt();}
+ 
+});
+ 
+promptInput.addEventListener("input",function(){
+ 
+this.style.height="45px";
+ 
+this.style.height=Math.min(this.scrollHeight,130)+"px";
+ 
+updateSendButtonLabel();
+ 
+});
+ 
+document.getElementById("clearChat").addEventListener("click",()=>{
+ 
+animationToken++;
+ 
+if(currentController)currentController.abort();
+ 
+isGenerating=false;sendBtn.disabled=false;updateSendButtonLabel();
+ 
+chatMessages.innerHTML='<div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><h3>How can I help you today?</h3><p>Ask anything and start a conversation.</p></div>';
+ 
+const key=getChatStorageKey();if(key)localStorage.removeItem(key);
+ 
+});
+ 
+ 
+ 
+initializeSupabase();
+ 
 </script>
-
+ 
 </body>
+ 
 </html>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
