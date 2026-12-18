@@ -78,22 +78,6 @@ body.mouse-active .mouse-glow{opacity:1}
  
 .landing-orb.one{width:380px;height:380px;top:-130px;left:-110px;background:radial-gradient(circle,rgba(105,110,255,.32),transparent 70%);animation:floatOne 9s ease-in-out infinite alternate}
  
-.landing-orb.two{width:450px;height:450px;right:-140px;bottom:-170px;background:radial-gradient(circle,rgba(165,100,255,.27),transparent 70%);animation:floatTwo 11s ease-in-out infinite alternate}
- 
-.landing-orb.three{width:280px;height:280px;left:65%;top:10%;background:radial-gradient(circle,rgba(70,145,255,.18),transparent 70%);animation:floatOne 13s ease-in-out infinite alternate-reverse}
- 
-@keyframes floatOne{from{transform:translate(0,0)}to{transform:translate(65px,45px)}}
- 
-@keyframes floatTwo{from{transform:translate(0,0)}to{transform:translate(-55px,-45px)}}
- 
-.landing-content{position:relative;z-index:2;width:100%;max-width:850px;text-align:center}
- 
-.landing-logo{display:flex;justify-content:center;margin-bottom:65px}
- 
-.landing-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 17px;border:1px solid rgba(160,160,255,.25);background:rgba(110,110,220,.10);backdrop-filter:blur(12px);border-radius:30px;font-size:11px;font-weight:750;color:#aaa8ff;margin-bottom:27px}
- 
-.live-dot{width:7px;height:7px;border-radius:50%;background:#8d91ff;box-shadow:0 0 12px #8585ff;animation:livePulse 1.5s infinite}
- 
 @keyframes livePulse{50%{opacity:.35;transform:scale(.7)}}
  
 .hero-title{font-size:clamp(37px,7vw,72px);font-weight:900;line-height:1.15;letter-spacing:-3px;color:#fff;min-height:1.2em;margin-bottom:22px}
@@ -109,22 +93,6 @@ body.mouse-active .mouse-glow{opacity:1}
 .landing-actions{margin-top:36px;display:flex;justify-content:center}
  
 .get-started{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 34px;font-size:14px;font-weight:800;color:white;background:linear-gradient(110deg,#696ee0,#9875ed);box-shadow:0 12px 35px rgba(105,110,224,.3);transition:.25s}
- 
-.get-started:hover{transform:translateY(-4px);box-shadow:0 17px 40px rgba(105,110,224,.45)}
- 
-.get-started span{margin-left:12px}
- 
-.landing-footer{margin-top:65px;font-size:11px;color:#777796}
- 
-.landing-footer span{margin:0 10px;color:#9995ff}
- 
- 
- 
-/* AUTH */
- 
-.auth-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden;background:#10102c;isolation:isolate}
- 
-.auth-screen::before{content:"";position:absolute;inset:-50%;z-index:-2;background:radial-gradient(ellipse at 20% 30%,rgba(92,87,230,.28),transparent 35%),radial-gradient(ellipse at 80% 70%,rgba(130,86,220,.22),transparent 40%);animation:ambient 12s ease-in-out infinite alternate}
  
 .auth-card{position:relative;z-index:2;width:100%;max-width:430px;background:rgba(24,24,44,.97);border:1px solid rgba(160,160,220,.18);border-radius:24px;padding:36px;box-shadow:0 25px 80px rgba(0,0,0,.5)}
  
@@ -341,6 +309,7 @@ body.mouse-active .mouse-glow{opacity:1}
 .tool-card h3{font-size:14px;margin-bottom:7px}
  
 .tool-card p{font-size:11px;line-height:1.65;color:#9698b5}
+.tool-price{display:inline-flex;align-items:center;margin-top:11px;padding:5px 9px;border:1px solid rgba(151,145,255,.25);border-radius:999px;background:rgba(133,133,255,.10);color:#c4c0ff;font-size:10px;font-weight:800;letter-spacing:.2px}
  
 .tool-open{display:inline-flex;align-items:center;gap:7px;margin-top:17px;color:#aaa8ff;font-size:11px;font-weight:800}
  
@@ -534,7 +503,8 @@ body.mouse-active .mouse-glow{opacity:1}
  
 .setting-row p{font-size:11px;color:#9698b5}
  
-.tool-result{margin-top:18px;padding:18px;background:#141428;border:1px solid #30304b;border-radius:13px;white-space:pre-wrap;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+.tool-result{margin-top:18px;padding:18px;background:#141428;border:1px solid #30304b;border-radius:13px;white-space:normal;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+.tool-result p{margin:0 0 12px}.tool-result h1,.tool-result h2,.tool-result h3,.tool-result h4{margin:18px 0 9px;line-height:1.35;color:inherit}.tool-result h1{font-size:21px}.tool-result h2{font-size:18px}.tool-result h3{font-size:16px}.tool-result strong{font-weight:800;color:inherit}.tool-result ul,.tool-result ol{padding-left:23px;margin:9px 0 14px}.tool-result li{margin:5px 0}.tool-result blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #8585ff;background:#ffffff0b}.tool-result pre{padding:14px;overflow:auto;border-radius:9px;background:#090914;color:#e8e8ff}.tool-result code{font-family:Consolas,monospace}.tool-result :not(pre)>code{padding:2px 5px;border-radius:5px;background:#ffffff16}.tool-result table{width:100%;border-collapse:collapse;margin:12px 0;display:block;overflow-x:auto}.tool-result th,.tool-result td{padding:9px 11px;border:1px solid #55556f;text-align:left}.tool-result th{font-weight:800;background:#ffffff12}.tool-result hr{border:0;border-top:1px solid #55556f;margin:16px 0}
  
 .workspace-note{font-size:11px;color:#9698b5;line-height:1.7;margin-top:15px}
  
@@ -923,6 +893,8 @@ body.light-theme .tool-result{
 background:#f1f3fa;color:#202b42;border-color:#e0e4ef
  
 }
+body.light-theme .tool-result pre{background:#20243a;color:#f1f3ff}
+body.light-theme .tool-result th{background:#e5e9f4}
  
  
  
@@ -1422,21 +1394,25 @@ Continue with Google</button>
  
 <div class="tools-grid">
  
-<div class="tool-card" onclick="showPage('chat')"><div class="tool-icon">✧</div><h3>AI Chat</h3><p>Chat with AI and get instant answers.</p><span class="tool-open">Open Chat <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="showPage('chat')"><div class="tool-icon">✧</div><h3>AI Chat</h3><p>Chat with AI and get instant answers.</p><span class="tool-price">2 Credits / message</span><span class="tool-open">Open Chat <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card featured" onclick="showPage('tools')"><div class="tool-icon">⚡</div><h3>AI Tools</h3><p>Explore six focused AI creation tools.</p><span class="tool-open">Explore Tools <span class="tool-arrow">→</span></span></div>
+<div class="tool-card featured" onclick="showPage('tools')"><div class="tool-icon">⚡</div><h3>AI Tools</h3><p>Explore eight focused AI creation tools.</p><span class="tool-price">Tool prices vary</span><span class="tool-open">Explore Tools <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('writing')"><div class="tool-icon">✎</div><h3>AI Writer</h3><p>Write, rewrite and improve your content.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('writing')"><div class="tool-icon">✎</div><h3>AI Writer</h3><p>Write, rewrite and improve your content.</p><span class="tool-price">5 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('summarizer')"><div class="tool-icon">⚡</div><h3>AI Summarizer</h3><p>Summarize long text into key points.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('summarizer')"><div class="tool-icon">⚡</div><h3>AI Summarizer</h3><p>Summarize long text into key points.</p><span class="tool-price">10 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('translator')"><div class="tool-icon">🌐</div><h3>AI Translator</h3><p>Translate text between languages.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('translator')"><div class="tool-icon">🌐</div><h3>AI Translator</h3><p>Translate text between languages.</p><span class="tool-price">5 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('image')"><div class="tool-icon">🖼️</div><h3>AI Image Creator</h3><p>Turn your ideas into image prompts and concepts.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('image')"><div class="tool-icon">🖼️</div><h3>Image Prompt Studio</h3><p>Create detailed prompts for image-generation tools.</p><span class="tool-price">30 Credits · Prompt only</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('video')"><div class="tool-icon">🎬</div><h3>AI Video Creator</h3><p>Develop video ideas and scene descriptions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('video')"><div class="tool-icon">🎬</div><h3>AI Video Creator</h3><p>Develop video ideas and scene descriptions.</p><span class="tool-price">60–120 base + resolution</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('design')"><div class="tool-icon">🎨</div><h3>AI Design</h3><p>Explore layouts, colors and creative directions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('design')"><div class="tool-icon">🎨</div><h3>AI Designer</h3><p>Create UI concepts, layouts and design specifications.</p><span class="tool-price">70 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('coder')"><div class="tool-icon">⌘</div><h3>AI Coder</h3><p>Generate, explain, debug and improve code.</p><span class="tool-price">10 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('research')"><div class="tool-icon">⌕</div><h3>Research Assistant</h3><p>Build structured research briefs and compare ideas.</p><span class="tool-price">5 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
 </div>
  
@@ -1576,17 +1552,21 @@ Continue with Google</button>
  
 <div class="tools-grid" id="aiToolsGrid">
  
-<div class="tool-card" onclick="openAITool('writing')"><div class="tool-icon">✎</div><h3>AI Writer</h3><p>Write, rewrite and improve your content.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('writing')"><div class="tool-icon">✎</div><h3>AI Writer</h3><p>Write, rewrite and improve your content.</p><span class="tool-price">5 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('summarizer')"><div class="tool-icon">⚡</div><h3>AI Summarizer</h3><p>Summarize long text into key points.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('summarizer')"><div class="tool-icon">⚡</div><h3>AI Summarizer</h3><p>Summarize long text into key points.</p><span class="tool-price">10 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('translator')"><div class="tool-icon">🌐</div><h3>AI Translator</h3><p>Translate text between languages.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('translator')"><div class="tool-icon">🌐</div><h3>AI Translator</h3><p>Translate text between languages.</p><span class="tool-price">5 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('image')"><div class="tool-icon">🖼️</div><h3>AI Image Creator</h3><p>Turn your ideas into image prompts and concepts.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('image')"><div class="tool-icon">🖼️</div><h3>Image Prompt Studio</h3><p>Create detailed prompts for image-generation tools.</p><span class="tool-price">30 Credits · Prompt only</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('video')"><div class="tool-icon">🎬</div><h3>AI Video Creator</h3><p>Develop video ideas and scene descriptions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('video')"><div class="tool-icon">🎬</div><h3>AI Video Creator</h3><p>Develop video ideas and scene descriptions.</p><span class="tool-price">60–120 base + resolution</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
-<div class="tool-card" onclick="openAITool('design')"><div class="tool-icon">🎨</div><h3>AI Design</h3><p>Explore layouts, colors and creative directions.</p><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+<div class="tool-card" onclick="openAITool('design')"><div class="tool-icon">🎨</div><h3>AI Designer</h3><p>Create UI concepts, layouts and design specifications.</p><span class="tool-price">70 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('coder')"><div class="tool-icon">⌘</div><h3>AI Coder</h3><p>Generate, explain, debug and improve code.</p><span class="tool-price">10 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
+ 
+<div class="tool-card" onclick="openAITool('research')"><div class="tool-icon">⌕</div><h3>Research Assistant</h3><p>Build structured research briefs and compare ideas.</p><span class="tool-price">5 Credits</span><span class="tool-open">Open Tool <span class="tool-arrow">→</span></span></div>
  
 </div>
  
@@ -1597,7 +1577,20 @@ Continue with Google</button>
 <div class="workspace-row"><h2 id="toolTitle">AI Tool</h2><button class="profile-back" onclick="closeAITool()">← Close</button></div>
  
 <p id="toolDescription"></p>
+<p id="toolCostNote" style="margin:10px 0;color:#aaa8ff;font-size:12px;font-weight:750"></p>
  
+<div id="imageOptions" style="display:none;margin:14px 0;padding:14px;border:1px solid #dbe3f0;border-radius:14px;">
+<label for="imageRatio" style="display:block;font-weight:600;margin-bottom:7px">Image aspect ratio</label>
+<select id="imageRatio" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:white"><option value="9:16">9:16 — Portrait</option><option value="16:9">16:9 — Landscape</option><option value="1:1">1:1 — Square</option></select>
+<p style="margin:8px 0 0;font-size:13px;color:#64748b">30 credits · Prompt Studio only</p>
+</div>
+<div id="videoOptions" style="display:none;margin:14px 0;padding:14px;border:1px solid #dbe3f0;border-radius:14px;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+<div><label for="videoDuration" style="display:block;font-weight:600;margin-bottom:7px">Duration</label><select id="videoDuration" onchange="updateToolPrice()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:white"><option value="6">6 seconds — 60 credits</option><option value="8" selected>8 seconds — 100 credits</option><option value="10">10 seconds — 120 credits</option></select></div>
+<div><label for="videoResolution" style="display:block;font-weight:600;margin-bottom:7px">Resolution</label><select id="videoResolution" onchange="updateToolPrice()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:white"><option value="480">480p — +0</option><option value="720">720p — +20</option><option value="1080">1080p — +50</option><option value="2k">2K — +100 (Subscription)</option><option value="4k">4K Max — +200 (Subscription)</option></select></div>
+<div><label for="videoRatio" style="display:block;font-weight:600;margin-bottom:7px">Aspect ratio</label><select id="videoRatio" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:white"><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Portrait</option></select></div>
+</div><p id="videoPriceNote" style="margin:10px 0 0;font-size:13px;color:#64748b">8 seconds · 480p · Total 100 credits</p>
+</div>
 <textarea class="workspace-textarea" id="toolInput" placeholder="Enter your instructions or text..."></textarea>
  
 <button class="workspace-btn" id="runToolButton" onclick="runAITool()">Generate →</button>
@@ -2909,7 +2902,7 @@ instruction:"Translate the user's text accurately. Preserve the original meaning
  
 image:{
  
-title:"AI Image Creator",
+title:"Image Prompt Studio",
  
 description:"Describe the image you want to create. Get a detailed image-generation prompt and visual concept.",
  
@@ -2929,11 +2922,31 @@ instruction:"Act as an AI video creative director. Turn the user's idea into a d
  
 design:{
  
-title:"AI Design",
+ title:"AI Designer",
  
-description:"Explore creative layouts, colors, typography and design directions.",
+ description:"Create UI concepts, layouts, colors, typography and design specifications.",
  
-instruction:"Act as a professional UI and graphic designer. Create a detailed design concept based on the user's request. Include layout, visual hierarchy, colors, typography, spacing, components and responsive design suggestions."
+ instruction:"Act as a professional UI/UX and graphic designer. Turn the user's request into a practical, detailed design specification. Include target audience, layout, visual hierarchy, color palette with hex values, typography, spacing, components, responsive behavior, accessibility, and implementation notes. If the user asks for a website or app, include a clear page structure and useful interaction details. Do not claim to render or generate an image."
+ 
+},
+ 
+coder:{
+ 
+ title:"AI Coder",
+ 
+ description:"Generate, explain, debug and improve code with clear implementation steps.",
+ 
+ instruction:"Act as a senior software engineer and coding tutor. Solve the user's coding task carefully. Provide complete, runnable code when requested, identify the required language and files, explain how to run it, and include concise comments. When debugging, first identify the likely cause, then provide the corrected code and explain the fix. Avoid unsafe patterns such as eval for untrusted input. Never claim code was executed or tested unless it actually was."
+ 
+},
+ 
+research:{
+ 
+ title:"Research Assistant",
+ 
+ description:"Create structured research briefs, explain topics and compare options.",
+ 
+ instruction:"Act as a careful research analyst. Prepare a structured research brief based on the user's request. Separate established facts from estimates or interpretation, explain important terms, compare relevant options in a table when useful, and list uncertainties or information that needs current verification. Do not invent sources, citations, statistics, or claim to have browsed the live web. End with a concise summary and practical next steps when appropriate."
  
 }
  
@@ -2962,6 +2975,9 @@ document.getElementById("toolTitle").textContent=tool.title;
 document.getElementById("toolDescription").textContent=tool.description;
  
 document.getElementById("toolInput").value="";
+ document.getElementById("imageOptions").style.display=name==="image"?"block":"none";
+ document.getElementById("videoOptions").style.display=name==="video"?"block":"none";
+ updateToolPrice();
  
 document.getElementById("toolInput").placeholder=name==="summarizer"?"Paste the text you want summarized...":name==="translator"?"Enter the text you want translated and the target language...":name==="image"?"Describe the image you want to create...":name==="video"?"Describe the video you want to create...":"Enter your instructions or text...";
  
@@ -2981,106 +2997,89 @@ document.getElementById("aiToolsGrid").style.display="grid";
  
 }
  
+function getAIToolCost(){
+ if(activeAITool==="coder"||activeAITool==="summarizer")return 10;
+ if(activeAITool==="design")return 70;
+ if(activeAITool==="image")return 30;
+ if(activeAITool==="video"){
+  const duration=Number(document.getElementById("videoDuration").value);
+  const resolution=document.getElementById("videoResolution").value;
+  const base=({6:60,8:100,10:120})[duration]||100;
+  const extra=({480:0,720:20,1080:50,"2k":100,"4k":200})[resolution]??0;
+  return base+extra;
+ }
+ return 5;
+}
+ 
+function updateToolPrice(){
+ const button=document.getElementById("runToolButton");
+ if(!button)return;
+ const cost=getAIToolCost();
+ button.textContent="Generate · "+cost+" Credits →";
+ const costNote=document.getElementById("toolCostNote");
+ if(costNote){
+  if(activeAITool==="video")costNote.textContent="Video pricing: 60 / 100 / 120 base credits by duration, plus resolution charges.";
+  else if(activeAITool==="image")costNote.textContent="30 credits · Image Prompt Studio only (does not render an image).";
+  else costNote.textContent="This tool costs "+cost+" credits per request.";
+ }
+ const note=document.getElementById("videoPriceNote");
+ if(note&&activeAITool==="video")note.textContent=document.getElementById("videoDuration").value+" seconds · "+document.getElementById("videoResolution").value.toUpperCase()+" · Total "+cost+" credits";
+}
+ 
+function hasActiveSubscription(){
+ const user=currentSession?.user;
+ return user?.user_metadata?.subscription_active===true || user?.app_metadata?.subscription_active===true;
+}
+ 
 async function runAITool(){
- 
-if(!activeAITool||!currentSession)return;
- 
-const input=document.getElementById("toolInput").value.trim();
- 
-if(!input){alert("Please enter your prompt first.");return;}
- 
-const button=document.getElementById("runToolButton");
- 
-const result=document.getElementById("toolResult");
- 
-button.disabled=true;button.textContent="Generating...";
- 
-result.style.display="block";result.textContent="QRVEXA is thinking...";
- 
-try{
- 
-const tool=toolInformation[activeAITool];
- 
-const response=await fetch("/api/tools",{
- 
-method:"POST",
- 
-headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
- 
-credentials:"same-origin",
- 
-body:JSON.stringify({message:tool.instruction+"\n\nUser request:\n"+input})
- 
-});
- 
-if(!response.ok){
- 
-let data={};try{data=await response.json()}catch{}
- 
-throw new Error(data.error||"AI request failed.");
- 
-}
- 
-let output="";
- 
-if(!response.body)throw new Error("Streaming is not supported by this response.");
- 
-const reader=response.body.getReader();
- 
-const decoder=new TextDecoder();
- 
-let buffer="",finished=false;
- 
-while(!finished){
- 
-const {value,done}=await reader.read();
- 
-if(done)break;
- 
-buffer+=decoder.decode(value,{stream:true});
- 
-const events=buffer.split(/\r?\n\r?\n/);
- 
-buffer=events.pop()||"";
- 
-for(const event of events){
- 
-for(const line of event.split(/\r?\n/)){
- 
-if(!line.startsWith("data: "))continue;
- 
-const raw=line.slice(6);
- 
-if(raw==="[DONE]"){finished=true;break;}
- 
-const data=JSON.parse(raw);
- 
-if(data.error)throw new Error(data.error);
- 
-if(typeof data.text==="string"){output+=data.text;result.textContent=output;}
- 
-}
- 
-if(finished)break;
- 
-}
- 
-}
- 
-if(!output.trim())throw new Error("No AI response received.");
- 
-result.textContent=output;
- 
-}catch(error){
- 
-console.error("AI Tool Error:",error);result.textContent="Error: "+error.message;
- 
-}finally{
- 
-button.disabled=false;button.textContent="Generate →";
- 
-}
- 
+ if(!activeAITool||!currentSession)return;
+ const input=document.getElementById("toolInput").value.trim();
+ if(!input){alert("Please enter your prompt first.");return;}
+ const button=document.getElementById("runToolButton");
+ const result=document.getElementById("toolResult");
+ const cost=getAIToolCost();
+ let optionsText="";
+ if(activeAITool==="image")optionsText="\nAspect ratio: "+document.getElementById("imageRatio").value;
+ if(activeAITool==="video"){
+  const resolution=document.getElementById("videoResolution").value;
+  if((resolution==="2k"||resolution==="4k")&&!hasActiveSubscription()){
+   alert("An active QRVEXA subscription is required for 2K and 4K video exports. Choose 480p, 720p or 1080p, or activate a subscription.");return;
+  }
+  optionsText="\nVideo duration: "+document.getElementById("videoDuration").value+" seconds\nResolution: "+resolution.toUpperCase()+"\nAspect ratio: "+document.getElementById("videoRatio").value;
+ }
+ button.disabled=true;button.textContent="Checking credits...";
+ result.style.display="block";result.textContent="Checking your credit balance...";
+ try{
+  const balanceData=await walletRequest("/api/credits");
+  const currentBalance=getWalletBalance(balanceData);
+  if(currentBalance===null)throw new Error("Could not verify your credit balance. Please try again.");
+  if(currentBalance<cost){renderCreditBalance(currentBalance);throw new Error("Not enough credits. This tool requires "+cost+" credits; your balance is "+currentBalance+".");}
+  const tool=toolInformation[activeAITool];
+  button.textContent="Generating...";result.textContent="QRVEXA is thinking...";
+  const response=await fetch("/api/tools",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
+   credentials:"same-origin",
+   body:JSON.stringify({tool:activeAITool,cost:cost,message:tool.instruction+"\n\nUser request:\n"+input+optionsText})
+  });
+  if(!response.ok){let data={};try{data=await response.json()}catch{}throw new Error(data.error||"AI request failed.");}
+  let output="";
+  if(!response.body)throw new Error("Streaming is not supported by this response.");
+  const reader=response.body.getReader();const decoder=new TextDecoder();let buffer="",finished=false;
+  while(!finished){
+   const {value,done}=await reader.read();if(done)break;
+   buffer+=decoder.decode(value,{stream:true});const events=buffer.split(/\r?\n\r?\n/);buffer=events.pop()||"";
+   for(const event of events){for(const line of event.split(/\r?\n/)){
+    if(!line.startsWith("data: "))continue;const raw=line.slice(6);if(raw==="[DONE]"){finished=true;break;}
+    const data=JSON.parse(raw);if(data.error)throw new Error(data.error);
+    if(typeof data.text==="string"){output+=data.text;const formatted=renderMarkdown(previewMarkdown(output));if(formatted!==null)result.innerHTML=formatted;else result.textContent=output;}
+   }if(finished)break;}
+  }
+  if(!output.trim())throw new Error("No AI response received.");
+  const formatted=renderMarkdown(output);if(formatted!==null)result.innerHTML=formatted;else result.textContent=output;
+  await refreshCreditBalance();
+ }catch(error){console.error("AI Tool Error:",error);result.textContent="Error: "+error.message;}
+ finally{button.disabled=false;updateToolPrice();}
 }
  
  

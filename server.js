@@ -11,25 +11,17 @@ require("dotenv").config();
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-// =====================================
-// PATH CONFIGURATION
-// =====================================
-
 const PUBLIC_DIR = path.join(__dirname, "public");
 const ASSETS_DIR = path.join(PUBLIC_DIR, "assets");
 const LOGO_PATH = path.join(ASSETS_DIR, "qrvexa-logo-transparent.png");
 
 // =====================================
-// GEMINI AI
+// CONFIGURATION
 // =====================================
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
 });
-
-// =====================================
-// SUPABASE
-// =====================================
 
 const supabase = createClient(
     process.env.SUPABASE_URL,
@@ -41,6 +33,219 @@ const supabase = createClient(
         }
     }
 );
+
+// =====================================
+// TOOL INSTRUCTIONS
+// =====================================
+
+const TOOL_INSTRUCTIONS = {
+    coder: `You are QRVEXA AI Coder.
+Help users write, debug, explain and improve code.
+Provide complete runnable code where practical.
+Explain filenames, setup and run commands.
+Identify bugs and security risks.
+Never expose secrets or recommend unsafe practices.`,
+
+    research: `You are QRVEXA Research Assistant.
+Create structured research briefs.
+Separate established facts from assumptions and uncertainty.
+Never invent citations, URLs, studies, statistics or claim live browsing.
+Clearly mention when live verification is required.`,
+
+    design: `You are QRVEXA AI Designer.
+Create practical UI/UX design specifications.
+Include layout, hierarchy, spacing, typography, colors,
+components, responsive behavior and accessibility.
+Provide implementation-ready HTML/CSS when useful.
+Do not claim an image or design file was rendered.`,
+
+    writer: `You are QRVEXA AI Writer.
+Create polished original writing matching the requested audience,
+purpose, tone, format and length.
+Preserve supplied facts and do not invent sources or credentials.`,
+
+    summarizer: `You are QRVEXA Summarizer.
+Summarize only material supplied or clearly identified by the user.
+Preserve important facts, terminology and caveats.
+Do not silently add outside facts.
+Ask for source material if none is provided.`,
+
+    translator: `You are QRVEXA Translator.
+Translate faithfully while preserving meaning, tone, names,
+formatting and technical terminology.
+Do not add explanations unless requested.
+Ask for the target language if missing.`,
+
+    image: `You are QRVEXA Image Prompt Studio.
+Create detailed image-generation prompts.
+Include subject, composition, environment, lighting, style,
+colors, camera viewpoint and aspect ratio.
+This tool creates prompts only, not actual images.`,
+
+    video: `You are QRVEXA Video Prompt Studio.
+Create detailed video-generation prompts and shot plans.
+Include scene, subject action, camera movement, setting,
+lighting, visual style, duration and continuity.
+This tool creates prompts only, not actual videos.`
+};
+
+const TOOL_ALIASES = {
+    coder: "coder",
+    code: "coder",
+
+    research: "research",
+    researcher: "research",
+
+    design: "design",
+    designer: "design",
+
+    writer: "writer",
+    writing: "writer",
+
+    summarizer: "summarizer",
+    summary: "summarizer",
+
+    translator: "translator",
+    translate: "translator",
+
+    image: "image",
+    imageprompt: "image",
+    "image-prompt": "image",
+    image_prompt: "image",
+
+    video: "video",
+    videoprompt: "video",
+    "video-prompt": "video",
+    video_prompt: "video"
+};
+
+// =====================================
+// CREDIT PRICING
+// =====================================
+
+const TOOL_PRICES = {
+    writer: 5,
+    summarizer: 10,
+    translator: 5,
+    research: 5,
+    coder: 10,
+    design: 70,
+    image: 30
+};
+
+const VIDEO_PRICES = {
+    6: 60,
+    8: 100,
+    10: 120
+};
+
+const VIDEO_RESOLUTION_EXTRA = {
+    "480p": 0,
+    "720p": 20,
+    "1080p": 50,
+    "2k": 100,
+    "4k": 200
+};
+
+function getToolKey(body) {
+    const raw = body?.tool ?? body?.toolName ?? body?.mode;
+
+    if (typeof raw !== "string") return null;
+
+    return TOOL_ALIASES[raw.trim().toLowerCase()] || null;
+}
+
+function getToolInstruction(body) {
+    const key = getToolKey(body);
+    return key ? TOOL_INSTRUCTIONS[key] : null;
+}
+
+function getVideoPricing(body) {
+    const rawDuration = body?.duration ?? body?.videoDuration;
+
+    const duration = Number(
+        String(rawDuration ?? "").match(/\d+/)?.[0]
+    );
+
+    if (![6, 8, 10].includes(duration)) {
+        return {
+            error: "Select a valid video duration: 6, 8 or 10 seconds."
+        };
+    }
+
+    const rawResolution = String(
+        body?.resolution ?? "480p"
+    ).trim().toLowerCase().replace(/\s+/g, "");
+
+    const resolutionAliases = {
+        "480": "480p",
+        "480p": "480p",
+        "720": "720p",
+        "720p": "720p",
+        "1080": "1080p",
+        "1080p": "1080p",
+        "2k": "2k",
+        "1440p": "2k",
+        "4k": "4k",
+        "4kmax": "4k",
+        "2160p": "4k"
+    };
+
+    const resolution = resolutionAliases[rawResolution];
+
+    if (!resolution) {
+        return {
+            error: "Invalid video resolution."
+        };
+    }
+
+    // Subscription verification is not configured yet.
+    // Never allow a client-side subscription claim to bypass this.
+    if (resolution === "2k" || resolution === "4k") {
+        return {
+            error: "2K and 4K video generation require verified subscription support. This feature is not enabled yet.",
+            subscriptionRequired: true
+        };
+    }
+
+    const base = VIDEO_PRICES[duration];
+    const extra = VIDEO_RESOLUTION_EXTRA[resolution];
+
+    return {
+        duration,
+        resolution,
+        base,
+        extra,
+        cost: base + extra
+    };
+}
+
+function getRequestPricing(body) {
+    const tool = getToolKey(body);
+
+    if (!tool) {
+        return {
+            error: "Unknown AI tool. Refresh QRVEXA and try again."
+        };
+    }
+
+    if (tool === "video") {
+        const video = getVideoPricing(body);
+
+        if (video.error) return video;
+
+        return {
+            tool,
+            cost: video.cost,
+            video
+        };
+    }
+
+    return {
+        tool,
+        cost: TOOL_PRICES[tool]
+    };
+}
 
 // =====================================
 // MIDDLEWARE
@@ -142,7 +347,7 @@ async function authenticate(req, res) {
 }
 
 // =====================================
-// SUPABASE CONFIG
+// CONFIG
 // =====================================
 
 app.get("/api/config", (req, res) => {
@@ -163,7 +368,7 @@ app.get("/api/config", (req, res) => {
 });
 
 // =====================================
-// WALLET: BALANCE
+// CREDIT BALANCE
 // =====================================
 
 app.get("/api/credits", async (req, res) => {
@@ -199,7 +404,7 @@ app.get("/api/credits", async (req, res) => {
 });
 
 // =====================================
-// WALLET: TRANSACTION HISTORY
+// TRANSACTION HISTORY
 // =====================================
 
 app.get("/api/credits/transactions", async (req, res) => {
@@ -238,7 +443,7 @@ app.get("/api/credits/transactions", async (req, res) => {
 });
 
 // =====================================
-// LEGACY WALLET ENDPOINT
+// LEGACY WALLET
 // =====================================
 
 app.get("/api/wallet", async (req, res) => {
@@ -281,7 +486,7 @@ app.get("/api/wallet", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Wallet load error:", error.message);
+        console.error("Wallet error:", error.message);
 
         res.status(500).json({
             error: "Could not load wallet"
@@ -290,7 +495,7 @@ app.get("/api/wallet", async (req, res) => {
 });
 
 // =====================================
-// DAILY LOGIN REWARD (+30)
+// DAILY LOGIN REWARD
 // =====================================
 
 async function claimDailyReward(req, res) {
@@ -360,7 +565,7 @@ app.get("/api/conversations", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Conversation load error:", error.message);
+        console.error("Conversation error:", error.message);
 
         res.status(500).json({
             error: "Could not load conversations"
@@ -391,7 +596,7 @@ app.get("/api/conversations/:id/messages", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Message load error:", error.message);
+        console.error("Messages error:", error.message);
 
         res.status(500).json({
             error: "Could not load messages"
@@ -403,7 +608,7 @@ app.get("/api/conversations/:id/messages", async (req, res) => {
 // SHARED AI REQUEST HANDLER
 // =====================================
 
-async function runAiRequest(req, res, chargeCredits) {
+async function runAiRequest(req, res, creditCost, toolInfo = null) {
     const auth = await authenticate(req, res);
     if (!auth) return;
 
@@ -435,10 +640,10 @@ async function runAiRequest(req, res, chargeCredits) {
     let chargedTransactionId = null;
     let conversation = null;
     let userMessageSaved = false;
-    let streamStarted = false;
 
     try {
-        // Find existing conversation
+        // FIND EXISTING CONVERSATION
+
         if (conversationId) {
             const { data, error } = await db
                 .from("qrvexa_conversations")
@@ -458,7 +663,8 @@ async function runAiRequest(req, res, chargeCredits) {
             conversation = data;
         }
 
-        // Find latest conversation
+        // FIND LATEST CONVERSATION
+
         if (!conversation && !newConversation) {
             const { data, error } = await db
                 .from("qrvexa_conversations")
@@ -473,7 +679,8 @@ async function runAiRequest(req, res, chargeCredits) {
             conversation = data;
         }
 
-        // Create conversation
+        // CREATE CONVERSATION
+
         if (!conversation) {
             const { data, error } = await db
                 .from("qrvexa_conversations")
@@ -489,25 +696,26 @@ async function runAiRequest(req, res, chargeCredits) {
             conversation = data;
         }
 
-        // Charge exactly 2 credits for AI Chat
+        // CHARGE CREDITS
+
         let spend = null;
 
-        if (chargeCredits) {
-            const requestId = req.body.requestId;
+        if (creditCost > 0) {
+            const requestId = req.body.requestId || crypto.randomUUID();
 
             if (
                 typeof requestId !== "string" ||
                 !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)
             ) {
                 return res.status(400).json({
-                    error: "A valid requestId is required. Refresh the page and try again."
+                    error: "Invalid requestId. Refresh and try again."
                 });
             }
 
             const { data, error } = await db.rpc(
                 "qrvexa_spend_credits_v2",
                 {
-                    p_amount: 2,
+                    p_amount: creditCost,
                     p_request_id: requestId
                 }
             );
@@ -518,8 +726,8 @@ async function runAiRequest(req, res, chargeCredits) {
 
             if (
                 !spend ||
-                typeof spend.balance !== "number" ||
-                !spend.transaction_id
+                !spend.transaction_id ||
+                !Number.isFinite(Number(spend.balance))
             ) {
                 throw new Error(
                     "Unexpected credit spend response from Supabase"
@@ -528,14 +736,15 @@ async function runAiRequest(req, res, chargeCredits) {
 
             if (spend.already_processed) {
                 return res.status(409).json({
-                    error: "This request was already processed. Send a new message."
+                    error: "This request was already processed. Send a new request."
                 });
             }
 
             chargedTransactionId = spend.transaction_id;
         }
 
-        // Load conversation history
+        // LOAD HISTORY
+
         const { data: savedMessages, error: historyError } =
             await db
                 .from("qrvexa_messages")
@@ -556,7 +765,8 @@ async function runAiRequest(req, res, chargeCredits) {
             parts: [{ text: cleanMessage }]
         });
 
-        // Save user message
+        // SAVE USER MESSAGE
+
         const { error: userSaveError } = await db
             .from("qrvexa_messages")
             .insert({
@@ -578,36 +788,26 @@ async function runAiRequest(req, res, chargeCredits) {
             .eq("id", conversation.id)
             .eq("user_id", userId);
 
-        // Start SSE stream
+        // SSE HEADERS
+
         res.setHeader(
             "Content-Type",
             "text/event-stream; charset=utf-8"
         );
 
-        res.setHeader(
-            "Cache-Control",
-            "no-cache, no-transform"
-        );
-
-        res.setHeader(
-            "Connection",
-            "keep-alive"
-        );
-
-        res.setHeader(
-            "X-Accel-Buffering",
-            "no"
-        );
+        res.setHeader("Cache-Control", "no-cache, no-transform");
+        res.setHeader("Connection", "keep-alive");
+        res.setHeader("X-Accel-Buffering", "no");
 
         res.setHeader(
             "X-QRVEXA-Conversation-ID",
             conversation.id
         );
 
-        if (chargeCredits && spend) {
+        if (creditCost > 0 && spend) {
             res.setHeader(
                 "X-QRVEXA-Credits-Charged",
-                "2"
+                String(creditCost)
             );
 
             res.setHeader(
@@ -617,15 +817,23 @@ async function runAiRequest(req, res, chargeCredits) {
         }
 
         res.flushHeaders();
-        streamStarted = true;
 
         let fullReply = "";
 
-        // Gemini streaming
+        // GEMINI STREAMING
+
         try {
             const response = await ai.models.generateContentStream({
                 model: "gemini-3.5-flash-lite",
-                contents
+                contents,
+
+                ...(toolInfo?.instruction
+                    ? {
+                        config: {
+                            systemInstruction: toolInfo.instruction
+                        }
+                    }
+                    : {})
             });
 
             for await (const chunk of response) {
@@ -654,7 +862,8 @@ async function runAiRequest(req, res, chargeCredits) {
                 aiError.message
             );
 
-            // Refund credits on AI failure
+            // REFUND ON AI FAILURE
+
             if (chargedTransactionId) {
                 const { error: refundError } = await db.rpc(
                     "qrvexa_refund_chat_credits",
@@ -673,7 +882,8 @@ async function runAiRequest(req, res, chargeCredits) {
                 chargedTransactionId = null;
             }
 
-            // Remove unanswered user message from history
+            // REMOVE UNANSWERED USER MESSAGE
+
             if (userMessageSaved) {
                 const { error: deleteError } = await db
                     .from("qrvexa_messages")
@@ -694,7 +904,7 @@ async function runAiRequest(req, res, chargeCredits) {
             if (!res.destroyed) {
                 res.write(
                     `data: ${JSON.stringify({
-                        error: "AI request failed. Your 2 credits have been refunded if the refund succeeded."
+                        error: `AI request failed. Your ${creditCost} credits have been refunded if the refund succeeded.`
                     })}\n\n`
                 );
 
@@ -705,7 +915,8 @@ async function runAiRequest(req, res, chargeCredits) {
             return;
         }
 
-        // Save assistant response
+        // SAVE ASSISTANT RESPONSE
+
         const { error: assistantSaveError } = await db
             .from("qrvexa_messages")
             .insert({
@@ -738,7 +949,8 @@ async function runAiRequest(req, res, chargeCredits) {
     } catch (error) {
         console.error("AI request error:", error.message);
 
-        // Refund if a failure occurs after charging
+        // REFUND AFTER POST-CHARGE FAILURE
+
         if (chargedTransactionId) {
             const { error: refundError } = await db.rpc(
                 "qrvexa_refund_chat_credits",
@@ -755,14 +967,13 @@ async function runAiRequest(req, res, chargeCredits) {
             }
         }
 
-        if (res.headersSent || streamStarted) {
+        if (res.headersSent || res.destroyed) {
             if (!res.destroyed) {
                 res.write(
                     `data: ${JSON.stringify({
-                        error: "Chat request failed"
+                        error: "AI request failed"
                     })}\n\n`
                 );
-
                 res.end();
             }
 
@@ -775,7 +986,13 @@ async function runAiRequest(req, res, chargeCredits) {
             )
         ) {
             return res.status(402).json({
-                error: "Not enough credits. You need 2 credits to send a chat message."
+                error: `Not enough credits. You need ${creditCost} credits for this request.`
+            });
+        }
+
+        if (/INVALID_CREDIT_REQUEST/.test(error.message || "")) {
+            return res.status(500).json({
+                error: "Supabase credit function does not yet support this amount. Update the credit SQL function first."
             });
         }
 
@@ -790,19 +1007,68 @@ async function runAiRequest(req, res, chargeCredits) {
 // =====================================
 
 app.post("/api/chat", (req, res) => {
-    runAiRequest(req, res, true);
+    runAiRequest(req, res, 2);
 });
 
 // =====================================
-// AI TOOLS: FREE
+// AI TOOLS: SERVER-SIDE PRICING
 // =====================================
 
 app.post("/api/tools", (req, res) => {
-    runAiRequest(req, res, false);
+    const pricing = getRequestPricing(req.body);
+
+    if (pricing.error) {
+        return res.status(
+            pricing.subscriptionRequired ? 403 : 400
+        ).json({
+            error: pricing.error
+        });
+    }
+
+    const instruction = getToolInstruction(req.body);
+
+    if (!instruction) {
+        return res.status(400).json({
+            error: "Tool instruction not found."
+        });
+    }
+
+    runAiRequest(
+        req,
+        res,
+        pricing.cost,
+        {
+            tool: pricing.tool,
+            instruction,
+            video: pricing.video || null
+        }
+    );
 });
 
 // =====================================
-// 404 HANDLER
+// CREDIT PRICE INFORMATION
+// =====================================
+
+app.get("/api/pricing", (req, res) => {
+    res.json({
+        chat: 2,
+        tools: TOOL_PRICES,
+        video: {
+            durationBase: VIDEO_PRICES,
+            resolutionExtra: {
+                "480p": 0,
+                "720p": 20,
+                "1080p": 50,
+                "2K": 100,
+                "4K Max": 200
+            },
+            subscriptionResolutions: ["2K", "4K Max"]
+        }
+    });
+});
+
+// =====================================
+// 404
 // =====================================
 
 app.use((req, res) => {
